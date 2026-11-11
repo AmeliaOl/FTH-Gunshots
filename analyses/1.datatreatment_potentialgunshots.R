@@ -70,6 +70,12 @@ gunshots_data[time_gunshot == as.ITime("12:21:59"), time_gunshot := as.ITime("12
 # Correct a writing error on the hour gunshot 6 was fired
 gunshots_data[time_gunshot == as.ITime("10:54:00"), time_gunshot := as.ITime("10:55:00")]
 
+# Correct a writing error on the hour gunshot 21 was fired
+gunshots_data[time_gunshot == as.ITime("21:26:00"), time_gunshot := as.ITime("21:27:00")]
+
+# Correct a writing error on the hour gunshot 24 was fired
+gunshots_data[time_gunshot == as.ITime("21:39:00"), time_gunshot := as.ITime("21:40:00")]
+
 # Create a compiled variable of date and time
 gunshots_data[, datetime_gunshot := as.POSIXct(paste(date_gunshot, time_gunshot),
                                                format = "%Y-%m-%d %H:%M:%S",
@@ -108,6 +114,7 @@ data[potential_gunshot == 1, id_gunshot := mapply(
   }, start_datetime, site_gunshot)]
 
 # Check results
+table(data$potential_gunshot)
 table(data$site_gunshot, data$potential_gunshot)
 table(data$site_gunshot, data$id_gunshot, data$potential_gunshot)
 
