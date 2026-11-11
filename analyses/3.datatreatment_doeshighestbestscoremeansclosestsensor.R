@@ -41,4 +41,4 @@ best_closest <- distances %>%
 
 
 # Have a look at distance ranks
-summary(best_closest$distance_rank)
+table(best_closest$distance_rank)
