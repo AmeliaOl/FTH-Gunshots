@@ -157,8 +157,8 @@ analyse_site <- function(data, site_name) {
 
     scale_x_continuous(
       name = "Recall",
-      limits = c(0, 1.05),
-      breaks = seq(0, 1, by = 0.2),
+      limits = c(0.85, 1.05),
+      breaks = seq(0, 1, by = 0.05),
       expand = c(0, 0)
     ) +
 
