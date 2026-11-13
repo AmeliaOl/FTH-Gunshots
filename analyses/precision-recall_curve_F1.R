@@ -291,16 +291,66 @@ cat("\nGabaret – maximum F1 threshold:\n")
 print(cm_gabaret_f1)
 
 
+
 # 8. Summarise classification metrics
 
-metrics_comparison <- bind_rows(
-  Mataroni_95_Recall = calculate_metrics(cm_mataroni_95),
-  Mataroni_Maximum_F1 = calculate_metrics(cm_mataroni_f1),
-  Gabaret_95_Recall = calculate_metrics(cm_gabaret_95),
-  Gabaret_Maximum_F1 = calculate_metrics(cm_gabaret_f1),
-  .id = "Site_and_strategy"
-)
+# Helper function to combine confusion matrix metrics
+# with the threshold and F1-score selected in section 2
+create_metrics_row <- function(cm, selected, label) {
 
+  calculate_metrics(cm) %>%
+    mutate(
+      Site_and_strategy = label,
+      Threshold = selected$threshold,
+      F1 = selected$F1
+    ) %>%
+    select(
+      Site_and_strategy,
+      Threshold,
+      TP, FP, TN, FN,
+      Precision, Recall, Specificity, Accuracy, F1
+    )
+}
+
+# Combine results from all four strategies
+metrics_comparison <- bind_rows(
+
+  create_metrics_row(
+    cm_mataroni_95,
+    results_mataroni$selected_95,
+    "Mataroni_95_Recall"
+  ),
+
+  create_metrics_row(
+    cm_mataroni_f1,
+    results_mataroni$selected_f1,
+    "Mataroni_Maximum_F1"
+  ),
+
+  create_metrics_row(
+    cm_gabaret_95,
+    results_gabaret$selected_95,
+    "Gabaret_95_Recall"
+  ),
+
+  create_metrics_row(
+    cm_gabaret_f1,
+    results_gabaret$selected_f1,
+    "Gabaret_Maximum_F1"
+  )
+
+) %>%
+
+  # Display thresholds with sufficient decimal places
+  mutate(
+    Threshold = formatC(
+      Threshold,
+      format = "f",
+      digits = 5
+    )
+  )
+
+# Print complete classification metrics table
 cat("\nClassification metrics:\n")
-print(metrics_comparison)
+print(metrics_comparison, n = Inf, width = Inf)
 
