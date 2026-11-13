@@ -1,6 +1,12 @@
+# Reinitialize environment
+rm(list = ls())
+
+# Load libraries
 library(tidyverse)
 
-# 1. Load and prepare data
+
+
+# 1. Load and prepare data ----
 
 df <- read.csv(
   "data_potentialgunshots_distances_999threshold - data_potentialgunshots_distances.csv",
@@ -12,7 +18,8 @@ df <- read.csv(
   )
 
 
-# 2. Calculate PR metrics and select thresholds
+
+# 2. Calculate PR metrics and select thresholds ----
 
 analyse_site <- function(data, site_name) {
 
@@ -195,13 +202,15 @@ analyse_site <- function(data, site_name) {
 }
 
 
-# 3. Analyse both sites
+
+# 3. Analyse both sites ----
 
 results_mataroni <- analyse_site(df, "mataroni")
 results_gabaret <- analyse_site(df, "gabaret")
 
 
-# 4. Calculate confusion matrices
+
+# 4. Calculate confusion matrices ----
 
 calculate_confusion_matrix <- function(data, threshold) {
 
@@ -226,7 +235,8 @@ calculate_confusion_matrix <- function(data, threshold) {
 }
 
 
-# 5. Calculate classification metrics from confusion matrices
+
+# 5. Calculate classification metrics from confusion matrices ----
 
 calculate_metrics <- function(cm) {
 
@@ -253,7 +263,8 @@ calculate_metrics <- function(cm) {
 }
 
 
-# 6. Calculate all four confusion matrices
+
+# 6. Calculate all four confusion matrices ----
 
 cm_mataroni_95 <- calculate_confusion_matrix(
   results_mataroni$site_data,
@@ -276,7 +287,8 @@ cm_gabaret_f1 <- calculate_confusion_matrix(
 )
 
 
-# 7. Print confusion matrices
+
+# 7. Print confusion matrices ----
 
 cat("\nMataroni – 95% recall threshold:\n")
 print(cm_mataroni_95)
@@ -292,7 +304,8 @@ print(cm_gabaret_f1)
 
 
 
-# 8. Summarise classification metrics
+
+# 8. Summarise classification metrics ----
 
 # Helper function to combine confusion matrix metrics
 # with the threshold and F1-score selected in section 2
