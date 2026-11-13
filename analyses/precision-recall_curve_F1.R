@@ -3,13 +3,16 @@ rm(list = ls())
 
 # Load libraries
 library(tidyverse)
-
+library(here)
 
 
 # 1. Load and prepare data ----
-
 df <- read.csv(
-  "data_potentialgunshots_distances_999threshold - data_potentialgunshots_distances.csv",
+  here(
+    "data",
+    "derived_data",
+    "data_potentialgunshots_distances.csv"
+  ),
   header = TRUE
 ) %>%
   mutate(
