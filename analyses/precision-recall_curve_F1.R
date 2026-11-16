@@ -370,3 +370,122 @@ metrics_comparison <- bind_rows(
 cat("\nClassification metrics:\n")
 print(metrics_comparison, n = Inf, width = Inf)
 
+# Identify common recording period across all recorders
+overlap_period <- recorder_periods %>%
+  summarise(
+    overlap_start = max(first_recording),
+    overlap_end = min(last_recording),
+    overlap_duration_hours = as.numeric(
+      difftime(overlap_end, overlap_start, units = "hours")
+    )
+  )
+
+print(overlap_period)
+
+if (overlap_period$overlap_start <= overlap_period$overlap_end) {
+
+  cat(
+    "Common recording period:\n",
+    "Start:", as.character(overlap_period$overlap_start), "\n",
+    "End:", as.character(overlap_period$overlap_end), "\n",
+    "Duration:", round(overlap_period$overlap_duration_hours, 2), "hours\n"
+  )
+
+} else {
+
+  cat("No common overlapping recording period across all recorders.\n")
+
+}
+
+
+######################### overlapping recording time ##################
+library(tidyverse)
+library(lubridate)
+
+# Convert timestamps to POSIXct
+df <- df %>%
+  mutate(
+    start_datetime = ymd_hms(start_datetime, tz = "UTC"),
+    end_datetime = ymd_hms(end_datetime, tz = "UTC")
+  )
+
+# Calculate recording period per recorder
+recorder_periods <- df %>%
+  group_by(recorder_id) %>%
+  summarise(
+    first_recording = min(start_datetime, na.rm = TRUE),
+    last_recording = max(end_datetime, na.rm = TRUE),
+    n_recordings = n(),
+    .groups = "drop"
+  )
+
+print(recorder_periods)
+
+######################### overlapping recording time per site ##################
+
+library(tidyverse)
+library(lubridate)
+
+# Convert timestamps to POSIXct
+df <- df %>%
+  mutate(
+    start_datetime = ymd_hms(start_datetime, tz = "UTC"),
+    end_datetime = ymd_hms(end_datetime, tz = "UTC")
+  )
+
+# Calculate recording period per recorder and sampling site
+recorder_periods <- df %>%
+  group_by(site_gunshot, recorder_id) %>%
+  summarise(
+    first_recording = min(start_datetime, na.rm = TRUE),
+    last_recording = max(end_datetime, na.rm = TRUE),
+    n_recordings = n(),
+    .groups = "drop"
+  )
+
+print(recorder_periods)
+
+
+overlap_periods <- recorder_periods %>%
+  group_by(site_gunshot) %>%
+  summarise(
+    overlap_start = max(first_recording),
+    overlap_end = min(last_recording),
+    overlap_duration_hours = as.numeric(
+      difftime(overlap_end, overlap_start, units = "hours")
+    ),
+    .groups = "drop"
+  )
+
+print(overlap_periods)
+
+
+overlap_periods <- overlap_periods %>%
+  mutate(
+    overlap_exists = overlap_start <= overlap_end,
+    overlap_duration_hours = if_else(
+      overlap_exists,
+      overlap_duration_hours,
+      NA_real_
+    )
+  )
+
+print(overlap_periods)
+
+
+############################### total recording time per site #############
+recording_hours_per_site <- df %>%
+  mutate(
+    start_datetime = ymd_hms(start_datetime, tz = "UTC"),
+    end_datetime = ymd_hms(end_datetime, tz = "UTC"),
+    recording_hours = as.numeric(
+      difftime(end_datetime, start_datetime, units = "hours")
+    )
+  ) %>%
+  group_by(site_gunshot) %>%
+  summarise(
+    total_recording_hours = sum(recording_hours, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+recording_hours_per_site
