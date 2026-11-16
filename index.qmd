@@ -71,14 +71,14 @@ packages_required <- c(
   # R tools, do not modify
   "knitr",   # to run the code chunks
   "formatR", # if tidy = TRUE below
-  # Add specific packages here
   "tidyverse", 
   "gt",
   "ggplot2",
   "dplyr",
   "purrr",
   "patchwork",
-  "cowplot"
+  "cowplot",
+  "here"
 )
 # Already installed?
 packages_installed <- vapply(
@@ -93,6 +93,9 @@ install.packages(
   repos = "https://cran.rstudio.com/",
   quiet = TRUE
 )
+
+# Load all required packages
+invisible(lapply(packages_required, library, character.only = TRUE))
 
 # Allow size='small' or any valid Latex font size in chunk options
 def.chunk.hook <- knitr::knit_hooks$get("chunk")
@@ -153,23 +156,23 @@ Text from Lukas
 
 
 # Results
+The convolutional neural network (CNN) model detected gunshots at high convidance levels with only one exception in Gabaret, leading to differences by the threshold-selection method in this site (@tbl-threshold_and_F1).
 
 ```{r}
 #| label: load data
 #| echo: false
-
 df <- read.csv(
-  "data_potentialgunshots_distances_999threshold - data_potentialgunshots_distances.csv",
+  here(
+    "data",
+    "derived_data",
+    "data_potentialgunshots_distances.csv"
+  ),
   header = TRUE
 ) %>%
   mutate(
     original_row = row_number(),
     gunshot = replace_na(true_positive, 0)
   )
-
-
-# I need to renew the updated csv table!!!
-
 
 ```
 
@@ -178,8 +181,7 @@ df <- read.csv(
 #| label: Calculate PR metrics and select thresholds
 #| echo: false
 
-library(cowplot)
-# Analyse site and generate PR curve
+# Analyse site and calculate PR metrics
 analyse_site <- function(data, site_name) {
 
   # Retain highest-scoring observation per cluster
@@ -241,10 +243,75 @@ analyse_site <- function(data, site_name) {
     arrange(desc(F1), desc(threshold)) %>%
     slice_head(n = 1)
 
+  # Return results
+  list(
+    site_data = site_data,
+    pr_data = pr_data,
+    selected_95 = selected_95,
+    selected_f1 = selected_f1,
+    no_skill_baseline = no_skill_baseline
+  )
+}
+
+
+# Analyse both sites
+results_mataroni <- analyse_site(df, "mataroni")
+results_gabaret <- analyse_site(df, "gabaret")
+```
+
+
+```{r}
+#| label: tbl-threshold_and_F1
+#| tbl-cap: "Selected thresholds and F1 scores to either have a recall of at least 95 % or to maximise the F1 score."
+#| echo: false
+
+threshold_summary <- bind_rows(
+  results_mataroni$selected_95 %>%
+    mutate(site = "Mataroni", method = "95% recall"),
+
+  results_mataroni$selected_f1 %>%
+    mutate(site = "Mataroni", method = "Maximum F1"),
+
+  results_gabaret$selected_95 %>%
+    mutate(site = "Gabaret", method = "95% recall"),
+
+  results_gabaret$selected_f1 %>%
+    mutate(site = "Gabaret", method = "Maximum F1")
+) %>%
+  select(site, method, threshold, F1) %>%
+  mutate(
+    site = factor(site, levels = c("Mataroni", "Gabaret")),
+    method = factor(method, levels = c("95% recall", "Maximum F1"))
+  ) %>%
+  arrange(site, method) %>%
+  mutate(
+    site = as.character(site),
+    method = as.character(method),
+    threshold = formatC(threshold, format = "f", digits = 5),
+    F1 = round(F1, 3)
+  )
+
+knitr::kable(
+  threshold_summary,
+  col.names = c("Site", "Classification method", "Threshold", "F1 score")
+)
+```
+
+The precision and recall of both threshold-selection methods are highlighted in (@fig-Precision_recall_curves).
+
+
+```{r}
+#| label: fig-Precision_recall_curves
+#| fig-cap: "Precision and recall predictions of the CNN model on gunshot observations in a) Mataroni and b) Gabaret. Thresholds were selected to either have at least 95% recall or to maximise the F1 score."
+#| echo: false
+
+# Function to generate PR curve
+plot_pr <- function(results, panel_label) {
+
   # Selected points
   selected_points <- bind_rows(
-    selected_95 %>% mutate(strategy = "95% recall"),
-    selected_f1 %>% mutate(strategy = "Maximum F1")
+    results$selected_95 %>% mutate(strategy = "95% recall"),
+    results$selected_f1 %>% mutate(strategy = "Maximum F1")
   )
 
   # Legend levels
@@ -254,18 +321,17 @@ analyse_site <- function(data, site_name) {
     "Maximum F1"
   )
 
-  # PR curve
-  pr_plot <- ggplot(pr_data, aes(recall, precision)) +
+  ggplot(results$pr_data, aes(recall, precision)) +
 
     geom_step(
-  colour = "#E6A855",
-  linewidth = 1,
-  direction = "hv"
+      colour = "#E6A855",
+      linewidth = 1,
+      direction = "hv"
     ) +
 
     geom_hline(
       aes(
-        yintercept = no_skill_baseline,
+        yintercept = results$no_skill_baseline,
         linetype = "No-skill baseline"
       ),
       colour = "grey40",
@@ -314,6 +380,8 @@ analyse_site <- function(data, site_name) {
       expand = c(0, 0)
     ) +
 
+    labs(tag = panel_label) +
+
     theme_classic() +
 
     theme(
@@ -325,31 +393,14 @@ analyse_site <- function(data, site_name) {
       plot.tag = element_text(size = 12, face = "bold"),
       plot.tag.position = c(0.01, 0.99)
     )
-
-  # Return results
-  list(
-    site_data = site_data,
-    pr_data = pr_data,
-    selected_95 = selected_95,
-    selected_f1 = selected_f1,
-    no_skill_baseline = no_skill_baseline,
-    plot = pr_plot
-  )
 }
 
 
-# Analyse both sites
-results_mataroni <- analyse_site(df, "mataroni")
-results_gabaret <- analyse_site(df, "gabaret")
-
-
-# Add panel labels and position legend
-p1 <- results_mataroni$plot +
-  labs(tag = "A") +
+# Generate individual plots
+p1 <- plot_pr(results_mataroni, "A") +
   theme(legend.position = "none")
 
-p2 <- results_gabaret$plot +
-  labs(tag = "B") +
+p2 <- plot_pr(results_gabaret, "B") +
   theme(
     legend.position = c(0.98, 0.98),
     legend.justification = c(1, 1)
@@ -365,15 +416,133 @@ final_plot <- plot_grid(
 )
 
 print(final_plot)
-
-
 ```
 
 
+Less false positives (FP) were observed in Mataroni than in Gabaret (@tbl-confusion_matrix), which is especially true for the 95 % recall threshold. Similarly, precision and specificity were highest for both classification methods in Mataroni and lowest for the 95 % recall classification method in Gabaret. 
+
+
+```{r}
+#| label: tbl-confusion_matrix
+#| tbl-cap: "Confusion matrix results of the CNN gunshot identification model showing true positives (TP), false positives (FP), true negatives (TN), false negatives (FN), and the prediction precision and specificity."
+#| echo: false
+# Calculate confusion matrices for selected thresholds
+
+calculate_confusion_matrix <- function(site_data, threshold) {
+
+  # Predicted classification
+  predicted_positive <- site_data$best_score >= threshold
+
+  # Actual classification
+  actual_positive <- site_data$gunshot == 1
+
+  # Confusion matrix components
+  TP <- sum(predicted_positive & actual_positive)
+  FP <- sum(predicted_positive & !actual_positive)
+  TN <- sum(!predicted_positive & !actual_positive)
+  FN <- sum(!predicted_positive & actual_positive)
+
+  # Classification metrics
+  precision <- if (TP + FP == 0) {
+    NA_real_
+  } else {
+    TP / (TP + FP)
+  }
+
+  specificity <- if (TN + FP == 0) {
+    NA_real_
+  } else {
+    TN / (TN + FP)
+  }
+
+  # Return results
+  tibble(
+    TP = TP,
+    FP = FP,
+    TN = TN,
+    FN = FN,
+    Precision = precision,
+    Specificity = specificity
+  )
+}
+
+
+# Generate confusion matrix results for both sites and methods
+
+confusion_summary <- bind_rows(
+
+  # Mataroni – 95% recall
+  calculate_confusion_matrix(
+    results_mataroni$site_data,
+    results_mataroni$selected_95$threshold
+  ) %>%
+    mutate(site = "Mataroni", method = "95% recall"),
+
+  # Mataroni – Maximum F1
+  calculate_confusion_matrix(
+    results_mataroni$site_data,
+    results_mataroni$selected_f1$threshold
+  ) %>%
+    mutate(site = "Mataroni", method = "Maximum F1"),
+
+  # Gabaret – 95% recall
+  calculate_confusion_matrix(
+    results_gabaret$site_data,
+    results_gabaret$selected_95$threshold
+  ) %>%
+    mutate(site = "Gabaret", method = "95% recall"),
+
+  # Gabaret – Maximum F1
+  calculate_confusion_matrix(
+    results_gabaret$site_data,
+    results_gabaret$selected_f1$threshold
+  ) %>%
+    mutate(site = "Gabaret", method = "Maximum F1")
+
+) %>%
+
+  # Arrange rows and columns
+  select(site, method, TP, FP, TN, FN, Precision, Specificity) %>%
+
+  mutate(
+    site = factor(site, levels = c("Mataroni", "Gabaret")),
+    method = factor(method, levels = c("95% recall", "Maximum F1"))
+  ) %>%
+
+  arrange(site, method) %>%
+
+  mutate(
+    site = as.character(site),
+    method = as.character(method),
+    Precision = round(Precision, 3),
+    Specificity = round(Specificity, 3)
+  )
+
+
+# Display table
+
+knitr::kable(
+  confusion_summary,
+  col.names = c(
+    "Site",
+    "Classification method",
+    "TP",
+    "FP",
+    "TN",
+    "FN",
+    "Precision",
+    "Specificity"
+  )
+)
+
+```
+
+In addition to the 16 fired gunshots for model validation, the CNN detected two more gunshots in Gabaret that could be manually verified by listening to the audio recordings.
 
 
 
-# 
+#  Discussion
+Short observation time, the false positives will probably increase over observation time. This makes it important to select a threshold that also reduces FP so for longer observations, the Maximum F1 score threshold selection method is preferencial. 
 
 The main features of Markdown are summarized here.
 The full documentation is on-line[^4].
