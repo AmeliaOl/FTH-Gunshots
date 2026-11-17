@@ -338,16 +338,6 @@ Figure&nbsp;1: Precision and recall predictions of the CNN model on gunshot obse
 <div aria-describedby="tbl-confusion_matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="cell table table-sm table-striped small">
-<colgroup>
-<col style="width: 13%">
-<col style="width: 33%">
-<col style="width: 4%">
-<col style="width: 4%">
-<col style="width: 6%">
-<col style="width: 4%">
-<col style="width: 15%">
-<col style="width: 18%">
-</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Site</th>
@@ -356,8 +346,6 @@ Figure&nbsp;1: Precision and recall predictions of the CNN model on gunshot obse
 <th style="text-align: right;">FP</th>
 <th style="text-align: right;">TN</th>
 <th style="text-align: right;">FN</th>
-<th style="text-align: right;">Precision</th>
-<th style="text-align: right;">Specificity</th>
 </tr>
 </thead>
 <tbody>
@@ -368,8 +356,6 @@ Figure&nbsp;1: Precision and recall predictions of the CNN model on gunshot obse
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">786</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">0.842</td>
-<td style="text-align: right;">0.996</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Mataroni</td>
@@ -378,8 +364,6 @@ Figure&nbsp;1: Precision and recall predictions of the CNN model on gunshot obse
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">786</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">0.842</td>
-<td style="text-align: right;">0.996</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Gabaret</td>
@@ -388,8 +372,6 @@ Figure&nbsp;1: Precision and recall predictions of the CNN model on gunshot obse
 <td style="text-align: right;">26</td>
 <td style="text-align: right;">414</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">0.409</td>
-<td style="text-align: right;">0.941</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Gabaret</td>
@@ -398,21 +380,19 @@ Figure&nbsp;1: Precision and recall predictions of the CNN model on gunshot obse
 <td style="text-align: right;">7</td>
 <td style="text-align: right;">433</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: right;">0.708</td>
-<td style="text-align: right;">0.984</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 <figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-tbl margin-caption" id="tbl-confusion_matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;2: Confusion matrix results of the CNN gunshot identification model showing true positives (TP), false positives (FP), true negatives (TN), false negatives (FN), and the prediction precision and specificity.
+Table&nbsp;2: Confusion matrix results of the CNN gunshot identification model showing true positives (TP), false positives (FP), true negatives (TN), false negatives (FN).
 </figcaption>
 </figure>
 </div>
 </div>
 <p></p>
-<p>Additional to the 16 fired gunshots for model validation, the CNN detected two more gunshots in Gabaret that could be manually verified by listening to the audio recordings.</p>
+<p>In addition to the 16 fired gunshots for model validation, the CNN detected two more gunshots in Gabaret that could be manually verified by listening to the audio recordings.</p>
 </section>
 <section id="discussion" class="level1 page-columns page-full" data-number="4">
 <h1 data-number="4"><span class="header-section-number">4</span> Discussion</h1>

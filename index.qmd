@@ -155,6 +155,7 @@ Text from Aude
 Text from Lukas
 
 
+
 # Results
 The convolutional neural network (CNN) model detected gunshots at high convidance levels with only one exception in Gabaret, leading to differences by the threshold-selection method in this site (@tbl-threshold_and_F1).
 
@@ -419,122 +420,61 @@ print(final_plot)
 ```
 
 
-Less false positives (FP) were observed in Mataroni than in Gabaret (@tbl-confusion_matrix), which is especially true for the 95 % recall threshold. Similarly, precision and specificity were highest for both classification methods in Mataroni and lowest for the 95 % recall classification method in Gabaret. 
+Less false positives (FP) were observed in Mataroni than in Gabaret (@tbl-confusion_matrix), which is especially true for the 95 % recall threshold. Using the maximum F1 threshold selection method in Gabaret resulted in less FP but to one undetected gunshot.
 
 
 ```{r}
 #| label: tbl-confusion_matrix
-#| tbl-cap: "Confusion matrix results of the CNN gunshot identification model showing true positives (TP), false positives (FP), true negatives (TN), false negatives (FN), and the prediction precision and specificity."
+#| tbl-cap: "Confusion matrix results of the CNN gunshot identification model showing true positives (TP), false positives (FP), true negatives (TN), false negatives (FN)."
 #| echo: false
-# Calculate confusion matrices for selected thresholds
 
 calculate_confusion_matrix <- function(site_data, threshold) {
-
-  # Predicted classification
   predicted_positive <- site_data$best_score >= threshold
-
-  # Actual classification
   actual_positive <- site_data$gunshot == 1
 
-  # Confusion matrix components
-  TP <- sum(predicted_positive & actual_positive)
-  FP <- sum(predicted_positive & !actual_positive)
-  TN <- sum(!predicted_positive & !actual_positive)
-  FN <- sum(!predicted_positive & actual_positive)
-
-  # Classification metrics
-  precision <- if (TP + FP == 0) {
-    NA_real_
-  } else {
-    TP / (TP + FP)
-  }
-
-  specificity <- if (TN + FP == 0) {
-    NA_real_
-  } else {
-    TN / (TN + FP)
-  }
-
-  # Return results
   tibble(
-    TP = TP,
-    FP = FP,
-    TN = TN,
-    FN = FN,
-    Precision = precision,
-    Specificity = specificity
+    TP = sum(predicted_positive & actual_positive),
+    FP = sum(predicted_positive & !actual_positive),
+    TN = sum(!predicted_positive & !actual_positive),
+    FN = sum(!predicted_positive & actual_positive)
   )
 }
 
-
-# Generate confusion matrix results for both sites and methods
-
 confusion_summary <- bind_rows(
-
-  # Mataroni – 95% recall
   calculate_confusion_matrix(
     results_mataroni$site_data,
     results_mataroni$selected_95$threshold
-  ) %>%
-    mutate(site = "Mataroni", method = "95% recall"),
+  ) %>% mutate(site = "Mataroni", method = "95% recall"),
 
-  # Mataroni – Maximum F1
   calculate_confusion_matrix(
     results_mataroni$site_data,
     results_mataroni$selected_f1$threshold
-  ) %>%
-    mutate(site = "Mataroni", method = "Maximum F1"),
+  ) %>% mutate(site = "Mataroni", method = "Maximum F1"),
 
-  # Gabaret – 95% recall
   calculate_confusion_matrix(
     results_gabaret$site_data,
     results_gabaret$selected_95$threshold
-  ) %>%
-    mutate(site = "Gabaret", method = "95% recall"),
+  ) %>% mutate(site = "Gabaret", method = "95% recall"),
 
-  # Gabaret – Maximum F1
   calculate_confusion_matrix(
     results_gabaret$site_data,
     results_gabaret$selected_f1$threshold
-  ) %>%
-    mutate(site = "Gabaret", method = "Maximum F1")
-
+  ) %>% mutate(site = "Gabaret", method = "Maximum F1")
 ) %>%
-
-  # Arrange rows and columns
-  select(site, method, TP, FP, TN, FN, Precision, Specificity) %>%
-
+  select(site, method, TP, FP, TN, FN) %>%
   mutate(
     site = factor(site, levels = c("Mataroni", "Gabaret")),
     method = factor(method, levels = c("95% recall", "Maximum F1"))
   ) %>%
-
   arrange(site, method) %>%
-
   mutate(
-    site = as.character(site),
-    method = as.character(method),
-    Precision = round(Precision, 3),
-    Specificity = round(Specificity, 3)
+    across(c(site, method), as.character)
   )
-
-
-# Display table
 
 knitr::kable(
   confusion_summary,
-  col.names = c(
-    "Site",
-    "Classification method",
-    "TP",
-    "FP",
-    "TN",
-    "FN",
-    "Precision",
-    "Specificity"
-  )
+  col.names = c("Site", "Classification method", "TP", "FP", "TN", "FN")
 )
-
 ```
 
 In addition to the 16 fired gunshots for model validation, the CNN detected two more gunshots in Gabaret that could be manually verified by listening to the audio recordings.
