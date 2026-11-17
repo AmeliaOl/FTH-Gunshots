@@ -298,7 +298,11 @@ knitr::kable(
 )
 ```
 
+<<<<<<< HEAD
 The precision and recall of both threshold-selection methods are highlighted in (@fig-Precision_recall_curves).
+=======
+The precision and racall of both threshold-selection methods are highlighted in (@fig-Precision_recall_curves)
+>>>>>>> 32cc080d608c590771fdee4dab51b2d2023d9ddc
 
 
 ```{r}
@@ -417,6 +421,7 @@ final_plot <- plot_grid(
 )
 
 print(final_plot)
+<<<<<<< HEAD
 ```
 
 
@@ -481,6 +486,130 @@ In addition to the 16 fired gunshots for model validation, the CNN detected two 
 
 
 
+=======
+```
+
+
+Less false positives (FP) were observed in Mataroni than in Gabaret (@tbl-confusion_matrix), which is especially true for the 95 % recall threshold. Similarly, precision and specificity were highest for both classification methods in Mataroni and lowest for the 95 % recall classification method in Gabaret. 
+
+
+```{r}
+#| label: tbl-confusion_matrix
+#| tbl-cap: "Confusion matrix results of the CNN gunshot identification model showing true positives (TP), false positives (FP), true negatives (TN), false negatives (FN), and the prediction precision and specificity."
+#| echo: false
+# Calculate confusion matrices for selected thresholds
+
+calculate_confusion_matrix <- function(site_data, threshold) {
+
+  # Predicted classification
+  predicted_positive <- site_data$best_score >= threshold
+
+  # Actual classification
+  actual_positive <- site_data$gunshot == 1
+
+  # Confusion matrix components
+  TP <- sum(predicted_positive & actual_positive)
+  FP <- sum(predicted_positive & !actual_positive)
+  TN <- sum(!predicted_positive & !actual_positive)
+  FN <- sum(!predicted_positive & actual_positive)
+
+  # Classification metrics
+  precision <- if (TP + FP == 0) {
+    NA_real_
+  } else {
+    TP / (TP + FP)
+  }
+
+  specificity <- if (TN + FP == 0) {
+    NA_real_
+  } else {
+    TN / (TN + FP)
+  }
+
+  # Return results
+  tibble(
+    TP = TP,
+    FP = FP,
+    TN = TN,
+    FN = FN,
+    Precision = precision,
+    Specificity = specificity
+  )
+}
+
+
+# Generate confusion matrix results for both sites and methods
+
+confusion_summary <- bind_rows(
+
+  # Mataroni – 95% recall
+  calculate_confusion_matrix(
+    results_mataroni$site_data,
+    results_mataroni$selected_95$threshold
+  ) %>%
+    mutate(site = "Mataroni", method = "95% recall"),
+
+  # Mataroni – Maximum F1
+  calculate_confusion_matrix(
+    results_mataroni$site_data,
+    results_mataroni$selected_f1$threshold
+  ) %>%
+    mutate(site = "Mataroni", method = "Maximum F1"),
+
+  # Gabaret – 95% recall
+  calculate_confusion_matrix(
+    results_gabaret$site_data,
+    results_gabaret$selected_95$threshold
+  ) %>%
+    mutate(site = "Gabaret", method = "95% recall"),
+
+  # Gabaret – Maximum F1
+  calculate_confusion_matrix(
+    results_gabaret$site_data,
+    results_gabaret$selected_f1$threshold
+  ) %>%
+    mutate(site = "Gabaret", method = "Maximum F1")
+
+) %>%
+
+  # Arrange rows and columns
+  select(site, method, TP, FP, TN, FN, Precision, Specificity) %>%
+
+  mutate(
+    site = factor(site, levels = c("Mataroni", "Gabaret")),
+    method = factor(method, levels = c("95% recall", "Maximum F1"))
+  ) %>%
+
+  arrange(site, method) %>%
+
+  mutate(
+    site = as.character(site),
+    method = as.character(method),
+    Precision = round(Precision, 3),
+    Specificity = round(Specificity, 3)
+  )
+
+
+# Display table
+
+knitr::kable(
+  confusion_summary,
+  col.names = c(
+    "Site",
+    "Classification method",
+    "TP",
+    "FP",
+    "TN",
+    "FN",
+    "Precision",
+    "Specificity"
+  )
+)
+
+```
+
+
+>>>>>>> 32cc080d608c590771fdee4dab51b2d2023d9ddc
 #  Discussion
 Short observation time, the false positives will probably increase over observation time. This makes it important to select a threshold that also reduces FP so for longer observations, the Maximum F1 score threshold selection method is preferencial. 
 
