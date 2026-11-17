@@ -238,22 +238,12 @@
 \end{figure}}
 \makeatother
 \usepackage{booktabs}
-\usepackage{longtable}
-\usepackage{array}
-\usepackage{multirow}
-\usepackage{wrapfig}
-\usepackage{float}
-\usepackage{colortbl}
-\usepackage{pdflscape}
-\usepackage{tabularx}
-\usepackage{xltabular}
-\usepackage{threeparttable}
-\usepackage{threeparttablex}
-\usepackage[normalem]{ulem}
-\usepackage{makecell}
-\usepackage{xcolor}
 \usepackage{caption}
+\usepackage{longtable}
+\usepackage{colortbl}
+\usepackage{array}
 \usepackage{anyfontsize}
+\usepackage{multirow}
 \definecolor{red}{RGB}{255, 0, 0}
 \definecolor{green}{RGB}{0, 255, 0}
 \definecolor{blue}{RGB}{0, 0, 255}
@@ -416,11 +406,11 @@
 % Remove page numbering from the first page
 \thispagestyle{empty}
 
-\section{Introduction}\label{introduction}
+\section{Introduction ----}\label{introduction--}
 
 Text from Clara and Amelia
 
-\section{Methods}\label{methods}
+\section{Methods ----}\label{methods--}
 
 \subsection{Study Sites}\label{study-sites}
 
@@ -434,9 +424,9 @@ Text from Aude
 
 Text from Lukas
 
-\section{Results}\label{results}
+\section{Results ----}\label{results--}
 
-The convolutional neural network model detected gunshots at high
+The convolutional neural network (CNN) model detected gunshots at high
 convidance levels with only one exception in Gabaret, leading to
 differences by the threshold-selection method in this site
 (Table~\ref{tbl-threshold_and_F1}).
@@ -451,40 +441,49 @@ differences by the threshold-selection method in this site
 
 \scriptsize
 
-\begin{longtable}[t]{llcc}
+{
+
+\begin{longtable}[]{@{}lllr@{}}
 
 \caption{\label{tbl-threshold_and_F1}Selected thresholds and F1 scores
 to either have a recall of at least 95 \% or to maximise the F1 score.}
 
 \tabularnewline
 
-\toprule
-Site & Classification<br>method & Threshold & F1 score\\
-\midrule
-Mataroni & 95\% recall & 1.00000 & 0.914\\
-Mataroni & Maximum F1 & 1.00000 & 0.914\\
-Gabaret & 95\% recall & 0.99996 & 0.581\\
-Gabaret & Maximum F1 & 1.00000 & 0.810\\
-\bottomrule
+\toprule\noalign{}
+Site & Classification method & Threshold & F1 score \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Mataroni & 95\% recall & 1.00000 & 0.914 \\
+Mataroni & Maximum F1 & 1.00000 & 0.914 \\
+Gabaret & 95\% recall & 0.99996 & 0.581 \\
+Gabaret & Maximum F1 & 1.00000 & 0.810 \\
 
 \end{longtable}
 
+}
+
 \normalsize
 
-The precision and racall of both threshold-selection methods are
-highlighted in (\textbf{?@fig-precision\_recall\_curves})
+The precision and recall of both threshold-selection methods are
+highlighted in (Figure~\ref{fig-Precision_recall_curves}).
 
 \scriptsize
 
-\begin{figure}[H]
+\begin{figure}
 
-{\centering \pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/Precision_recall_curves-1.pdf}}
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/fig-Precision_recall_curves-1.pdf}}
 
 }
 
-\caption{Precision and recall predictions of the CNN model on gunshot
-observations in a) Mataroni and b) Gabaret. Thresholds were selected to
-either have at least 95\% recall or to maximise the F1 score.}
+\caption{\label{fig-Precision_recall_curves}Precision and recall
+predictions of the CNN model on gunshot observations in a) Mataroni and
+b) Gabaret. Thresholds were selected to either have at least 95\% recall
+or to maximise the F1 score.}
 
 \end{figure}%
 
@@ -492,63 +491,41 @@ either have at least 95\% recall or to maximise the F1 score.}
 
 Less false positives (FP) were observed in Mataroni than in Gabaret
 (Table~\ref{tbl-confusion_matrix}), which is especially true for the 95
-\% recall threshold. Similarly, precision and specificity were highest
-for both classification methods in Mataroni and lowest for 95 \% recall
-classification method in Gabaret.
+\% recall threshold. Using the maximum F1 threshold selection method in
+Gabaret resulted in less FP but to one undetected gunshot.
 
 \scriptsize
 
 {
 
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1364}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.3333}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0455}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0455}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0606}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0455}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1515}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1818}}@{}}
+\begin{longtable}[]{@{}llrrrr@{}}
 
 \caption{\label{tbl-confusion_matrix}Confusion matrix results of the CNN
 gunshot identification model showing true positives (TP), false
-positives (FP), true negatives (TN), false negatives (FN), and the
-prediction precision and specificity.}
+positives (FP), true negatives (TN), false negatives (FN).}
 
 \tabularnewline
 
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Site
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Classification method
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-TP
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-FP
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-TN
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-FN
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Precision
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Specificity
-\end{minipage} \\
+Site & Classification method & TP & FP & TN & FN \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Mataroni & 95\% recall & 16 & 3 & 786 & 0 & 0.842 & 0.996 \\
-Mataroni & Maximum F1 & 16 & 3 & 786 & 0 & 0.842 & 0.996 \\
-Gabaret & 95\% recall & 18 & 26 & 414 & 0 & 0.409 & 0.941 \\
-Gabaret & Maximum F1 & 17 & 7 & 433 & 1 & 0.708 & 0.984 \\
+Mataroni & 95\% recall & 16 & 3 & 786 & 0 \\
+Mataroni & Maximum F1 & 16 & 3 & 786 & 0 \\
+Gabaret & 95\% recall & 18 & 26 & 414 & 0 \\
+Gabaret & Maximum F1 & 17 & 7 & 433 & 1 \\
 
 \end{longtable}
 
 }
 
 \normalsize
+
+In addition to the 16 fired gunshots for model validation, the CNN
+detected two more gunshots in Gabaret that could be manually verified by
+listening to the audio recordings.
 
 \section{Discussion}\label{discussion}
 

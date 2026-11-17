@@ -298,6 +298,7 @@ knitr::kable(
 )
 ```
 
+
 The precision and recall of both threshold-selection methods are highlighted in (@fig-Precision_recall_curves).
 
 
@@ -478,7 +479,6 @@ knitr::kable(
 ```
 
 In addition to the 16 fired gunshots for model validation, the CNN detected two more gunshots in Gabaret that could be manually verified by listening to the audio recordings.
-
 
 
 #  Discussion
