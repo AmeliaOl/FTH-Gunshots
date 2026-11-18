@@ -64,7 +64,6 @@ execute:
 #| label: Options
 #| include: false
 ### Customized R options for this document
-# Delete this chunk if you don't use R
 
 # Necessary packages. Add all packages used in the code here.
 packages_required <- c(
@@ -158,7 +157,6 @@ Text from Lukas
 
 # Results
 The convolutional neural network (CNN) model detected gunshots at high convidance levels with only one exception in Gabaret, leading to differences by the threshold-selection method in this site (@tbl-threshold_and_F1).
-
 ```{r}
 #| label: load data
 #| echo: false
@@ -298,7 +296,6 @@ knitr::kable(
 )
 ```
 
-
 The precision and recall of both threshold-selection methods are highlighted in (@fig-Precision_recall_curves).
 
 
@@ -418,6 +415,7 @@ final_plot <- plot_grid(
 )
 
 print(final_plot)
+
 ```
 
 
@@ -479,6 +477,7 @@ knitr::kable(
 ```
 
 In addition to the 16 fired gunshots for model validation, the CNN detected two more gunshots in Gabaret that could be manually verified by listening to the audio recordings.
+
 
 
 #  Discussion
