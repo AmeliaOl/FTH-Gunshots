@@ -474,18 +474,34 @@ print(overlap_periods)
 
 
 ############################### total recording time per site #############
-recording_hours_per_site <- df %>%
+
+library(lubridate)
+
+# 1. Calculate monitoring period per recorder
+recorder_duration <- df %>%
   mutate(
     start_datetime = ymd_hms(start_datetime, tz = "UTC"),
-    end_datetime = ymd_hms(end_datetime, tz = "UTC"),
-    recording_hours = as.numeric(
-      difftime(end_datetime, start_datetime, units = "hours")
-    )
+    end_datetime = ymd_hms(end_datetime, tz = "UTC")
   ) %>%
-  group_by(site_gunshot) %>%
+  group_by(site_gunshot, recorder_id) %>%
   summarise(
-    total_recording_hours = sum(recording_hours, na.rm = TRUE),
+    first_recording = min(start_datetime, na.rm = TRUE),
+    last_recording = max(end_datetime, na.rm = TRUE),
+    duration_hours = as.numeric(
+      difftime(last_recording, first_recording, units = "hours")
+    ),
     .groups = "drop"
   )
 
-recording_hours_per_site
+# 2. Sum monitoring periods per site
+site_duration <- recorder_duration %>%
+  group_by(site_gunshot) %>%
+  summarise(
+    n_recorders = n(),
+    total_duration_hours = sum(duration_hours),
+    total_duration_days = total_duration_hours / 24,
+    .groups = "drop"
+  )
+
+# 3. View results
+print(site_duration)
