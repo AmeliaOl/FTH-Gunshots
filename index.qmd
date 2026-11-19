@@ -479,7 +479,6 @@ knitr::kable(
 In addition to the 16 fired gunshots for model validation, the CNN detected two more gunshots in Gabaret that could be manually verified by listening to the audio recordings.
 
 
-
 #  Discussion
 Short observation time, the false positives will probably increase over observation time. This makes it important to select a threshold that also reduces FP so for longer observations, the Maximum F1 score threshold selection method is preferencial. 
 
