@@ -20,8 +20,8 @@ author:
 
   - name: Clara Laborczy
     affiliations:
-      - name: APT-BioGET
-    email: JD@example.org
+      - name: AgroParisTech - Université de Montpellier
+    email: clara.laborczy@agroparistech.fr
 
   - name: Amélia Olivier
     affiliations:
@@ -261,7 +261,7 @@ results_gabaret <- analyse_site(df, "gabaret")
 
 ```{r}
 #| label: tbl-threshold_and_F1
-#| tbl-cap: "Selected thresholds and F1 scores to either have a recall of at least 95 % or to maximise the F1 score."
+#| tbl-cap: "Selected thresholds and F1 scores to either have a recall of at least 95 % or to maximise the F1 score. CM = classification method"
 #| echo: false
 
 threshold_summary <- bind_rows(
@@ -292,7 +292,7 @@ threshold_summary <- bind_rows(
 
 knitr::kable(
   threshold_summary,
-  col.names = c("Site", "Classification method", "Threshold", "F1 score")
+  col.names = c("Site", "CM", "Threshold", "F1 score")
 )
 ```
 
@@ -424,7 +424,7 @@ Less false positives (FP) were observed in Mataroni than in Gabaret (@tbl-confus
 
 ```{r}
 #| label: tbl-confusion_matrix
-#| tbl-cap: "Confusion matrix results of the CNN gunshot identification model showing true positives (TP), false positives (FP), true negatives (TN), false negatives (FN)."
+#| tbl-cap: "Confusion matrix results of the CNN gunshot identification model showing true positives (TP), false positives (FP), true negatives (TN), false negatives (FN). CM = classification method"
 #| echo: false
 
 calculate_confusion_matrix <- function(site_data, threshold) {
@@ -472,7 +472,7 @@ confusion_summary <- bind_rows(
 
 knitr::kable(
   confusion_summary,
-  col.names = c("Site", "Classification method", "TP", "FP", "TN", "FN")
+  col.names = c("Site", "CM", "TP", "FP", "TN", "FN")
 )
 ```
 
@@ -487,177 +487,7 @@ The full documentation is on-line[^4].
 
 [^4]: <https://quarto.org/docs/authoring/markdown-basics.html/>
 
-## R and other code
 
-R code is included in code chunks:
-
-```{r}
-#| label: cars
-#| echo: true
-head(cars)
-```
-
-Similar chunks support other languages such as Python.
-This template focuses on R but can be used with any other code language supported by Quarto.
-
-## Figures
-
-::: {#fig-pressure fig-env="figure*"}
-```{r}
-#| label: pressure
-#| out-width: 80%
-plot(pressure)
-```
-
-Comparison of motorway and city driving ranges for 38 car models.
-:::
-
-Figures can be created by R code (@fig-pressure) in a division whose name starts with `#fig-`.
-Cross-references are made with the command `@label`, e.g.: `@fig-pressure`.
-
-In PDF, a figure can use the full width of the page by adding the options `fig-env="figure*"` to the header of the division.
-
-Images stored in a file are integrated into a piece of code by the `include_graphics()` function, see @fig-logo.
-
-::: {#fig-logo}
-```{r}
-#| label: logo
-#| out-width: 30%
-knitr::include_graphics("images/logo.png")
-```
-
-This is a logo.
-:::
-
-Systematically place these files in the `images` folder for the automation of GitHub pages.
-
-## Tables
-
-The horizontal `-` and vertical separators `|` allow you to draw a table according to Markdown syntax, but this is not the best method in R.
-
-Tables can also be produced by R code.
-The content of the table is in a dataframe.
-The `gt()` function from package *gt* formats it.
-Refer to the documentation of the package for details about formatting the output.
-
-::: {#tbl-iris}
-```{r}
-#| label: iris
-names(iris) <- c(
-  "Sepal length", 
-  "Sepal width", 
-  "Petal length",
-  "Petal width", 
-  "Species"
-)
-library("gt")
-head(iris) %>%
-  gt() ->
-  the_table
-
-if (knitr::is_latex_output()) {
-  # Reduce font size in PDF output
-  the_table %>% 
-    opt_table_font(size = px(9))
-} else {
-  # Simply print the table
-  the_table
-}
-```
-
-Table created by R in a data frame.
-:::
-
-By default, the tables is contained in its column.
-
-A full-width table is @tbl-Paracou.
-It is obtained with the option `fig-env="table*"` in the header of the division.
-
-::: {#tbl-Paracou fig-env="table*"}
-```{r}
-#| label: Paracou
-
-Intervention <- data.frame(
-  Treatment = c("Control", "T1", "T2", "T3"),
-  Timber = c(
-    "", 
-    "DBH $\\geq$ 50 cm, commercial species, $\\approx$ 10 trees/ha", 
-    "DBH $\\geq$ 50 cm, commercial species, $\\approx$ 10 trees/ha",
-    "DBH $\\geq$ 50 cm, commercial species, $\\approx$ 10 trees/ha"
-  ),
-  Thinning = c(
-    "", 
-    "", 
-    "DBH $\\geq$ 40 cm, non-valuable species, $\\approx$ 30 trees/ha", 
-    "DBH $\\geq$ 50 cm, non-valuable species, $\\approx$ 15 trees/ha  "
-  ),
-  Fuelwood = c(
-    "", 
-    "", 
-    "", 
-    "40 cm $\\leq$ DBH $\\leq$ 50 cm, non-valuable species, $\\approx$ 15 trees/ha"
-  ),
-  AGBLost = c(0, "$[12\\%-33\\%]$", "$[33\\%-56\\%]$", "$[35\\%-56\\%]$")
-)
-names(Intervention)[5] <- "%AGB lost"
-Intervention %>% 
-  gt() %>% 
-  # Interpret cell contents as markdow
-  fmt_markdown() %>% 
-  # Set column widths in %
-  cols_width(
-    Treatment ~ pct(10),
-    Timber ~ pct(25),
-    Thinning ~ pct(25),
-    Fuelwood ~ pct(30),
-    `%AGB lost` ~ pct(10)
-  ) ->
-  the_table
-
-if (knitr::is_latex_output()) {
-  # Reduce font size in PDF output
-  the_table %>% 
-    opt_table_font(size = px(11))
-} else {
-  # Simply print the table
-  the_table
-}
-```
-
-Large table with maths, on two columns in PDF.
-:::
-
-Note that tables can't be shown on the first page of the PDF output of the Stylish Article template: they would conflict with the table of contents.
-
-## Lists
-
-Lists are indicated by `*`, `+` and `-` (three hierarchical levels) or numbers `1.`, `i.` and `A.` (numbered lists).
-Indentation of lists indicates their level: `*`, `+` and `-` may be replaced by `-` at all levels, but four spaces are needed to nest a list into another.
-
-- First element of a list
-  - sub-list
-- Second element
-- Continuation of the list
-
-Leave an empty line before and after the list, but not between its items.
-
-## Math
-
-Equations in LaTeX format can be inserted inline, like $A = \pi r^2$ or isolated like $$e^{i \pi} = -1.$$
-
-They can be numbered, see @eq-disk, after adding them a label:
-
-$$  A = \pi r^2.$$ {#eq-disk}
-
-## Cross-references
-
-Figures and tables have a label declared in their division `tbl-xxx` or `fig-yyy`, starting with `fig-` or `tbl-`.
-
-For equations, the label is added manually by the code `{#eq-xxx}` after the end of the equation.
-
-Sections can be tagged by ending their title with `{#sec-yyy}`.
-
-In all cases, the call to the reference is made by `@`.
 
 ## Bibliography
 
@@ -676,100 +506,6 @@ More than a thousand styles are available[^5] and their URL can be used instead 
 
 ```         
 csl: https://www.zotero.org/styles/xxx
-```
-
-## Forcing line breaks
-
-Hyphenation is handled automatically in LaTeX.
-If a word is not hyphenated correctly, add its hyphenation in the preamble of the file with the command `hyphenation` (words are separated by spaces, hyphenation locations are represented by dashes).
-
-If LaTeX can't find a solution for the line break, for example because some code is too long a non-breaking block, add the LaTeX command `\break` to the line break location.
-Do not leave a space before the command.
-The HTML document ignores LaTeX commands.
-
-## Languages
-
-Languages are declared in the document header.
-
-The main language of the document (`lang`) changes the name of some elements, such as the table of contents.
-The change of language in the document (one of `otherlangs`) is managed in LaTeX (but not fully in HTML).
-
-For a single word, to ensure correct hyphenation in LaTeX, use the following command, ignored un HTML:
-
-```         
-\foreignlanguage{italian}{ciao}
-```
-
-For a paragraph, to also ensure correct quotes and punctuation spacing, use
-
-```         
-::: {lang=fr}
-"Bonjour": en français!
-:::
-```
-
-to obtain:
-
-::: {lang="fr"}
-"Bonjour": en français!
-:::
-
-The current language has an effect only in LaTeX output: a space is added before double punctuation in French, the size of spaces is larger at the beginning of sentences in English, etc.
-
-## Text color
-
-This template includes the "color-text" filter for Quarto.
-It makes colored text possible using the `[content]{color=<name>}` syntax.
-[This is a red example]{color="red"}.
-Defined colors are blue, green and red.
-To add more colors, they must be defined in the document header in `format:`, `stylisharticle-pdf:`, `header-includes:` .
-This is the code for "grey":
-
-```         
-    \definecolor{grey}{RGB}{191, 191, 191}
-```
-
-They must also be included in a `.css` file declared in `format:`, `stylisharticle-html:`
-
-```         
-    css: colors.css
-```
-
-In this css, colors are declared by
-
-```         
-.color-grey {color: rgb(191, 191, 191);}
-```
-
-# .gitignore
-
-Copy this content to the `.gitignore` file:
-
-```         
-# RStudio files and folders
-.Rproj.user
-.Rhistory
-.RData
-.Ruserdata
-
-# Mac OS
-.DS_Store
-
-# Output
-/*.html
-/*.pdf
-/*.tex
-# Intermediate files
-/nul
-/*.aux
-/*.log
-/*.toc
-# Working folders
-/*_files/
-/*_cache/
-
-# Template (copied from _extensions)
-/stylisharticle.cls
 ```
 
 # GitHub Action
@@ -813,10 +549,3 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 ```
-
-# Caveats
-
-Quarto does not yet support all features of R Markdown.
-Unsolved issues are listed here, as of version 1.9:
-
-- The `column` options in code chunks or `{.column-xxx}` div's can't be used in this template. They interfere with the two-column LaTeX layout. The template relies on other techniques to print full-width figures and tables.

@@ -8,7 +8,6 @@
 \PassOptionsToPackage{babel}{csquotes}
 %
 \documentclass[
-  french,
   british,
   11pt,
 ]{stylisharticle}
@@ -69,46 +68,6 @@
 \fi
 \makeatother
 
-\usepackage{color}
-\usepackage{fancyvrb}
-\newcommand{\VerbBar}{|}
-\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
-\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
-% Add ',fontsize=\small' for more characters per line
-\usepackage{framed}
-\definecolor{shadecolor}{RGB}{241,243,245}
-\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
-\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
-\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
-\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
-\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
-\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
-\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
-\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
-\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
-\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
-\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
-\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
-\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
-\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
-\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
-\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
-\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
-\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
-\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
-\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
-\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
-\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
-\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
-\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
-\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
 
 \usepackage{longtable,booktabs,array}
 \newcounter{none} % for unnumbered tables
@@ -237,13 +196,6 @@
 \twocolumn
 \end{figure}}
 \makeatother
-\usepackage{booktabs}
-\usepackage{caption}
-\usepackage{longtable}
-\usepackage{colortbl}
-\usepackage{array}
-\usepackage{anyfontsize}
-\usepackage{multirow}
 \definecolor{red}{RGB}{255, 0, 0}
 \definecolor{green}{RGB}{0, 255, 0}
 \definecolor{blue}{RGB}{0, 0, 255}
@@ -340,7 +292,7 @@
       {Amélia Olivier}%
     \textsuperscript{%
       %
-      2%
+      3%
       %
     }%
     ,
@@ -367,6 +319,18 @@
     }
     \affiliation{%
       \textsuperscript{2}%
+      AgroParisTech - Université de Montpellier%
+      %
+      %
+      %
+      %
+      %
+      %
+      %
+      %
+    }
+    \affiliation{%
+      \textsuperscript{3}%
       APT-BioGET%
       %
       %
@@ -446,12 +410,13 @@ differences by the threshold-selection method in this site
 \begin{longtable}[]{@{}lllr@{}}
 
 \caption{\label{tbl-threshold_and_F1}Selected thresholds and F1 scores
-to either have a recall of at least 95 \% or to maximise the F1 score.}
+to either have a recall of at least 95 \% or to maximise the F1 score.
+CM = classification method}
 
 \tabularnewline
 
 \toprule\noalign{}
-Site & Classification method & Threshold & F1 score \\
+Site & CM & Threshold & F1 score \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -502,12 +467,13 @@ Gabaret resulted in less FP but to one undetected gunshot.
 
 \caption{\label{tbl-confusion_matrix}Confusion matrix results of the CNN
 gunshot identification model showing true positives (TP), false
-positives (FP), true negatives (TN), false negatives (FN).}
+positives (FP), true negatives (TN), false negatives (FN). CM =
+classification method}
 
 \tabularnewline
 
 \toprule\noalign{}
-Site & Classification method & TP & FP & TN & FN \\
+Site & CM & TP & FP & TN & FN \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -537,208 +503,6 @@ threshold selection method is preferencial.
 The main features of Markdown are summarized here. The full
 documentation is on-line\footnote{\url{https://quarto.org/docs/authoring/markdown-basics.html/}}.
 
-\subsection{R and other code}\label{r-and-other-code}
-
-R code is included in code chunks:
-
-\scriptsize
-
-\begin{Shaded}
-\begin{Highlighting}[]
-\FunctionTok{head}\NormalTok{(cars)}
-\end{Highlighting}
-\end{Shaded}
-
-\begin{verbatim}
-  speed dist
-1     4    2
-2     4   10
-3     7    4
-4     7   22
-5     8   16
-6     9   10
-\end{verbatim}
-
-\normalsize
-
-Similar chunks support other languages such as Python. This template
-focuses on R but can be used with any other code language supported by
-Quarto.
-
-\subsection{Figures}\label{figures}
-
-\begin{figure*}
-
-\centering{
-
-\scriptsize
-
-\includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{index_files/figure-pdf/pressure-1.pdf}
-
-\normalsize
-
-}
-
-\caption{\label{fig-pressure}Comparison of motorway and city driving
-ranges for 38 car models.}
-
-\end{figure*}%
-
-Figures can be created by R code (Figure~\ref{fig-pressure}) in a
-division whose name starts with \texttt{\#fig-}. Cross-references are
-made with the command \texttt{@label}, e.g.: \texttt{@fig-pressure}.
-
-In PDF, a figure can use the full width of the page by adding the
-options \texttt{fig-env="figure*"} to the header of the division.
-
-Images stored in a file are integrated into a piece of code by the
-\texttt{include\_graphics()} function, see Figure~\ref{fig-logo}.
-
-\begin{figure}
-
-\centering{
-
-\scriptsize
-
-\includegraphics[width=0.3\linewidth,height=\textheight,keepaspectratio]{images/logo.png}
-
-\normalsize
-
-}
-
-\caption{\label{fig-logo}This is a logo.}
-
-\end{figure}%
-
-Systematically place these files in the \texttt{images} folder for the
-automation of GitHub pages.
-
-\subsection{Tables}\label{tables}
-
-The horizontal \texttt{-} and vertical separators \texttt{\textbar{}}
-allow you to draw a table according to Markdown syntax, but this is not
-the best method in R.
-
-Tables can also be produced by R code. The content of the table is in a
-dataframe. The \texttt{gt()} function from package \emph{gt} formats it.
-Refer to the documentation of the package for details about formatting
-the output.
-
-\begin{table}
-
-\caption{\label{tbl-iris}Table created by R in a data frame.}
-
-\centering{
-
-\scriptsize
-
-\fontsize{7.0pt}{8.0pt}\selectfont
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrc}
-\toprule
-Sepal length & Sepal width & Petal length & Petal width & Species \\ 
-\midrule\addlinespace[2.5pt]
-5.1 & 3.5 & 1.4 & 0.2 & setosa \\ 
-4.9 & 3.0 & 1.4 & 0.2 & setosa \\ 
-4.7 & 3.2 & 1.3 & 0.2 & setosa \\ 
-4.6 & 3.1 & 1.5 & 0.2 & setosa \\ 
-5.0 & 3.6 & 1.4 & 0.2 & setosa \\ 
-5.4 & 3.9 & 1.7 & 0.4 & setosa \\ 
-\bottomrule
-\end{tabular*}
-
-\normalsize
-
-}
-
-\end{table}%
-
-By default, the tables is contained in its column.
-
-A full-width table is Table~\ref{tbl-Paracou}. It is obtained with the
-option \texttt{fig-env="table*"} in the header of the division.
-
-\begin{table*}
-
-\caption{\label{tbl-Paracou}Large table with maths, on two columns in
-PDF.}
-
-\centering{
-
-\scriptsize
-
-\fontsize{8.0pt}{10.0pt}\selectfont
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{\dimexpr 0.10\linewidth -2\tabcolsep-1.5\arrayrulewidth}>{\raggedright\arraybackslash}p{\dimexpr 0.25\linewidth -2\tabcolsep-1.5\arrayrulewidth}>{\raggedright\arraybackslash}p{\dimexpr 0.25\linewidth -2\tabcolsep-1.5\arrayrulewidth}>{\raggedright\arraybackslash}p{\dimexpr 0.30\linewidth -2\tabcolsep-1.5\arrayrulewidth}>{\raggedright\arraybackslash}p{\dimexpr 0.10\linewidth -2\tabcolsep-1.5\arrayrulewidth}}
-\toprule
-Treatment & Timber & Thinning & Fuelwood & \%AGB lost \\ 
-\midrule\addlinespace[2.5pt]
-Control &  &  &  & 0 \\ 
-T1 & DBH \(\geq\) 50 cm, commercial species, \(\approx\) 10 trees/ha &  &  & \([12\%-33\%]\) \\ 
-T2 & DBH \(\geq\) 50 cm, commercial species, \(\approx\) 10 trees/ha & DBH \(\geq\) 40 cm, non-valuable species, \(\approx\) 30 trees/ha &  & \([33\%-56\%]\) \\ 
-T3 & DBH \(\geq\) 50 cm, commercial species, \(\approx\) 10 trees/ha & DBH \(\geq\) 50 cm, non-valuable species, \(\approx\) 15 trees/ha & 40 cm \(\leq\) DBH \(\leq\) 50 cm, non-valuable species, \(\approx\) 15 trees/ha & \([35\%-56\%]\) \\ 
-\bottomrule
-\end{tabular*}
-
-\normalsize
-
-}
-
-\end{table*}%
-
-Note that tables can't be shown on the first page of the PDF output of
-the Stylish Article template: they would conflict with the table of
-contents.
-
-\subsection{Lists}\label{lists}
-
-Lists are indicated by \texttt{*}, \texttt{+} and \texttt{-} (three
-hierarchical levels) or numbers \texttt{1.}, \texttt{i.} and \texttt{A.}
-(numbered lists). Indentation of lists indicates their level:
-\texttt{*}, \texttt{+} and \texttt{-} may be replaced by \texttt{-} at
-all levels, but four spaces are needed to nest a list into another.
-
-\begin{itemize}
-\tightlist
-\item
-  First element of a list
-
-  \begin{itemize}
-  \tightlist
-  \item
-    sub-list
-  \end{itemize}
-\item
-  Second element
-\item
-  Continuation of the list
-\end{itemize}
-
-Leave an empty line before and after the list, but not between its
-items.
-
-\subsection{Math}\label{math}
-
-Equations in LaTeX format can be inserted inline, like \(A = \pi r^2\)
-or isolated like \[e^{i \pi} = -1.\]
-
-They can be numbered, see Equation~\ref{eq-disk}, after adding them a
-label:
-
-\begin{equation}\protect\phantomsection\label{eq-disk}{  A = \pi r^2.}\end{equation}
-
-\subsection{Cross-references}\label{cross-references}
-
-Figures and tables have a label declared in their division
-\texttt{tbl-xxx} or \texttt{fig-yyy}, starting with \texttt{fig-} or
-\texttt{tbl-}.
-
-For equations, the label is added manually by the code
-\texttt{\{\#eq-xxx\}} after the end of the equation.
-
-Sections can be tagged by ending their title with
-\texttt{\{\#sec-yyy\}}.
-
-In all cases, the call to the reference is made by \texttt{@}.
-
 \subsection{Bibliography}\label{bibliography}
 
 Bibliographic references included in the \texttt{.bib} file declared in
@@ -761,80 +525,6 @@ csl: https://www.zotero.org/styles/xxx
 \end{verbatim}
 
 \subsection{Forcing line breaks}\label{forcing-line-breaks}
-
-Hyphenation is handled automatically in LaTeX. If a word is not
-hyphenated correctly, add its hyphenation in the preamble of the file
-with the command \texttt{hyphenation} (words are separated by spaces,
-hyphenation locations are represented by dashes).
-
-If LaTeX can't find a solution for the line break, for example because
-some code is too long a non-breaking block, add the LaTeX command
-\texttt{\textbackslash{}break} to the line break location. Do not leave
-a space before the command. The HTML document ignores LaTeX commands.
-
-\subsection{Languages}\label{languages}
-
-Languages are declared in the document header.
-
-The main language of the document (\texttt{lang}) changes the name of
-some elements, such as the table of contents. The change of language in
-the document (one of \texttt{otherlangs}) is managed in LaTeX (but not
-fully in HTML).
-
-For a single word, to ensure correct hyphenation in LaTeX, use the
-following command, ignored un HTML:
-
-\begin{verbatim}
-\foreignlanguage{italian}{ciao}
-\end{verbatim}
-
-For a paragraph, to also ensure correct quotes and punctuation spacing,
-use
-
-\begin{verbatim}
-::: {lang=fr}
-"Bonjour": en français!
-:::
-\end{verbatim}
-
-to obtain:
-
-\begin{otherlanguage}{french}
-
-\enquote{Bonjour}: en français!
-
-\end{otherlanguage}
-
-The current language has an effect only in LaTeX output: a space is
-added before double punctuation in French, the size of spaces is larger
-at the beginning of sentences in English, etc.
-
-\subsection{Text color}\label{text-color}
-
-This template includes the \enquote{color-text} filter for Quarto. It
-makes colored text possible using the
-\texttt{{[}content{]}\{color=\textless{}name\textgreater{}\}} syntax.
-\textcolor{red}{This is a red example}. Defined colors are blue, green
-and red. To add more colors, they must be defined in the document header
-in \texttt{format:}, \texttt{stylisharticle-pdf:},
-\texttt{header-includes:} . This is the code for \enquote{grey}:
-
-\begin{verbatim}
-    \definecolor{grey}{RGB}{191, 191, 191}
-\end{verbatim}
-
-They must also be included in a \texttt{.css} file declared in
-\texttt{format:}, \texttt{stylisharticle-html:}
-
-\begin{verbatim}
-    css: colors.css
-\end{verbatim}
-
-In this css, colors are declared by
-
-\begin{verbatim}
-.color-grey {color: rgb(191, 191, 191);}
-\end{verbatim}
 
 \section{.gitignore}\label{gitignore}
 

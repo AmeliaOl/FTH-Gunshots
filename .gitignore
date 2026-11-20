@@ -1,4 +1,5 @@
-.Rproj.user/
+# RStudio files and folders
+.Rproj.user
 .Rhistory
 .RData
 .Ruserdata
@@ -7,15 +8,21 @@
 /*figures/
 /*data/
 
+# Mac OS
+.DS_Store
 
-# Quarto / LaTeX generated files
-*_files/
-*.tex
-*.log
-*.aux
-*.out
-*.toc
-*.fls
-*.fdb_latexmk
-*.synctex.gz
+# Output
+/*.html
+/*.pdf
+/*.tex
+# Intermediate files
+/nul
+/*.aux
+/*.log
+/*.toc
+# Working folders
+/*_files/
+/*_cache/
 
+# Template (copied from _extensions)
+/stylisharticle.cls
