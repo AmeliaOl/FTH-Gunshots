@@ -1,8 +1,21 @@
-.Rproj.user
+.Rproj.user/
 .Rhistory
 .RData
 .Ruserdata
 
-/*.Rproj
+*.Rproj
 /*figures/
 /*data/
+
+
+# Quarto / LaTeX generated files
+*_files/
+*.tex
+*.log
+*.aux
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
