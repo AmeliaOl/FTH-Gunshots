@@ -9,7 +9,18 @@ library(data.table) # the way datasets are processed here (different from dplyr)
 # Import data as data frames
 data <- as.data.table(fread(here("data", "derived_data", "data_potentialgunshots_distances.csv")))
 
+# 0. Annotations checked by listening (Excel) replace those of the CSV ----
+# Sheet "FP": false positives above the thresholds, listened to and annotated.
+# true_positive = 1 -> real gunshot outside the controlled experiment (hunting?)
 
+excel_annot <- as.data.table(read.xlsx(here("data", "derived_data", "False_positives_by_threshold.xlsx"),
+                                       sheet = "FP"))
+excel_annot <- unique(excel_annot[!is.na(cluster_id),
+                                  .(site_gunshot, cluster_id,
+                                    xl_sound = detected_sound, xl_tp = true_positive)],
+                      by = c("site_gunshot", "cluster_id"))
+data[excel_annot, on = .(site_gunshot, cluster_id),
+     `:=`(detected_sound = i.xl_sound, true_positive = i.xl_tp)]
 
 # 1. Thresholds to compare ----
 # Selected in precision-recall_curve_F1.R
@@ -58,16 +69,16 @@ categorise_sound <- function(x) {
   x <- tolower(trimws(gsub("\\s+", " ", x)))
   
   fcase(
-    is.na(x) | x == "",
-    "Not checked",
     grepl("forest|machine|\\bcar\\b|exploitation|tractor", x),
-    "Logging machinery and vehicles",
+    "Forestry",
     grepl("branch|tree|chablis|chute|tombe", x),
     "Falling branches and trees",
     grepl("rain|pluie", x),
     "Rain",
     grepl("bird|frog|monkey|circade|cicada|fly|insect|animal", x),
     "Animals",
+    grepl("human|humain|voice|voix", x),
+    "Human activity",
     default = "Unidentified"
   )
 }
@@ -97,12 +108,12 @@ fp_counts <- rbindlist(lapply(seq_len(nrow(thresholds)), function(i) {
 
 # 5. Build the table: one row per sound, one column per threshold ----
 
-sound_levels <- c("Logging machinery and vehicles",
+sound_levels <- c("Forestry",
                   "Falling branches and trees",
                   "Rain",
                   "Animals",
-                  "Unidentified",
-                  "Not checked")
+                  "Human activity",
+                  "Unidentified")
 
 fp_counts[, sound_category := factor(sound_category, levels = sound_levels)]
 fp_counts[, column_name := factor(column_name, levels = thresholds$column_name)]
@@ -133,7 +144,9 @@ library(gt)
 
 table_fp_gt <- gt(table_fp) |>
   tab_header(title = "False positives by type of sound") |>
+  tab_source_note("Four detections outside the controlled gunshot windows were confirmed as real gunshots (likely hunting) and are not counted as false positives.") |>
   cols_align(align = "center", columns = all_of(num_cols)) |>
+  cols_width(1 ~ px(200), everything() ~ px(150)) |>
   tab_style(style = cell_text(weight = "bold"),
             locations = cells_body(rows = `Sound detected` == "Total false positives"))
 
