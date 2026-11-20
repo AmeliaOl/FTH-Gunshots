@@ -20,8 +20,8 @@ author:
 
   - name: Clara Laborczy
     affiliations:
-      - name: APT-BioGET
-    email: JD@example.org
+      - name: AgroParisTech - Université de Montpellier
+    email: clara.laborczy@agroparistech.fr
 
   - name: Amélia Olivier
     affiliations:
