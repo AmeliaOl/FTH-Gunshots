@@ -69,6 +69,8 @@ categorise_sound <- function(x) {
   x <- tolower(trimws(gsub("\\s+", " ", x)))
   
   fcase(
+    grepl("unknown|unclear", x),
+    "Unidentified",
     grepl("forest|machine|\\bcar\\b|exploitation|tractor", x),
     "Forestry",
     grepl("branch|tree|chablis|chute|tombe", x),
@@ -154,3 +156,4 @@ table_fp_gt
 
 # Save as an image for the report
 # gtsave(table_fp_gt, here("analyses", "table_false_positives_by_sound.png"))
+
