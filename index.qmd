@@ -155,6 +155,16 @@ Text from Aude.
 
 Text from Lukas.
 
+Text from Aude
+
+## Protocol
+
+Text from Aude
+
+## Data Treatment
+
+Text from Lukas
+
 ```{r}
 #| label: load data
 #| echo: false
@@ -208,6 +218,7 @@ mataroni_hours <- site_duration %>%
 ```
 
 The total recording time across all recorders was `r round(mataroni_hours, 2)` h in Mataroni and `r round(gabaret_hours, 2)` h in Gabaret.
+
 Due to an inflation in FP and TN with longer observation time, we adjusted them by time.
 
 $$FP_{adj}=\frac{FP}{T}*T_{ref}$$ 
@@ -215,7 +226,7 @@ $$TN_{adj}=\frac{TN}{T}*T_{ref}$$
 
 With T = observation time at given sample site and $T_{ref}$ = observation time at Gabaret.
 
-$F1_{adj}=2*\frac{Precision_{adj}*RecallPrecision}{Precision_{adj}+Recall}$
+$$F1_{adj}=2*\frac{Precision_{adj}*RecallPrecision}{Precision_{adj}+Recall}$$
 
 ```{r}
 
