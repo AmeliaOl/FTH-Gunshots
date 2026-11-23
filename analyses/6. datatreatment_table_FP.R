@@ -29,12 +29,10 @@ data[excel_annot, on = .(site_gunshot, cluster_id),
 #   Gabaret : threshold = 0.99996 (95% recall)
 
 thresholds <- data.table(
-  site_gunshot = c("mataroni", "gabaret", "gabaret"),
-  threshold    = c(1, 0.99996, 1),
-  column_name  = c("Mataroni_F1", "Gabaret_95", "Gabaret_F1")
+  site_gunshot = c("mataroni", "mataroni", "gabaret", "gabaret"),
+  threshold    = c(1, 1, 0.99996, 1),
+  column_name  = c("Mataroni_95", "Mataroni_F1", "Gabaret_95", "Gabaret_F1")
 )
-
-
 
 # 2. Keep the highest-scoring observation per cluster ----
 # Same rule as in precision-recall_curve_F1.R:
@@ -143,10 +141,10 @@ print(table_fp)
 library(gt)
 
 table_fp_gt <- gt(table_fp) |>
-  tab_spanner(label = "Mataroni", columns = Mataroni_F1) |>
+  tab_spanner(label = "Mataroni", columns = c(Mataroni_95, Mataroni_F1)) |>
   tab_spanner(label = "Gabaret",  columns = c(Gabaret_95, Gabaret_F1)) |>
-  cols_label(Mataroni_F1 = "Maximum F1",
-             Gabaret_95  = "95% recall", Gabaret_F1 = "Maximum F1") |>
+  cols_label(Mataroni_95 = "95% recall", Mataroni_F1 = "Maximum F1",
+             Gabaret_95  = "95% recall", Gabaret_F1  = "Maximum F1") |>
   cols_align(align = "center", columns = all_of(num_cols)) |>
   cols_width(1 ~ px(200), everything() ~ px(110)) |>
   tab_style(style = cell_text(weight = "bold"),
