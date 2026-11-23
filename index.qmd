@@ -57,9 +57,6 @@ execute:
   cache: false
 ---
 
-
-
-
 ```{r}
 #| label: Options
 #| include: false
@@ -77,7 +74,8 @@ packages_required <- c(
   "purrr",
   "patchwork",
   "cowplot",
-  "here"
+  "here",
+  "lubridate"
 )
 # Already installed?
 packages_installed <- vapply(
@@ -144,19 +142,19 @@ set.seed(973)
 Text from Clara and Amelia
 
 # Methods
+
 ## Study Sites
+
 Text from Aude
 
 ## Protocol
+
 Text from Aude
 
 ## Data Treatment
+
 Text from Lukas
 
-
-
-# Results
-The convolutional neural network (CNN) model detected gunshots at high convidance levels with only one exception in Gabaret, leading to differences by the threshold-selection method in this site (@tbl-threshold_and_F1).
 ```{r}
 #| label: load data
 #| echo: false
@@ -175,14 +173,56 @@ df <- read.csv(
 
 ```
 
+```{r}
+#| label: total observed time by site
+#| echo: false
+
+site_duration <- df %>%
+  mutate(
+    start_datetime = ymd_hms(start_datetime, tz = "UTC"),
+    end_datetime = ymd_hms(end_datetime, tz = "UTC")
+  ) %>%
+  group_by(site_gunshot, recorder_id) %>%
+  summarise(
+    duration_hours = as.numeric(
+      difftime(
+        max(end_datetime, na.rm = TRUE),
+        min(start_datetime, na.rm = TRUE),
+        units = "hours"
+      )
+    ),
+    .groups = "drop"
+  ) %>%
+  summarise(
+    total_duration_hours = sum(duration_hours),
+    .by = site_gunshot
+  )
+
+gabaret_hours <- site_duration %>%
+  filter(site_gunshot == "gabaret") %>%
+  pull(total_duration_hours)
+
+mataroni_hours <- site_duration %>%
+  filter(site_gunshot == "mataroni") %>%
+  pull(total_duration_hours)
+```
+
+The total recording time across all recorders was `r round(mataroni_hours, 2)` h in Mataroni and `r round(gabaret_hours, 2)` h in Gabaret.
+Due to an inflation in FP with longer observation time, we adjusted them by time.
+
+$FP_{adjusted}=\frac{FP}{T}*T_{reference}$
+
+With T = observation time at given sample site and $T_{reference}$ = observation time at Gabaret.
 
 ```{r}
+
 #| label: Calculate PR metrics and select thresholds
 #| echo: false
 
 # Analyse site and calculate PR metrics
-analyse_site <- function(data, site_name) {
-
+analyse_site <- function(data, site_name, monitoring_hours,
+                         reference_hours = 355) {
+  
   # Retain highest-scoring observation per cluster
   site_data <- data %>%
     filter(site_gunshot == site_name) %>%
@@ -190,43 +230,66 @@ analyse_site <- function(data, site_name) {
     arrange(desc(best_score), original_row, .by_group = TRUE) %>%
     slice_head(n = 1) %>%
     ungroup()
-
+  
   # No-skill baseline
   no_skill_baseline <- mean(site_data$gunshot == 1)
-
+  
+  # Calculate time-adjustment factor
+  time_adjustment <- reference_hours / monitoring_hours
+  
   # Evaluate all observed thresholds
   thresholds <- site_data %>%
     filter(best_score >= 0.5, best_score <= 1) %>%
     distinct(best_score) %>%
     pull(best_score) %>%
     sort(decreasing = TRUE)
-
+  
   pr_data <- map_dfr(thresholds, function(threshold) {
-
+    
     predicted_positive <- site_data$best_score >= threshold
-
+    
     TP <- sum(predicted_positive & site_data$gunshot == 1)
     FP <- sum(predicted_positive & site_data$gunshot == 0)
     FN <- sum(!predicted_positive & site_data$gunshot == 1)
-
-    precision <- if (TP + FP == 0) NA_real_ else TP / (TP + FP)
-    recall <- if (TP + FN == 0) NA_real_ else TP / (TP + FN)
-
-    tibble(threshold, TP, FP, FN, precision, recall)
-
+    
+    # Adjust false positives by monitoring duration
+    FP_adjusted <- FP * time_adjustment
+    
+    # Calculate adjusted precision
+    precision_adjusted <- if (
+      TP + FP_adjusted == 0
+    ) NA_real_ else TP / (TP + FP_adjusted)
+    
+    # Recall
+    recall <- if (
+      TP + FN == 0
+    ) NA_real_ else TP / (TP + FN)
+    
+    tibble(
+      threshold,
+      TP,
+      FP,
+      FP_adjusted,
+      FN,
+      precision_adjusted,
+      recall
+    )
+    
   }) %>%
     mutate(
-      F1 = if_else(
-        is.na(precision) | is.na(recall) | precision + recall == 0,
+      F1_adjusted = if_else(
+        is.na(precision_adjusted) | is.na(recall) |
+          precision_adjusted + recall == 0,
         0,
-        2 * precision * recall / (precision + recall)
+        2 * precision_adjusted * recall /
+          (precision_adjusted + recall)
       )
     )
-
+  
   # Select threshold achieving >=95% recall
   eligible_thresholds <- pr_data %>%
     filter(recall >= 0.95)
-
+  
   if (nrow(eligible_thresholds) > 0) {
     selected_95 <- eligible_thresholds %>%
       slice_max(threshold, n = 1, with_ties = FALSE)
@@ -236,12 +299,12 @@ analyse_site <- function(data, site_name) {
       arrange(recall_difference, desc(threshold)) %>%
       slice_head(n = 1)
   }
-
-  # Select threshold maximizing F1
+  
+  # Select threshold maximizing adjusted F1
   selected_f1 <- pr_data %>%
-    arrange(desc(F1), desc(threshold)) %>%
+    arrange(desc(F1_adjusted), desc(threshold)) %>%
     slice_head(n = 1)
-
+  
   # Return results
   list(
     site_data = site_data,
@@ -254,80 +317,87 @@ analyse_site <- function(data, site_name) {
 
 
 # Analyse both sites
-results_mataroni <- analyse_site(df, "mataroni")
-results_gabaret <- analyse_site(df, "gabaret")
+results_mataroni <- analyse_site(
+  df,
+  site_name = "mataroni",
+  monitoring_hours = 422,
+  reference_hours = 355
+)
+
+results_gabaret <- analyse_site(
+  df,
+  site_name = "gabaret",
+  monitoring_hours = 355,
+  reference_hours = 355
+)
+
 ```
 
+# Results
+
+The convolutional neural network (CNN) model detected gunshots at high convidance levels with only one exception in Gabaret, leading to differences by the threshold-selection method in this site (@tbl-threshold_and_F1).
 
 ```{r}
 #| label: tbl-threshold_and_F1
-#| tbl-cap: "Selected thresholds and F1 scores to either have a recall of at least 95 % or to maximise the F1 score. CM = classification method"
+#| tbl-cap: "Selected thresholds and adjusted F1 scores (F1_adj) to either achieve a recall of at least 95 % or maximise F1_adj. CM = classification method"
 #| echo: false
 
 threshold_summary <- bind_rows(
   results_mataroni$selected_95 %>%
     mutate(site = "Mataroni", method = "95% recall"),
-
+  
   results_mataroni$selected_f1 %>%
-    mutate(site = "Mataroni", method = "Maximum F1"),
-
+    mutate(site = "Mataroni", method = "F1_adj"),
+  
   results_gabaret$selected_95 %>%
     mutate(site = "Gabaret", method = "95% recall"),
-
+  
   results_gabaret$selected_f1 %>%
-    mutate(site = "Gabaret", method = "Maximum F1")
+    mutate(site = "Gabaret", method = "F1_adj")
 ) %>%
-  select(site, method, threshold, F1) %>%
+  select(site, method, threshold, F1_adjusted) %>%
   mutate(
     site = factor(site, levels = c("Mataroni", "Gabaret")),
-    method = factor(method, levels = c("95% recall", "Maximum F1"))
+    method = factor(method, levels = c("95% recall", "F1_adj"))
   ) %>%
   arrange(site, method) %>%
   mutate(
     site = as.character(site),
     method = as.character(method),
     threshold = formatC(threshold, format = "f", digits = 5),
-    F1 = round(F1, 3)
+    F1_adjusted = round(F1_adjusted, 3)
   )
 
 knitr::kable(
   threshold_summary,
-  col.names = c("Site", "CM", "Threshold", "F1 score")
+  col.names = c("Site", "CM", "Threshold", "$F1_{adj}$")
 )
 ```
 
 The precision and recall of both threshold-selection methods are highlighted in (@fig-Precision_recall_curves).
 
-
 ```{r}
 #| label: fig-Precision_recall_curves
-#| fig-cap: "Precision and recall predictions of the CNN model on gunshot observations in a) Mataroni and b) Gabaret. Thresholds were selected to either have at least 95% recall or to maximise the F1 score."
+#| fig-cap: "Adjusted precision and recall curves of the CNN model on gunshot observations in a) Mataroni and b) Gabaret. Thresholds were selected to either achieve at least 95% recall or maximise F1_adj."
 #| echo: false
 
 # Function to generate PR curve
 plot_pr <- function(results, panel_label) {
-
+  
   # Selected points
   selected_points <- bind_rows(
     results$selected_95 %>% mutate(strategy = "95% recall"),
-    results$selected_f1 %>% mutate(strategy = "Maximum F1")
+    results$selected_f1 %>% mutate(strategy = "F1_adj")
   )
-
-  # Legend levels
-  legend_levels <- c(
-    "No-skill baseline",
-    "95% recall",
-    "Maximum F1"
-  )
-
-  ggplot(results$pr_data, aes(recall, precision)) +
-
+  
+  ggplot(results$pr_data, aes(recall, precision_adjusted)) +
+    
     geom_step(
       colour = "#E6A855",
       linewidth = 1,
       direction = "hv"
     ) +
-
+    
     geom_hline(
       aes(
         yintercept = results$no_skill_baseline,
@@ -336,7 +406,7 @@ plot_pr <- function(results, panel_label) {
       colour = "grey40",
       linewidth = 0.7
     ) +
-
+    
     geom_point(
       data = selected_points,
       aes(shape = strategy),
@@ -344,51 +414,60 @@ plot_pr <- function(results, panel_label) {
       size = 3.5,
       stroke = 1
     ) +
-
+    
     scale_shape_manual(
-      name = " ",
-      breaks = legend_levels,
+      name = NULL,
       values = c(
-        "No-skill baseline" = NA,
         "95% recall" = 4,
-        "Maximum F1" = 3
+        "F1_adj" = 3
+      ),
+      labels = c(
+        "95% recall",
+        expression(F1[adj])
       )
     ) +
-
+    
     scale_linetype_manual(
-      name = " ",
-      breaks = legend_levels,
+      name = NULL,
       values = c(
-        "No-skill baseline" = "dashed",
-        "95% recall" = "blank",
-        "Maximum F1" = "blank"
-      )
+        "No-skill baseline" = "dashed"
+      ),
+      labels = "No-skill baseline"
     ) +
-
+    
     scale_x_continuous(
       name = "Recall",
       limits = c(0.85, 1.05),
       breaks = seq(0.85, 1, 0.05),
       expand = c(0, 0)
     ) +
-
+    
     scale_y_continuous(
-      name = "Precision",
+      name = "Adjusted precision",
       limits = c(0, 1.05),
       breaks = seq(0, 1, 0.2),
       expand = c(0, 0)
     ) +
-
+    
+    guides(
+      shape = guide_legend(order = 1),
+      linetype = guide_legend(order = 2)
+    ) +
+    
     labs(tag = panel_label) +
-
+    
     theme_classic() +
-
+    
     theme(
       axis.text = element_text(size = 12),
       axis.title = element_text(size = 12),
       legend.title = element_blank(),
       legend.text = element_text(size = 10),
       legend.background = element_rect(fill = "white", colour = NA),
+      legend.spacing.y = unit(0.05, "cm"),
+      legend.key.height = unit(0.35, "cm"),
+      legend.key.width = unit(0.7, "cm"),
+      legend.box.spacing = unit(0.05, "cm"),
       plot.tag = element_text(size = 12, face = "bold"),
       plot.tag.position = c(0.01, 0.99)
     )
@@ -401,7 +480,7 @@ p1 <- plot_pr(results_mataroni, "A") +
 
 p2 <- plot_pr(results_gabaret, "B") +
   theme(
-    legend.position = c(0.98, 0.98),
+    legend.position = c(1, 1),
     legend.justification = c(1, 1)
   )
 
@@ -415,79 +494,109 @@ final_plot <- plot_grid(
 )
 
 print(final_plot)
-
 ```
 
-
-Less false positives (FP) were observed in Mataroni than in Gabaret (@tbl-confusion_matrix), which is especially true for the 95 % recall threshold. Using the maximum F1 threshold selection method in Gabaret resulted in less FP but to one undetected gunshot.
-
+Less false positives (FP) were observed in Mataroni than in Gabaret (@tbl-confusion_matrix), which is especially true for the 95 % recall threshold.
+Using the maximum F1 threshold selection method in Gabaret resulted in less FP but to one undetected gunshot.
 
 ```{r}
 #| label: tbl-confusion_matrix
-#| tbl-cap: "Confusion matrix results of the CNN gunshot identification model showing true positives (TP), false positives (FP), true negatives (TN), false negatives (FN). CM = classification method"
+#| tbl-cap: "Adjusted classification results of the CNN gunshot identification model showing true positives (TP), adjusted false positives (FP_adj), adjusted true negatives (TN_adj) and false negatives (FN). CM = classification method"
 #| echo: false
 
-calculate_confusion_matrix <- function(site_data, threshold) {
+calculate_confusion_matrix <- function(site_data, threshold,
+                                       monitoring_hours,
+                                       reference_hours = 355) {
+  
   predicted_positive <- site_data$best_score >= threshold
   actual_positive <- site_data$gunshot == 1
-
+  
+  TP <- sum(predicted_positive & actual_positive)
+  FP <- sum(predicted_positive & !actual_positive)
+  TN <- sum(!predicted_positive & !actual_positive)
+  FN <- sum(!predicted_positive & actual_positive)
+  
+  # Calculate time-adjustment factor
+  time_adjustment <- reference_hours / monitoring_hours
+  
+  # Adjust false positives and true negatives
+  FP_adj <- FP * time_adjustment
+  TN_adj <- TN * time_adjustment
+  
   tibble(
-    TP = sum(predicted_positive & actual_positive),
-    FP = sum(predicted_positive & !actual_positive),
-    TN = sum(!predicted_positive & !actual_positive),
-    FN = sum(!predicted_positive & actual_positive)
+    TP,
+    FP_adj,
+    TN_adj,
+    FN
   )
 }
 
+
+# Calculate adjusted classification results
 confusion_summary <- bind_rows(
+  
   calculate_confusion_matrix(
     results_mataroni$site_data,
-    results_mataroni$selected_95$threshold
+    results_mataroni$selected_95$threshold,
+    monitoring_hours = 422
   ) %>% mutate(site = "Mataroni", method = "95% recall"),
-
+  
   calculate_confusion_matrix(
     results_mataroni$site_data,
-    results_mataroni$selected_f1$threshold
-  ) %>% mutate(site = "Mataroni", method = "Maximum F1"),
-
+    results_mataroni$selected_f1$threshold,
+    monitoring_hours = 422
+  ) %>% mutate(site = "Mataroni", method = "F1_adj"),
+  
   calculate_confusion_matrix(
     results_gabaret$site_data,
-    results_gabaret$selected_95$threshold
+    results_gabaret$selected_95$threshold,
+    monitoring_hours = 355
   ) %>% mutate(site = "Gabaret", method = "95% recall"),
-
+  
   calculate_confusion_matrix(
     results_gabaret$site_data,
-    results_gabaret$selected_f1$threshold
-  ) %>% mutate(site = "Gabaret", method = "Maximum F1")
+    results_gabaret$selected_f1$threshold,
+    monitoring_hours = 355
+  ) %>% mutate(site = "Gabaret", method = "F1_adj")
+  
 ) %>%
-  select(site, method, TP, FP, TN, FN) %>%
+  select(site, method, TP, FP_adj, TN_adj, FN) %>%
   mutate(
     site = factor(site, levels = c("Mataroni", "Gabaret")),
-    method = factor(method, levels = c("95% recall", "Maximum F1"))
+    method = factor(method, levels = c("95% recall", "F1_adj"))
   ) %>%
   arrange(site, method) %>%
   mutate(
-    across(c(site, method), as.character)
+    across(c(site, method), as.character),
+    across(c(FP_adj, TN_adj), ~ round(.x, 2))
   )
 
+
+# Generate table
 knitr::kable(
   confusion_summary,
-  col.names = c("Site", "CM", "TP", "FP", "TN", "FN")
+  col.names = c(
+    "Site",
+    "CM",
+    "TP",
+    "$FP_{adj}$",
+    "$TN_{adj}$",
+    "FN"
+  )
 )
 ```
 
 In addition to the 16 fired gunshots for model validation, the CNN detected two more gunshots in Gabaret that could be manually verified by listening to the audio recordings.
 
+# Discussion
 
-#  Discussion
-Short observation time, the false positives will probably increase over observation time. This makes it important to select a threshold that also reduces FP so for longer observations, the Maximum F1 score threshold selection method is preferencial. 
+Short observation time, the false positives will probably increase over observation time.
+This makes it important to select a threshold that also reduces FP so for longer observations, the Maximum F1 score threshold selection method is preferencial.
 
 The main features of Markdown are summarized here.
-The full documentation is on-line[^4].
+The full documentation is on-line[^1].
 
-[^4]: <https://quarto.org/docs/authoring/markdown-basics.html/>
-
-
+[^1]: <https://quarto.org/docs/authoring/markdown-basics.html/>
 
 ## Bibliography
 
@@ -500,9 +609,9 @@ csl: file_name.csl
 ```
 
 in the document header and copying the *.csl* style file to the project folder.
-More than a thousand styles are available[^5] and their URL can be used instead of copying the file, e.g.:
+More than a thousand styles are available[^2] and their URL can be used instead of copying the file, e.g.:
 
-[^5]: <https://github.com/citation-style-language/styles>
+[^2]: <https://github.com/citation-style-language/styles>
 
 ```         
 csl: https://www.zotero.org/styles/xxx

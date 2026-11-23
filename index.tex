@@ -388,6 +388,27 @@ Text from Aude
 
 Text from Lukas
 
+\scriptsize
+
+\normalsize
+
+\scriptsize
+
+\normalsize
+
+The total recording time across all recorders was 421.58 h in Mataroni
+and 354.53 h in Gabaret. Due to an inflation in FP with longer
+observation time, we adjusted them by time.
+
+\(FP_{adjusted}=\frac{FP}{T}*T_{reference}\)
+
+With T = observation time at given sample site and \(T_{reference}\) =
+observation time at Gabaret.
+
+\scriptsize
+
+\normalsize
+
 \section{Results}\label{results}
 
 The convolutional neural network (CNN) model detected gunshots at high
@@ -397,34 +418,26 @@ differences by the threshold-selection method in this site
 
 \scriptsize
 
-\normalsize
-
-\scriptsize
-
-\normalsize
-
-\scriptsize
-
 {
 
 \begin{longtable}[]{@{}lllr@{}}
 
-\caption{\label{tbl-threshold_and_F1}Selected thresholds and F1 scores
-to either have a recall of at least 95 \% or to maximise the F1 score.
-CM = classification method}
+\caption{\label{tbl-threshold_and_F1}Selected thresholds and adjusted F1
+scores (F1\_adj) to either achieve a recall of at least 95 \% or
+maximise F1\_adj. CM = classification method}
 
 \tabularnewline
 
 \toprule\noalign{}
-Site & CM & Threshold & F1 score \\
+Site & CM & Threshold & \(F1_{adj}\) \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Mataroni & 95\% recall & 1.00000 & 0.914 \\
-Mataroni & Maximum F1 & 1.00000 & 0.914 \\
+Mataroni & 95\% recall & 1.00000 & 0.927 \\
+Mataroni & F1\_adj & 1.00000 & 0.927 \\
 Gabaret & 95\% recall & 0.99996 & 0.581 \\
-Gabaret & Maximum F1 & 1.00000 & 0.810 \\
+Gabaret & F1\_adj & 1.00000 & 0.810 \\
 
 \end{longtable}
 
@@ -445,10 +458,10 @@ highlighted in (Figure~\ref{fig-Precision_recall_curves}).
 
 }
 
-\caption{\label{fig-Precision_recall_curves}Precision and recall
-predictions of the CNN model on gunshot observations in a) Mataroni and
-b) Gabaret. Thresholds were selected to either have at least 95\% recall
-or to maximise the F1 score.}
+\caption{\label{fig-Precision_recall_curves}Adjusted precision and
+recall curves of the CNN model on gunshot observations in a) Mataroni
+and b) Gabaret. Thresholds were selected to either achieve at least 95\%
+recall or maximise F1\_adj.}
 
 \end{figure}%
 
@@ -465,23 +478,23 @@ Gabaret resulted in less FP but to one undetected gunshot.
 
 \begin{longtable}[]{@{}llrrrr@{}}
 
-\caption{\label{tbl-confusion_matrix}Confusion matrix results of the CNN
-gunshot identification model showing true positives (TP), false
-positives (FP), true negatives (TN), false negatives (FN). CM =
-classification method}
+\caption{\label{tbl-confusion_matrix}Adjusted classification results of
+the CNN gunshot identification model showing true positives (TP),
+adjusted false positives (FP\_adj), adjusted true negatives (TN\_adj)
+and false negatives (FN). CM = classification method}
 
 \tabularnewline
 
 \toprule\noalign{}
-Site & CM & TP & FP & TN & FN \\
+Site & CM & TP & \(FP_{adj}\) & \(TN_{adj}\) & FN \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Mataroni & 95\% recall & 16 & 3 & 786 & 0 \\
-Mataroni & Maximum F1 & 16 & 3 & 786 & 0 \\
-Gabaret & 95\% recall & 18 & 26 & 414 & 0 \\
-Gabaret & Maximum F1 & 17 & 7 & 433 & 1 \\
+Mataroni & 95\% recall & 16 & 2.52 & 661.21 & 0 \\
+Mataroni & F1\_adj & 16 & 2.52 & 661.21 & 0 \\
+Gabaret & 95\% recall & 18 & 26.00 & 414.00 & 0 \\
+Gabaret & F1\_adj & 17 & 7.00 & 433.00 & 1 \\
 
 \end{longtable}
 
@@ -522,39 +535,6 @@ and their URL can be used instead of copying the file, e.g.:
 
 \begin{verbatim}
 csl: https://www.zotero.org/styles/xxx
-\end{verbatim}
-
-\subsection{Forcing line breaks}\label{forcing-line-breaks}
-
-\section{.gitignore}\label{gitignore}
-
-Copy this content to the \texttt{.gitignore} file:
-
-\begin{verbatim}
-# RStudio files and folders
-.Rproj.user
-.Rhistory
-.RData
-.Ruserdata
-
-# Mac OS
-.DS_Store
-
-# Output
-/*.html
-/*.pdf
-/*.tex
-# Intermediate files
-/nul
-/*.aux
-/*.log
-/*.toc
-# Working folders
-/*_files/
-/*_cache/
-
-# Template (copied from _extensions)
-/stylisharticle.cls
 \end{verbatim}
 
 \section{GitHub Action}\label{github-action}
@@ -600,20 +580,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 \end{verbatim}
-
-\section{Caveats}\label{caveats}
-
-Quarto does not yet support all features of R Markdown. Unsolved issues
-are listed here, as of version 1.9:
-
-\begin{itemize}
-\tightlist
-\item
-  The \texttt{column} options in code chunks or \texttt{\{.column-xxx\}}
-  div's can't be used in this template. They interfere with the
-  two-column LaTeX layout. The template relies on other techniques to
-  print full-width figures and tables.
-\end{itemize}
 
 \section*{References}\label{bibliography}
 \addcontentsline{toc}{section}{References}
