@@ -436,18 +436,22 @@ differences by the threshold-selection method in this site
 
 \begin{longtable}[]{@{}lllr@{}}
 
-\caption{\label{tbl-threshold_and_F1}Selected thresholds and adjusted F1
-scores (F1\_adj) to either achieve a recall of at least 95 \% or
-maximise F1\_adj. CM = classification method}
+\caption{\label{tbl-threshold_and_F1}Selected thresholds and F1 scores
+to either achieve a recall of at least 95 \% or maximise F1. In
+Mataroni, F1 scores were adjusted for differences in monitoring
+duration, while Gabaret served as reference site. CM = classification
+method.}
 
 \tabularnewline
 
 \toprule\noalign{}
-Site & CM & Threshold & \(F1_{adj}\) \\
+Site & CM & Threshold & \(F1\) \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
+Combined & 95\% recall & 1.00000 & 0.857 \\
+Combined & F1 & 1.00000 & 0.857 \\
 Mataroni & 95\% recall & 1.00000 & 0.927 \\
 Mataroni & F1\_adj & 1.00000 & 0.927 \\
 Gabaret & 95\% recall & 0.99996 & 0.581 \\
@@ -472,10 +476,12 @@ highlighted in (Figure~\ref{fig-Precision_recall_curves}).
 
 }
 
-\caption{\label{fig-Precision_recall_curves}Adjusted precision and
-recall curves of the CNN model on gunshot observations in a) Mataroni
-and b) Gabaret. Thresholds were selected to either achieve at least 95\%
-recall or maximise F1\_adj.}
+\caption{\label{fig-Precision_recall_curves}Precision and recall curves
+of the CNN model on gunshot observations in A) both sites combined, B)
+Mataroni and C) Gabaret. In Mataroni, precision and F1 calculation were
+adjusted for differences in monitoring duration, while Gabaret served as
+reference site. Thresholds were selected to either achieve at least 95\%
+recall or maximise F1.}
 
 \end{figure}%
 
@@ -492,33 +498,35 @@ Gabaret resulted in less FP but to one undetected gunshot.
 
 \begin{longtable}[]{@{}llrrrr@{}}
 
-\caption{\label{tbl-confusion_matrix}Adjusted classification results of
-the CNN gunshot identification model showing true positives (TP),
-adjusted false positives (FP\_adj), adjusted true negatives (TN\_adj)
-and false negatives (FN). CM = classification method}
+\caption{\label{tbl-confusion_matrix}Classification results of the CNN
+gunshot identification model, showing true positives (TP), false
+positives (FP), true negatives (TN) and false negatives (FN). In
+Mataroni, false positives and true negatives were adjusted
+(\(FP_{adj}\), \(TN_{adj}\)) for differences in monitoring duration,
+while Gabaret served as reference site. CM = classification method.}
 
 \tabularnewline
 
 \toprule\noalign{}
-Site & CM & TP & \(FP_{adj}\) & \(TN_{adj}\) & FN \\
+Site & CM & TP & FP & TN & FN \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Mataroni & 95\% recall & 16 & 2.52 & 661.21 & 0 \\
-Mataroni & F1\_adj & 16 & 2.52 & 661.21 & 0 \\
-Gabaret & 95\% recall & 18 & 26.00 & 414.00 & 0 \\
-Gabaret & F1\_adj & 17 & 7.00 & 433.00 & 1 \\
+Combined & 95\% recall & 33 & 10 & 1219 & 1 \\
+Combined & F1 & 33 & 10 & 1219 & 1 \\
+Mataroni & 95\% recall & 16 & 3 & 661 & 0 \\
+Mataroni & F1\_adj & 16 & 3 & 661 & 0 \\
+Gabaret & 95\% recall & 18 & 26 & 414 & 0 \\
+Gabaret & F1\_adj & 17 & 7 & 433 & 1 \\
 
 \end{longtable}
 
 }
 
-\normalsize
-
-In addition to the 16 fired gunshots for model validation, the CNN
-detected two more gunshots in Gabaret that could be manually verified by
-listening to the audio recordings.
+\normalsize In addition to the 16 fired gunshots for model validation,
+the CNN detected two more gunshots in Gabaret that could be manually
+verified by listening to the audio recordings.
 
 \section{Discussion}\label{discussion}
 
