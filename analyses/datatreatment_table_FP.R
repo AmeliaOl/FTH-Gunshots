@@ -60,7 +60,7 @@ categorise_sound <- function(x) {
     grepl("unknown|unclear", x),
     "Unidentified",
     grepl("forest|machine|\\bcar\\b|exploitation|tractor", x),
-    "Forest machinery",
+    "Forestry machines",
     grepl("branch|tree|chablis|chute|tombe", x),
     "Falling branches and trees",
     grepl("rain|pluie", x),
@@ -98,7 +98,7 @@ fp_counts <- rbindlist(lapply(seq_len(nrow(thresholds)), function(i) {
 
 # 5. Build the table: one row per sound, one column per threshold ----
 
-sound_levels <- c("Forest machinery",
+sound_levels <- c("Forestry machines",
                   "Falling branches and trees",
                   "Rain",
                   "Animals",
