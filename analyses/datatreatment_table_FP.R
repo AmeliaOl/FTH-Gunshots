@@ -60,7 +60,7 @@ categorise_sound <- function(x) {
     grepl("unknown|unclear", x),
     "Unidentified",
     grepl("forest|machine|\\bcar\\b|exploitation|tractor", x),
-    "Forestry machines",
+    "Forestry",
     grepl("branch|tree|chablis|chute|tombe", x),
     "Falling branches and trees",
     grepl("rain|pluie", x),
@@ -74,6 +74,9 @@ categorise_sound <- function(x) {
 }
 
 best_per_cluster[, sound_category := categorise_sound(detected_sound)]
+
+# Remove human voices: recorded when the field team retrieved the recorders
+best_per_cluster <- best_per_cluster[sound_category != "Human activity"]
 
 # Check the grouping of the raw annotations
 print(unique(best_per_cluster[!is.na(detected_sound),
@@ -98,11 +101,10 @@ fp_counts <- rbindlist(lapply(seq_len(nrow(thresholds)), function(i) {
 
 # 5. Build the table: one row per sound, one column per threshold ----
 
-sound_levels <- c("Forestry machines",
+sound_levels <- c("Forestry",
                   "Falling branches and trees",
                   "Rain",
                   "Animals",
-                  "Human activity",
                   "Unidentified")
 
 fp_counts[, sound_category := factor(sound_category, levels = sound_levels)]
