@@ -3,36 +3,28 @@ rm(list = ls())
 
 # Load libraries
 library(here)       # here()
-library(openxlsx)   # read.xlsx()
 library(data.table) # the way datasets are processed here (different from dplyr)
+library(gt)         # formatted table
 
 # Import data as data frames
+# The annotations of the false positives checked by listening are included in this CSV
 data <- as.data.table(fread(here("data", "derived_data", "data_potentialgunshots_distances.csv")))
 
-# 0. Annotations checked by listening (Excel) replace those of the CSV ----
-# Sheet "FP": false positives above the thresholds, listened to and annotated.
-# true_positive = 1 -> real gunshot outside the controlled experiment (hunting?)
 
-excel_annot <- as.data.table(read.xlsx(here("data", "derived_data", "False_positives_by_threshold.xlsx"),
-                                       sheet = "FP"))
-excel_annot <- unique(excel_annot[!is.na(cluster_id),
-                                  .(site_gunshot, cluster_id,
-                                    xl_sound = detected_sound, xl_tp = true_positive)],
-                      by = c("site_gunshot", "cluster_id"))
-data[excel_annot, on = .(site_gunshot, cluster_id),
-     `:=`(detected_sound = i.xl_sound, true_positive = i.xl_tp)]
 
 # 1. Thresholds to compare ----
 # Selected in precision-recall_curve_F1.R
 #   Mataroni: threshold = 1       (95% recall and maximum F1)
-#   Gabaret : threshold = 1       (maximum F1)
 #   Gabaret : threshold = 0.99996 (95% recall)
+#   Gabaret : threshold = 1       (maximum F1)
 
 thresholds <- data.table(
   site_gunshot = c("mataroni", "mataroni", "gabaret", "gabaret"),
   threshold    = c(1, 1, 0.99996, 1),
   column_name  = c("Mataroni_95", "Mataroni_F1", "Gabaret_95", "Gabaret_F1")
 )
+
+
 
 # 2. Keep the highest-scoring observation per cluster ----
 # Same rule as in precision-recall_curve_F1.R:
@@ -135,10 +127,7 @@ print(table_fp)
 
 
 
-# 6. Formatted table (optional) ----
-# install.packages("gt") if needed
-
-library(gt)
+# 6. Formatted table ----
 
 table_fp_gt <- gt(table_fp) |>
   tab_spanner(label = "Mataroni", columns = c(Mataroni_95, Mataroni_F1)) |>
@@ -151,7 +140,4 @@ table_fp_gt <- gt(table_fp) |>
             locations = cells_body(rows = `Sound detected` == "Total false positives"))
 
 table_fp_gt
-
-# Save as an image for the report
-# gtsave(table_fp_gt, here("analyses", "table_false_positives_by_sound.png"))
 
