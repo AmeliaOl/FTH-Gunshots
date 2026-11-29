@@ -180,7 +180,6 @@ df <- read.csv(
     original_row = row_number(),
     gunshot = replace_na(true_positive, 0)
   )
-
 ```
 
 ```{r}
@@ -229,14 +228,13 @@ With T = observation time at given sample site and $T_{ref}$ = observation time 
 $$F1_{adj}=2*\frac{Precision_{adj}*RecallPrecision}{Precision_{adj}+Recall}$$
 
 ```{r}
-
 #| label: Calculate PR metrics and select thresholds
 #| echo: false
 
 # Analyse site and calculate PR metrics
 analyse_site <- function(data, site_name, monitoring_hours,
                          reference_hours = 355) {
-  
+
   # Retain highest-scoring observation per cluster
   site_data <- data %>%
     filter(site_gunshot == site_name) %>%
@@ -244,41 +242,53 @@ analyse_site <- function(data, site_name, monitoring_hours,
     arrange(desc(best_score), original_row, .by_group = TRUE) %>%
     slice_head(n = 1) %>%
     ungroup()
-  
+
+  # Count observations to be filtered out
+  n_filtered <- sum(
+    is.na(site_data$id_gunshot) & site_data$true_positive == 1,
+    na.rm = TRUE
+  )
+
+  # Remove only observations with NA id_gunshot and true_positive == 1
+  site_data <- site_data %>%
+   filter(
+      !(is.na(id_gunshot) & coalesce(true_positive == 1, FALSE))
+    )
+
   # No-skill baseline
   no_skill_baseline <- mean(site_data$gunshot == 1)
-  
+
   # Calculate time-adjustment factor
   time_adjustment <- reference_hours / monitoring_hours
-  
+
   # Evaluate all observed thresholds
   thresholds <- site_data %>%
     filter(best_score >= 0.5, best_score <= 1) %>%
     distinct(best_score) %>%
     pull(best_score) %>%
     sort(decreasing = TRUE)
-  
+
   pr_data <- map_dfr(thresholds, function(threshold) {
-    
+
     predicted_positive <- site_data$best_score >= threshold
-    
+
     TP <- sum(predicted_positive & site_data$gunshot == 1)
     FP <- sum(predicted_positive & site_data$gunshot == 0)
     FN <- sum(!predicted_positive & site_data$gunshot == 1)
-    
+
     # Adjust false positives by monitoring duration
     FP_adjusted <- FP * time_adjustment
-    
+
     # Calculate adjusted precision
     precision_adjusted <- if (
       TP + FP_adjusted == 0
     ) NA_real_ else TP / (TP + FP_adjusted)
-    
+
     # Recall
     recall <- if (
       TP + FN == 0
     ) NA_real_ else TP / (TP + FN)
-    
+
     tibble(
       threshold,
       TP,
@@ -288,7 +298,7 @@ analyse_site <- function(data, site_name, monitoring_hours,
       precision_adjusted,
       recall
     )
-    
+
   }) %>%
     mutate(
       F1_adjusted = if_else(
@@ -299,11 +309,11 @@ analyse_site <- function(data, site_name, monitoring_hours,
           (precision_adjusted + recall)
       )
     )
-  
+
   # Select threshold achieving >=95% recall
   eligible_thresholds <- pr_data %>%
     filter(recall >= 0.95)
-  
+
   if (nrow(eligible_thresholds) > 0) {
     selected_95 <- eligible_thresholds %>%
       slice_max(threshold, n = 1, with_ties = FALSE)
@@ -313,15 +323,16 @@ analyse_site <- function(data, site_name, monitoring_hours,
       arrange(recall_difference, desc(threshold)) %>%
       slice_head(n = 1)
   }
-  
+
   # Select threshold maximizing adjusted F1
   selected_f1 <- pr_data %>%
     arrange(desc(F1_adjusted), desc(threshold)) %>%
     slice_head(n = 1)
-  
+
   # Return results
   list(
     site_data = site_data,
+    n_filtered = n_filtered,
     pr_data = pr_data,
     selected_95 = selected_95,
     selected_f1 = selected_f1,
@@ -344,6 +355,11 @@ results_gabaret <- analyse_site(
   monitoring_hours = 355,
   reference_hours = 355
 )
+
+# Number of filtered observations per site
+n_filtered_mataroni <- results_mataroni$n_filtered
+n_filtered_gabaret <- results_gabaret$n_filtered
+
 
 # Combine selected observations from both sites
 # One observation per cluster_id within each site
@@ -436,7 +452,6 @@ analyse_combined <- function(data) {
 
 # Analyse combined data
 results_combined <- analyse_combined(combined_data)
-
 ```
 
 # Results
