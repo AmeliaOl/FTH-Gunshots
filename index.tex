@@ -355,7 +355,7 @@
 \tableofcontents
 
 % Remove page numbering from the first page
-\thispagestyle{empty}\ifdefined\Shaded\renewenvironment{Shaded}{\begin{tcolorbox}[breakable, enhanced, interior hidden, borderline west={3pt}{0pt}{shadecolor}, frame hidden, sharp corners, boxrule=0pt]}{\end{tcolorbox}}\fi
+\thispagestyle{empty}\ifdefined\Shaded\renewenvironment{Shaded}{\begin{tcolorbox}[breakable, boxrule=0pt, sharp corners, borderline west={3pt}{0pt}{shadecolor}, enhanced, interior hidden, frame hidden]}{\end{tcolorbox}}\fi
 
 \hypertarget{introduction}{%
 \section{Introduction}\label{introduction}}
@@ -414,11 +414,7 @@ detected by at least two sensors.
 
 {\centering 
 
-\scriptsize
-
 \includegraphics[width=1\textwidth,height=\textheight]{images/map.jpg}
-
-\normalsize
 
 }
 
@@ -435,11 +431,7 @@ Copernicus Sentinel data 2020).}
 
 {\centering 
 
-\scriptsize
-
 \includegraphics[width=1\textwidth,height=\textheight]{images/sensor_shooting.png}
-
-\normalsize
 
 }
 
