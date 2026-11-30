@@ -70,7 +70,6 @@
 
 
 \usepackage{longtable,booktabs,array}
-\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
@@ -132,12 +131,15 @@
 \newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
 
 \ifLuaTeX
-\usepackage[bidi=basic,shorthands=off]{babel}
+\usepackage[bidi=basic]{babel}
 \else
-\usepackage[bidi=default,shorthands=off]{babel}
+\usepackage[bidi=default]{babel}
 \fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
 \ifLuaTeX
-  \usepackage{selnolig} % disable illegal ligatures
+  \usepackage[english]{selnolig} % disable illegal ligatures
 \fi
 
 
@@ -548,11 +550,7 @@ confidence score of 0.99996. This led to the same threshold selection
 with both methods in the combined dataset and in Mataroni and a
 difference in Gabaret (Table~\ref{tbl-threshold-and-f1}).
 
-\scriptsize
-
-{
-
-\begin{longtable}[]{@{}lllr@{}}
+\begin{table}
 
 \caption{\label{tbl-threshold-and-f1}Selected thresholds and F1 scores
 to either achieve a recall of at least 95 \% or maximise F1. In
@@ -560,26 +558,28 @@ Mataroni, F1 scores were adjusted for differences in monitoring
 duration, while Gabaret served as the reference site. CM =
 classification method.}
 
-\tabularnewline
+\centering{
 
-\toprule\noalign{}
-Site & CM & Threshold & \(F1\) \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-Combined & 95 \% recall & 1.00000 & 0.861 \\
-Combined & F1 & 1.00000 & 0.861 \\
-Mataroni & 95 \% recall & 1.00000 & 0.950 \\
-Mataroni & F1\_adj & 1.00000 & 0.950 \\
-Gabaret & 95 \% recall & 0.99996 & 0.593 \\
-Gabaret & F1\_adj & 1.00000 & 0.789 \\
+\scriptsize
 
-\end{longtable}
+\begin{tabular}{lllr}
+\toprule
+Site & CM & Threshold & F1\\
+\midrule
+Combined & 95 \% recall & 1.00000 & 0.861\\
+Combined & F1 & 1.00000 & 0.861\\
+Mataroni & 95 \% recall & 1.00000 & 0.950\\
+Mataroni & F1\_adj & 1.00000 & 0.950\\
+Gabaret & 95 \% recall & 0.99996 & 0.593\\
+Gabaret & F1\_adj & 1.00000 & 0.789\\
+\bottomrule
+\end{tabular}
+
+\normalsize
 
 }
 
-\normalsize
+\end{table}%
 
 The model precision was high for the combined dataset and both sites,
 with Mataroni reaching slightly higher precision and recall values than
@@ -611,15 +611,11 @@ the reference site. Thresholds were selected to either achieve at least
 
 For both methods of threshold selection, fewer FP were observed in
 Mataroni than in Gabaret (Table~\ref{tbl-confusion_matrix}), especially
-considering the 95\% recall method classifying 2 FP for Mataroni and 22
-for Gabaret. Using the maximum F1\_\{adj\} method in Gabaret resulted in
-15 fewer FP\_\{adj\} while adding one FN.
+considering the 95 \% recall method classifying 2 FP for Mataroni and 22
+for Gabaret. Using the maximum \(F1_{adj}\) method in Gabaret resulted
+in 15 fewer \(FP_{adj}\) while adding one FN.
 
-\scriptsize
-
-{
-
-\begin{longtable}[]{@{}llrrrr@{}}
+\begin{table}
 
 \caption{\label{tbl-confusion_matrix}Classification results of the CNN
 gunshot identification model, showing true positives (TP), false
@@ -628,41 +624,35 @@ Mataroni, false positives and true negatives were adjusted
 (\(FP_{adj}\), \(TN_{adj}\)) for differences in monitoring duration,
 while Gabaret served as the reference site. CM = classification method.}
 
-\tabularnewline
+\centering{
 
-\toprule\noalign{}
-Site & CM & TP & FP & TN & FN \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-Combined & 95 \% recall & 31 & 9 & 1215 & 1 \\
-Combined & F1 & 31 & 9 & 1215 & 1 \\
-Mataroni & 95 \% recall & 16 & 2 & 661 & 0 \\
-Mataroni & F1\_adj & 16 & 2 & 661 & 0 \\
-Gabaret & 95 \% recall & 16 & 22 & 414 & 0 \\
-Gabaret & F1\_adj & 15 & 7 & 429 & 1 \\
+\scriptsize
 
-\end{longtable}
+\begin{tabular}{llrrrr}
+\toprule
+Site & CM & TP & FP & TN & FN\\
+\midrule
+Combined & 95 \% recall & 31 & 9 & 1215 & 1\\
+Combined & F1 & 31 & 9 & 1215 & 1\\
+Mataroni & 95 \% recall & 16 & 2 & 661 & 0\\
+Mataroni & F1\_adj & 16 & 2 & 661 & 0\\
+Gabaret & 95 \% recall & 16 & 22 & 414 & 0\\
+Gabaret & F1\_adj & 15 & 7 & 429 & 1\\
+\bottomrule
+\end{tabular}
+
+\normalsize
 
 }
 
-\normalsize
+\end{table}%
 
 Besides the controlled gunshots for model validation, 6 additional
 gunshots were detected (1 in Mataroni and 5 in Gabaret) at confidence
 scores between 0.99998 and 1, probably from hunting, and were excluded
 from the evaluation.
 
-Forestry was the main source of FP in Gabaret and represented the main
-difference in model performance between the two sites (Table 3). It
-explained 15 of 22 FP using the 95\% recall method and 4 of 7 using the
-maximum F1 method, compared with one FP in Mataroni for both methods.
-Falling branches and trees were the second source of FP in Gabaret.
-
-\scriptsize
-
-\begin{longtable}[t]{>{\raggedright\arraybackslash}p{2.8cm}rrrr}
+\begin{table}
 
 \caption{\label{tbl-fp_sound}Number of false positives by type of sound
 at Mataroni and Gabaret, for each threshold-selection method (95 \% = 95
@@ -671,8 +661,11 @@ threshold (1). Forestry includes noises made by forestry engines and by
 logged trees. One detection caused by the voices of the field team was
 excluded from Tables 2 and 3.}
 
-\tabularnewline
+\centering{
 
+\scriptsize
+
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.8cm}rrrr}
 \toprule
 \multicolumn{1}{c}{ } & \multicolumn{2}{c}{Mataroni} & \multicolumn{2}{c}{Gabaret} \\
 \cmidrule(l{3pt}r{3pt}){2-3} \cmidrule(l{3pt}r{3pt}){4-5}
@@ -684,10 +677,13 @@ Animals & 0 & 0 & 1 & 1\\
 Unidentified & 1 & 1 & 2 & 0\\
 \textbf{Total false positives} & \textbf{2} & \textbf{2} & \textbf{22} & \textbf{7}\\
 \bottomrule
-
-\end{longtable}
+\end{tabular}
 
 \normalsize
+
+}
+
+\end{table}%
 
 Forestry was the main source of FP in Gabaret and represented the main
 difference in model performance between the two sites
@@ -706,11 +702,12 @@ threshold selection method is preferable.
 \section*{References}\label{bibliography}
 \addcontentsline{toc}{section}{References}
 
-\protect\phantomsection\label{refs}
-\begin{CSLReferences}{1}{1}
+\phantomsection\label{refs}
+\begin{CSLReferences}{1}{0}
 \bibitem[\citeproctext]{ref-katsisAutomatedDetectionGunshots2022}
-Katsis, Lydia K. D., Andrew P. Hill, Evelyn Piña-Covarrubias, et al.
-2022. {`Automated Detection of Gunshots in Tropical Forests Using
+Katsis, Lydia K. D., Andrew P. Hill, Evelyn Piña-Covarrubias, Peter
+Prince, Alex Rogers, C. Patrick Doncaster, and Jake L. Snaddon. 2022.
+{`Automated Detection of Gunshots in Tropical Forests Using
 Convolutional Neural Networks'}. \emph{Ecological Indicators} 141
 (August): 109128. \url{https://doi.org/10.1016/j.ecolind.2022.109128}.
 
