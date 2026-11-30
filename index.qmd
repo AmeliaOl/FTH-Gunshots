@@ -235,7 +235,7 @@ $$Recall = \frac{TP}{TP + FN}$$
 with FN = false negative, and plotted the output in a precision-recall plot. As Mataroni and Gabaret had different total observation times and both FP and TN (true negative) increase with observation time, we adjusted them by time:
 $$FP_{adj}=\frac{FP}{T}*T_{ref.}$$
 $$TN_{adj}=\frac{TN}{T}*T_{ref.}$$
-With T = observation time at given sample site and T_{ref.} = observation time at Gabaret and an adjusted precision for Mataroni:
+With T = observation time at given sample site and $T_{ref.}$ = observation time at Gabaret and an adjusted precision for Mataroni:
 $$Precision_{adj}= \frac{TP}{TP+FP_{adj}}$$
 
 Based on these values, two methods were used to identify a threshold above which a detection should be considered as gunshot. First, the threshold was set for the recall to be at a minimum of 95%, to maximise their detection at the cost of precision. Second, the threshold was selected to maximise the F1 score, which accounts for a balance between recall and precision.
@@ -243,7 +243,7 @@ $$F1 = 2*\frac{Precision*Recall}{Precision+Recall}$$
 and observation time-adjusted F1 score for Mataroni:
 $$F1_{adj}=2*\frac{Precision_{adj}*Recall}{Precision_{adj}+Recall}$$
 
-Using the identified thresholds, confusion matrices were calculated to represent the proportions of TP, FP, TN and FN for the two methods, using FP_{adj} and TN_{adj} for Mataroni.
+Using the identified thresholds, confusion matrices were calculated to represent the proportions of TP, FP, TN and FN for the two methods, using $FP_{adj}$ and $TN_{adj}$ for Mataroni.
 
 Finally, the sounds causing FP were detailed for each site and method.
 

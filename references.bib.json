@@ -108,25 +108,1350 @@
       "keepUpdated": false,
       "worker": true,
       "exportDir": "C:\\Users\\HP\\Documents\\Benutzer\\lukastimme\\AAA Important folders\\Uni\\Master\\TROPIMUNDO\\Semester 3\\FTH_8CP\\Chasse\\FTH-Gunshots",
-      "exportPath": "C:\\Users\\HP\\Documents\\Benutzer\\lukastimme\\AAA Important folders\\Uni\\Master\\TROPIMUNDO\\Semester 3\\FTH_8CP\\Chasse\\FTH-Gunshots\\references.bib"
+      "exportPath": "C:\\Users\\HP\\Documents\\Benutzer\\lukastimme\\AAA Important folders\\Uni\\Master\\TROPIMUNDO\\Semester 3\\FTH_8CP\\Chasse\\FTH-Gunshots\\references.bib.json"
     }
   },
   "version": {
     "zotero": "10.0.8",
     "bbt": "9.0.77"
   },
-  "collections": {},
+  "collections": {
+    "FYBCJA45": {
+      "key": "FYBCJA45",
+      "parent": "",
+      "name": "Bibli amélia",
+      "collections": [
+        "AQNSW9ZN"
+      ],
+      "items": [
+        372,
+        373,
+        414,
+        436,
+        441,
+        443
+      ]
+    },
+    "AQNSW9ZN": {
+      "key": "AQNSW9ZN",
+      "parent": "FYBCJA45",
+      "name": "PAM",
+      "collections": [],
+      "items": [
+        443,
+        445,
+        454,
+        456
+      ]
+    },
+    "D247WHKA": {
+      "key": "D247WHKA",
+      "parent": "",
+      "name": "Bibli Clara",
+      "collections": [],
+      "items": [
+        374,
+        375,
+        376,
+        377,
+        378,
+        379,
+        380,
+        381,
+        382,
+        392,
+        394,
+        395,
+        396,
+        397,
+        399,
+        401,
+        402,
+        403,
+        404,
+        406,
+        415,
+        416,
+        417,
+        419,
+        420,
+        421,
+        422,
+        423,
+        430,
+        431,
+        432,
+        433,
+        437,
+        438,
+        446,
+        463
+      ]
+    }
+  },
   "items": [
     {
-      "key": "J8HCUVKG",
-      "version": 655,
+      "key": "IVTI7PDV",
+      "version": 213,
+      "itemType": "journalArticle",
+      "title": "Boots on the ground: the role of passive acoustic monitoring in evaluating anti-poaching patrols",
+      "abstractNote": "Summary\n            Passive acoustic monitoring is rapidly gaining recognition as a practical, affordable and robust tool for measuring gun hunting levels within protected areas, and consequently for its potential to evaluate anti-poaching patrols’ effectiveness based on outcome (i.e., change in hunting pressure) rather than effort (e.g., kilometres patrolled) or output (e.g., arrests). However, there has been no report to date of a protected area successfully using an acoustic grid to explore baseline levels of gun hunting activity, adapting its patrols in response to the evidence extracted from the acoustic data and then evaluating the effectiveness of the new patrol strategy. We report here such a case in Cameroon’s Korup National Park, where anti-poaching patrol effort was markedly increased in the 2015–2016 Christmas/New Year holiday season to curb the annual peak in gunshots recorded by a 12-sensor acoustic grid in the same period during the previous 2 years. Despite a three- to five-fold increase in patrol days, distance and area covered, the desired outcome – lower gun hunting activity – was not achieved under the new patrol scheme. The findings emphasize the need for adaptive wildlife law enforcement and how passive acoustic monitoring can help attain this goal, and they warn about the risks of using effort-based metrics of anti-poaching strategies as a surrogate for desired outcomes. We propose ways of increasing protected areas’ capacity to adopt acoustic grids as a law enforcement monitoring tool.",
+      "date": "09/2020",
+      "language": "en",
+      "shortTitle": "Boots on the ground",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://www.cambridge.org/core/product/identifier/S0376892920000193/type/journal_article",
+      "accessDate": "2026-11-27T20:27:37Z",
+      "volume": "47",
+      "pages": "213-216",
+      "publicationTitle": "Environmental Conservation",
+      "DOI": "10.1017/S0376892920000193",
+      "citationKey": "astarasBootsGroundRole2020",
+      "issue": "3",
+      "journalAbbreviation": "Envir. Conserv.",
+      "ISSN": "0376-8929, 1469-4387",
+      "creators": [
+        {
+          "firstName": "Christos",
+          "lastName": "Astaras",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Joshua M",
+          "lastName": "Linder",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Peter",
+          "lastName": "Wrege",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Robinson",
+          "lastName": "Orume",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Paul J",
+          "lastName": "Johnson",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "David W",
+          "lastName": "Macdonald",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [],
+      "relations": {},
+      "dateAdded": "2026-11-27T20:27:37Z",
+      "dateModified": "2026-11-27T20:27:37Z",
+      "uri": "http://zotero.org/groups/6683328/items/IVTI7PDV",
+      "itemID": 458,
+      "attachments": [
+        {
+          "itemType": "attachment",
+          "title": "Texte intégral",
+          "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/DF7099C1489D362F21C80A5C017140C9/S0376892920000193a.pdf/div-class-title-boots-on-the-ground-the-role-of-passive-acoustic-monitoring-in-evaluating-anti-poaching-patrols-div.pdf",
+          "tags": [],
+          "relations": {},
+          "dateAdded": "2026-11-27T20:27:39Z",
+          "dateModified": "2026-11-27T20:27:39Z",
+          "uri": "http://zotero.org/groups/6683328/items/JSU6TCAK",
+          "path": "C:\\Users\\HP\\Zotero\\storage\\JSU6TCAK\\Astaras et al. - 2020 - Boots on the ground the role of passive acoustic monitoring in evaluating anti-poaching patrols.pdf",
+          "select": "zotero://select/groups/6683328/items/JSU6TCAK"
+        }
+      ],
+      "notes": [],
+      "autoJournalAbbreviation": "Environ. Conserv.",
+      "itemKey": "IVTI7PDV",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/IVTI7PDV"
+    },
+    {
+      "key": "J7H4449R",
+      "version": 218,
+      "itemType": "journalArticle",
+      "title": "Passive acoustic monitoring as a law enforcement tool for Afrotropical rainforests",
+      "date": "06/2017",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://esajournals.onlinelibrary.wiley.com/doi/10.1002/fee.1495",
+      "accessDate": "2026-11-29T00:52:58Z",
+      "rights": "http://onlinelibrary.wiley.com/termsAndConditions#vor",
+      "volume": "15",
+      "pages": "233-234",
+      "publicationTitle": "Frontiers in Ecology and the Environment",
+      "DOI": "10.1002/fee.1495",
+      "citationKey": "astarasPassiveAcousticMonitoring2017",
+      "issue": "5",
+      "journalAbbreviation": "Frontiers in Ecol & Environ",
+      "ISSN": "1540-9295, 1540-9309",
+      "creators": [
+        {
+          "firstName": "Christos",
+          "lastName": "Astaras",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Joshua M",
+          "lastName": "Linder",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Peter",
+          "lastName": "Wrege",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Robinson Diotoh",
+          "lastName": "Orume",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "David W",
+          "lastName": "Macdonald",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [],
+      "relations": {},
+      "dateAdded": "2026-11-29T00:52:58Z",
+      "dateModified": "2026-11-29T00:52:58Z",
+      "uri": "http://zotero.org/groups/6683328/items/J7H4449R",
+      "itemID": 456,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "Front. Ecol. Environ.",
+      "itemKey": "J7H4449R",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/J7H4449R"
+    },
+    {
+      "key": "F5M3EQAE",
+      "version": 131,
+      "itemType": "journalArticle",
+      "title": "Managing Amazonian Wildlife: Biological Correlates of Game Choice by Detribalized Hunters",
+      "date": "11/1995",
+      "language": "en",
+      "shortTitle": "Managing Amazonian Wildlife",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://esajournals.onlinelibrary.wiley.com/doi/10.2307/2269338",
+      "accessDate": "2026-10-14T16:40:37Z",
+      "rights": "http://onlinelibrary.wiley.com/termsAndConditions#vor",
+      "volume": "5",
+      "pages": "872-877",
+      "publicationTitle": "Ecological Applications",
+      "DOI": "10.2307/2269338",
+      "citationKey": "bodmerManagingAmazonianWildlife1995",
+      "issue": "4",
+      "journalAbbreviation": "Ecological Applications",
+      "ISSN": "1051-0761, 1939-5582",
+      "creators": [
+        {
+          "firstName": "Richard E.",
+          "lastName": "Bodmer",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "hunting"
+        },
+        {
+          "tag": "large-bodied vertebrates"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-10-14T16:40:37Z",
+      "dateModified": "2026-10-14T16:41:15Z",
+      "uri": "http://zotero.org/groups/6683328/items/F5M3EQAE",
+      "itemID": 422,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "Ecol. Appl.",
+      "itemKey": "F5M3EQAE",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/F5M3EQAE"
+    },
+    {
+      "key": "556ASZLW",
+      "version": 71,
+      "itemType": "thesis",
+      "title": "Impact des pressions anthropiques sur les communautés de frugivores et la dispersion des graines en forêt guyanaise",
+      "date": "2012",
+      "url": "https://theses.fr/2012MNHN0039",
+      "place": "Paris",
+      "citationKey": "boissierImpactPressionsAnthropiques2012",
+      "university": "Muséum National d'Histoire Naturelle",
+      "creators": [
+        {
+          "firstName": "Olivier",
+          "lastName": "Boissier",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "hunting"
+        },
+        {
+          "tag": "seed dispersal"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-10-04T20:06:51Z",
+      "dateModified": "2026-10-04T20:18:13Z",
+      "uri": "http://zotero.org/groups/6683328/items/556ASZLW",
+      "itemID": 395,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "556ASZLW",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/556ASZLW"
+    },
+    {
+      "key": "YCNSC47K",
+      "version": 186,
+      "itemType": "dataset",
+      "title": "TrackReconstruction: Reconstruct Animal Tracks from Magnetometer, Accelerometer, Depth and Optional Speed Data",
+      "date": "2014-03-15",
+      "url": "https://CRAN.R-project.org/package=TrackReconstruction",
+      "accessDate": "2026-11-11T22:11:48Z",
+      "versionNumber": "1.3",
+      "DOI": "10.32614/CRAN.package.TrackReconstruction",
+      "citationKey": "brianbattaileTrackReconstructionReconstructAnimal2014",
+      "creators": [
+        {
+          "name": "Brian Battaile",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [],
+      "relations": {},
+      "dateAdded": "2026-11-11T22:11:48Z",
+      "dateModified": "2026-11-11T22:12:47Z",
+      "uri": "http://zotero.org/groups/6683328/items/YCNSC47K",
+      "itemID": 446,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "YCNSC47K",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/YCNSC47K"
+    },
+    {
+      "key": "CAM2LMIR",
+      "version": 107,
+      "itemType": "journalArticle",
+      "title": "Hunting in northern French Guiana and its impact on primate communities",
+      "date": "04/2005",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://www.cambridge.org/core/product/identifier/S0030605305000384/type/journal_article",
+      "accessDate": "2026-10-04T20:36:53Z",
+      "rights": "https://www.cambridge.org/core/terms",
+      "volume": "39",
+      "pages": "149-157",
+      "publicationTitle": "Oryx",
+      "DOI": "10.1017/S0030605305000384",
+      "citationKey": "dethoisyHuntingNorthernFrench2005",
+      "issue": "2",
+      "journalAbbreviation": "Oryx",
+      "ISSN": "0030-6053, 1365-3008",
+      "creators": [
+        {
+          "firstName": "Benoit",
+          "lastName": "De Thoisy",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "François",
+          "lastName": "Renoux",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Catherine",
+          "lastName": "Julliot",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "hunting"
+        },
+        {
+          "tag": "french guiana"
+        },
+        {
+          "tag": "primates"
+        },
+        {
+          "tag": "laws"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-10-04T20:36:53Z",
+      "dateModified": "2026-10-04T20:38:14Z",
+      "uri": "http://zotero.org/groups/6683328/items/CAM2LMIR",
+      "itemID": 406,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "CAM2LMIR",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/CAM2LMIR"
+    },
+    {
+      "key": "2H336TJK",
+      "version": 269,
+      "itemType": "journalArticle",
+      "title": "Fighting Poaching through High-Precision Real-Time Gunshot Detection Using Deep Learning and SAIL",
+      "abstractNote": "Introduction\n            \n            Passive acoustic monitoring (PAM), thanks to the technological advancement of autonomous recording units (ARUs) (Prince et al. 2019), has enabled long-term, wide-scale studies on natural and/or anthropogenic soundscapes, making it an invaluable tool for conservation (Sugai et al. 2018). Crucially, PAM can aid in detecting threats to biodiversity, such as poaching, by listening for target acoustic signatures. Array-based PAM offers benefits over other poaching monitoring methods, such as unmanned aerial vehicle or camera trap monitoring: lower costs, wider detection fields, and longer-term deployments (Lynam et al. 2025). Real-time detection can enable immediate intervention, making it a goal of the Wildlife Crime Technology Project since 2015 (World Wildlife Fund 2022). However, most acoustic detection of poaching, including existing literature using deep learning for this task, consistently mentions challenges with false positives and employs large fine-tuned models with computational costs better suited for retrospective studies (Katsis et al. 2022, Vu et al. 2024). Our research developed a lightweight deep neural network suitable for on-board, real-time processing and a sensor integration function aiming to reduce false positive rates (FPRs).\n            \n              Methods\n            \n            A pre-partitioned open-source dataset of 35,980 four-second audio recordings from Belizean rainforests (Katsis et al. 2022) was used for training and validation. A test set from Vietnamese rainforests (Vu et al. 2024), comprising 129 background recordings and 19 gunshots, was used for further testing. Waveforms were converted to log-mel spectrograms, an image-like representation of audio displaying the range of frequencies of a signal as it varies with time. Extensive waveform augmentations were applied to the dataset during training to improve the detector's generalizability to new environments. These augmentations included shifting the signal's position in time, injecting background noise, and more.\n            The lightweight neural network, or model, was designed with convolutional layers and recurrent units for efficient gunshot feature extraction and detection. The final model contained approximately 935k parameters and was trained for 40 epochs.\n            Many false positives occur because common rainforest sounds resemble gunshots in their frequency-time features (Katsis et al. 2022, Vu et al. 2024). However, gunshot signals propagate farther. Cross-device communication, or the leveraging of information from multiple acoustic sensors, is proposed and investigated as a novel way to reduce the aforementioned false positives in acoustic poaching detection. The proposed Sensor Analysis and Integration Layer, or SAIL function, described in Fig. 1, was developed to integrate predictions from three or more sensors by penalizing isolated confident predictions while boosting sensor agreement.\n            This was validated through acoustic propagation simulations on the Vietnamese dataset, where each waveform had three copies with random augmentations mimicking distance-dependent attenuation, emulating a three-sensor array. The model generated confidence scores for each copy, which were then fed into SAIL to create a final probability. Across the 1000 simulation runs performed on the dataset, Wilcoxon signed-rank tests evaluated whether median differences in mean FPR per-file exceeded zero.\n            \n              Results\n            \n            Model performance was evaluated on the validation partition of the Belizean dataset. A precision-recall curve (Fig. 2) showed strong generalization and 0.96 average precision. Table 1 compares the lightweight model against the leading open-source rainforest gunshot detector, or the fine-tuned ResNet18 from Katsis et al. (2022). Our lightweight model is 11MB and compresses to 964KB via TensorflowLite serialization. Table 2 summarizes SAIL simulation statistics, reporting mean FPR differences and Wilcoxon p-values alongside performance metrics. SAIL produced significant FPR reduction with minimal (1%) recall reduction.\n            \n              Conclusion\n            \n            While not directly extendable to efficacy in the field, statistical evaluation demonstrates that SAIL consistently reduces FPR compared to simple inference across a wide variety of simulated sensor arrays. The lightweight gunshot detector generalizes to the validation dataset at 935k parameters, retaining 94% of performance (validation F1 at 95% recall) at a fraction of the leading work's model size. Overall, efficient deep learning and SAIL present a promising approach towards cost-effective real-time poaching detection.",
+      "date": "2026-03-16",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://biss.pensoft.net/article/183432/",
+      "accessDate": "2026-11-09T17:42:40Z",
+      "rights": "http://creativecommons.org/licenses/by/4.0/",
+      "volume": "10",
+      "pages": "e183432",
+      "publicationTitle": "Biodiversity Information Science and Standards",
+      "DOI": "10.3897/biss.10.183432",
+      "citationKey": "dharFightingPoachingHighPrecision2026",
+      "journalAbbreviation": "BISS",
+      "ISSN": "2535-0897",
+      "creators": [
+        {
+          "firstName": "Naveen",
+          "lastName": "Dhar",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [],
+      "relations": {},
+      "dateAdded": "2026-11-09T17:42:40Z",
+      "dateModified": "2026-11-09T17:42:40Z",
+      "uri": "http://zotero.org/groups/6683328/items/2H336TJK",
+      "itemID": 443,
+      "attachments": [
+        {
+          "itemType": "attachment",
+          "title": "Texte intégral",
+          "url": "https://biss.pensoft.net/article/183432/download/pdf/",
+          "tags": [],
+          "relations": {},
+          "dateAdded": "2026-11-09T17:42:45Z",
+          "dateModified": "2026-11-09T17:42:45Z",
+          "uri": "http://zotero.org/groups/6683328/items/D4XHP7TZ",
+          "path": "C:\\Users\\HP\\Zotero\\storage\\D4XHP7TZ\\Dhar - 2026 - Fighting Poaching through High-Precision Real-Time Gunshot Detection Using Deep Learning and SAIL.pdf",
+          "select": "zotero://select/groups/6683328/items/D4XHP7TZ"
+        }
+      ],
+      "notes": [],
+      "autoJournalAbbreviation": "Biodivers. Inf. Sci. Stand.",
+      "itemKey": "2H336TJK",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/2H336TJK"
+    },
+    {
+      "key": "KDDR7UPD",
+      "version": 125,
+      "itemType": "journalArticle",
+      "title": "Defaunation in the Anthropocene",
+      "date": "2014-07-25",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://www.science.org/doi/10.1126/science.1251817",
+      "accessDate": "2026-10-14T11:46:13Z",
+      "volume": "345",
+      "pages": "401-406",
+      "publicationTitle": "Science",
+      "DOI": "10.1126/science.1251817",
+      "citationKey": "dirzoDefaunationAnthropocene2014",
+      "issue": "6195",
+      "journalAbbreviation": "Science",
+      "ISSN": "0036-8075, 1095-9203",
+      "creators": [
+        {
+          "firstName": "Rodolfo",
+          "lastName": "Dirzo",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Hillary S.",
+          "lastName": "Young",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Mauro",
+          "lastName": "Galetti",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Gerardo",
+          "lastName": "Ceballos",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Nick J. B.",
+          "lastName": "Isaac",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Ben",
+          "lastName": "Collen",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "defaunation"
+        },
+        {
+          "tag": "cascading effects"
+        },
+        {
+          "tag": "wildlife populations"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-10-14T12:04:39Z",
+      "dateModified": "2026-10-14T12:22:56Z",
+      "uri": "http://zotero.org/groups/6683328/items/KDDR7UPD",
+      "itemID": 416,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "KDDR7UPD",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/KDDR7UPD"
+    },
+    {
+      "key": "BEWP7QMT",
+      "version": 69,
+      "itemType": "journalArticle",
+      "title": "An integrated approach to measure hunting intensity and assess its impacts on mammal populations",
+      "date": "11/2020",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://besjournals.onlinelibrary.wiley.com/doi/10.1111/1365-2664.13750",
+      "accessDate": "2026-09-22T11:28:11Z",
+      "volume": "57",
+      "pages": "2100-2111",
+      "publicationTitle": "Journal of Applied Ecology",
+      "DOI": "10.1111/1365-2664.13750",
+      "citationKey": "dobbinsIntegratedApproachMeasure2020",
+      "issue": "11",
+      "journalAbbreviation": "Journal of Applied Ecology",
+      "ISSN": "0021-8901, 1365-2664",
+      "creators": [
+        {
+          "firstName": "Michael",
+          "lastName": "Dobbins",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Rahel",
+          "lastName": "Sollmann",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Scot",
+          "lastName": "Menke",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Angelica",
+          "lastName": "Almeyda Zambrano",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Eben",
+          "lastName": "Broadbent",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Sharif",
+          "lastName": "Mukul",
+          "creatorType": "editor"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "hunting"
+        },
+        {
+          "tag": "acoustic"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-09-22T11:28:11Z",
+      "dateModified": "2026-10-04T20:17:44Z",
+      "uri": "http://zotero.org/groups/6683328/items/BEWP7QMT",
+      "itemID": 382,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "J. Appl. Ecol.",
+      "itemKey": "BEWP7QMT",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/BEWP7QMT"
+    },
+    {
+      "key": "49YHCCWB",
+      "version": 168,
+      "itemType": "journalArticle",
+      "title": "An integrated approach to measure hunting intensity and assess its impacts on mammal populations",
+      "abstractNote": "Abstract\n            \n              \n                \n                  Unsustainable hunting of wildlife is one of the greatest threats to diverse and healthy forests, yet our understanding of hunting activity is limited by our methods of accurately identifying its intensity and distribution. Several methods have been used to quantify hunting in past studies (e.g. interviews, ranger patrols and camera traps). However, none of these alone have been able to produce precise spatiotemporal measures of hunting activity.\n                \n                \n                  In this study, we used a new method to detect hunters through passive acoustic monitors and developed an integrated approach to measure hunting activity while simultaneously assessing its impacts on mammal populations using camera traps.\n                \n                \n                  We applied a hierarchical community occupancy model that accounted for the imperfect detection of species on data from 45 trap locations, surveyed from January to June 2018, to investigate the impacts of spatial variation and intensity in hunting pressure on mammal species richness and occurrence in four protected areas in southern Belize. We developed spatiotemporally explicit indices of hunting activity separately from camera trap and acoustic monitor data and used a Bayesian model selection framework to identify predictors of site occurrence for individual species and three functional groups: carnivores, herbivores and omnivores.\n                \n                \n                  We found that camera traps under‐detected hunting activity in the region by 939% compared to acoustic monitors.\n                \n                \n                  Consistent with our predictions, hunting intensity was negatively correlated with site‐level species richness, with an average decrease in richness of 31% across its range of variation. Occurrence patterns for the three functional groups were also negatively associated with hunting intensity. Often the target of hunters, herbivores, displayed the strongest negative response to hunting, while omnivores were least affected.\n                \n                \n                  \n                    Synthesis and applications\n                    . Unsustainable hunting of wildlife is a global phenomenon with wide‐ranging implications for ecological communities, especially mammals. Our study highlights mammal sensitivity to increasing hunting pressure at the community and species level and emphasizes the necessity for developing robust tools to accurately monitor hunting activity, while also providing a flexible framework for simultaneously assessing hunting and its impacts on mammal communities.",
+      "date": "11/2020",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://besjournals.onlinelibrary.wiley.com/doi/10.1111/1365-2664.13750",
+      "accessDate": "2026-11-07T20:58:24Z",
+      "volume": "57",
+      "pages": "2100-2111",
+      "publicationTitle": "Journal of Applied Ecology",
+      "DOI": "10.1111/1365-2664.13750",
+      "citationKey": "dobbinsIntegratedApproachMeasure2020a",
+      "issue": "11",
+      "journalAbbreviation": "Journal of Applied Ecology",
+      "ISSN": "0021-8901, 1365-2664",
+      "creators": [
+        {
+          "firstName": "Michael",
+          "lastName": "Dobbins",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Rahel",
+          "lastName": "Sollmann",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Scot",
+          "lastName": "Menke",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Angelica",
+          "lastName": "Almeyda Zambrano",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Eben",
+          "lastName": "Broadbent",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Sharif",
+          "lastName": "Mukul",
+          "creatorType": "editor"
+        }
+      ],
+      "tags": [],
+      "relations": {},
+      "dateAdded": "2026-11-07T20:58:24Z",
+      "dateModified": "2026-11-07T20:58:24Z",
+      "uri": "http://zotero.org/groups/6683328/items/49YHCCWB",
+      "itemID": 436,
+      "attachments": [
+        {
+          "itemType": "attachment",
+          "title": "Texte intégral",
+          "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/1365-2664.13750",
+          "tags": [],
+          "relations": {},
+          "dateAdded": "2026-11-07T20:58:28Z",
+          "dateModified": "2026-11-07T20:58:28Z",
+          "uri": "http://zotero.org/groups/6683328/items/FD5BG8CA",
+          "path": "C:\\Users\\HP\\Zotero\\storage\\FD5BG8CA\\Dobbins et al. - 2020 - An integrated approach to measure hunting intensity and assess its impacts on mammal populations.pdf",
+          "select": "zotero://select/groups/6683328/items/FD5BG8CA"
+        }
+      ],
+      "notes": [],
+      "autoJournalAbbreviation": "J. Appl. Ecol.",
+      "itemKey": "49YHCCWB",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/49YHCCWB"
+    },
+    {
+      "key": "YUTU7CVW",
+      "version": 52,
+      "itemType": "journalArticle",
+      "title": "Bushmeat hunting changes regeneration of African rainforests",
+      "date": "2013-05-22",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://royalsocietypublishing.org/doi/10.1098/rspb.2013.0246",
+      "accessDate": "2026-10-04T20:11:08Z",
+      "volume": "280",
+      "pages": "20130246",
+      "publicationTitle": "Proceedings of the Royal Society B: Biological Sciences",
+      "DOI": "10.1098/rspb.2013.0246",
+      "citationKey": "effiomBushmeatHuntingChanges2013",
+      "issue": "1759",
+      "journalAbbreviation": "Proc. R. Soc. B.",
+      "ISSN": "0962-8452, 1471-2954",
+      "creators": [
+        {
+          "firstName": "Edu O.",
+          "lastName": "Effiom",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Gabriela",
+          "lastName": "Nuñez-Iturri",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Henrik G.",
+          "lastName": "Smith",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Ulf",
+          "lastName": "Ottosson",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Ola",
+          "lastName": "Olsson",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "forest regeneration"
+        },
+        {
+          "tag": "hunting"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-10-04T20:11:08Z",
+      "dateModified": "2026-10-04T20:12:47Z",
+      "uri": "http://zotero.org/groups/6683328/items/YUTU7CVW",
+      "itemID": 396,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "Proc. R. Soc. B Biol. Sci.",
+      "itemKey": "YUTU7CVW",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/YUTU7CVW"
+    },
+    {
+      "key": "3K8PDGIT",
+      "version": 128,
+      "itemType": "journalArticle",
+      "title": "Recruitment Pattern of Vouacapoua americana (Caesalpiniaceae), a Rodent- Dispersed Tree Species in French Guiana",
+      "date": "12/1994",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://www.jstor.org/stable/2389235?origin=crossref",
+      "accessDate": "2026-10-14T12:51:10Z",
+      "volume": "26",
+      "pages": "408",
+      "publicationTitle": "Biotropica",
+      "DOI": "10.2307/2389235",
+      "citationKey": "forgetRecruitmentPatternVouacapoua1994",
+      "issue": "4",
+      "journalAbbreviation": "Biotropica",
+      "ISSN": "00063606",
+      "creators": [
+        {
+          "firstName": "Pierre-Michel",
+          "lastName": "Forget",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [],
+      "relations": {},
+      "dateAdded": "2026-10-14T12:51:10Z",
+      "dateModified": "2026-10-14T12:51:10Z",
+      "uri": "http://zotero.org/groups/6683328/items/3K8PDGIT",
+      "itemID": 423,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "3K8PDGIT",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/3K8PDGIT"
+    },
+    {
+      "key": "TGILDZDI",
+      "version": 111,
+      "itemType": "journalArticle",
+      "title": "Quantifying the impacts of defaunation on natural forest regeneration in a global meta-analysis",
+      "date": "2019-10-14",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://www.nature.com/articles/s41467-019-12539-1",
+      "accessDate": "2026-10-04T19:29:07Z",
+      "volume": "10",
+      "pages": "4590",
+      "publicationTitle": "Nature Communications",
+      "DOI": "10.1038/s41467-019-12539-1",
+      "citationKey": "gardnerQuantifyingImpactsDefaunation2019",
+      "issue": "1",
+      "journalAbbreviation": "Nat Commun",
+      "ISSN": "2041-1723",
+      "creators": [
+        {
+          "firstName": "Charlie J.",
+          "lastName": "Gardner",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Jake E.",
+          "lastName": "Bicknell",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "William",
+          "lastName": "Baldwin-Cantello",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Matthew J.",
+          "lastName": "Struebig",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Zoe G.",
+          "lastName": "Davies",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "forest regeneration"
+        },
+        {
+          "tag": "defaunation"
+        },
+        {
+          "tag": "hunting"
+        },
+        {
+          "tag": "carbon stores"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-10-04T19:29:07Z",
+      "dateModified": "2026-10-14T12:13:48Z",
+      "uri": "http://zotero.org/groups/6683328/items/TGILDZDI",
+      "itemID": 392,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "Nat. Commun.",
+      "itemKey": "TGILDZDI",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/TGILDZDI"
+    },
+    {
+      "key": "MC8VP8LH",
+      "version": 127,
+      "itemType": "bookSection",
+      "title": "Forest resources: sustainable exploitation and management",
+      "date": "2026",
+      "language": "en",
+      "shortTitle": "Forest resources",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://linkinghub.elsevier.com/retrieve/pii/B9780443189494000038",
+      "accessDate": "2026-10-14T12:39:20Z",
+      "rights": "https://www.elsevier.com/tdm/userlicense/1.0/",
+      "publisher": "Elsevier",
+      "ISBN": "978-0-443-18949-4",
+      "pages": "85-109",
+      "bookTitle": "Advanced Geospatial and Ground Based Techniques in Forest Monitoring",
+      "DOI": "10.1016/B978-0-443-18949-4.00003-8",
+      "citationKey": "guptaForestResourcesSustainable2026",
+      "creators": [
+        {
+          "firstName": "Garima",
+          "lastName": "Gupta",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Rakesh",
+          "lastName": "Kumar",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Kaushal",
+          "lastName": "Singh",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Vikas",
+          "lastName": "Rawat",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Pankaj",
+          "lastName": "Lavania",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Preeti",
+          "lastName": "Kumari",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Meenu",
+          "lastName": "Rani",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Manmohan",
+          "lastName": "Dobriyal",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Manish",
+          "lastName": "Srivastav",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Pavan",
+          "lastName": "Kumar",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "sustainable exploitation"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-10-14T12:39:20Z",
+      "dateModified": "2026-10-14T12:44:53Z",
+      "uri": "http://zotero.org/groups/6683328/items/MC8VP8LH",
+      "itemID": 419,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "MC8VP8LH",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/MC8VP8LH"
+    },
+    {
+      "key": "ZQLL4ZLU",
+      "version": 149,
+      "itemType": "journalArticle",
+      "title": "A compilation of known Guianan timber trees and the significance of their dispersal mode, seed size and taxonomic affinity to tropical rain forest management",
+      "date": "6/1996",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://linkinghub.elsevier.com/retrieve/pii/0378112795036806",
+      "accessDate": "2026-11-06T19:56:21Z",
+      "rights": "https://www.elsevier.com/tdm/userlicense/1.0/",
+      "volume": "83",
+      "pages": "99-116",
+      "publicationTitle": "Forest Ecology and Management",
+      "DOI": "10.1016/0378-1127(95)03680-6",
+      "citationKey": "hammondCompilationKnownGuianan1996",
+      "issue": "1-2",
+      "journalAbbreviation": "Forest Ecology and Management",
+      "ISSN": "03781127",
+      "creators": [
+        {
+          "firstName": "D.S.",
+          "lastName": "Hammond",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "S.",
+          "lastName": "Gourlet-Fleury",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "P.",
+          "lastName": "Van Der Hout",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "H.",
+          "lastName": "Ter Steege",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "V.K.",
+          "lastName": "Brown",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "seed dispersal"
+        },
+        {
+          "tag": "french guiana"
+        },
+        {
+          "tag": "timber production"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-11-06T19:56:21Z",
+      "dateModified": "2026-11-06T19:57:10Z",
+      "uri": "http://zotero.org/groups/6683328/items/ZQLL4ZLU",
+      "itemID": 432,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "For. Ecol. Manag.",
+      "itemKey": "ZQLL4ZLU",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/ZQLL4ZLU"
+    },
+    {
+      "key": "N888KV37",
+      "version": 68,
+      "itemType": "journalArticle",
+      "title": "Acoustic detection of gunshots to improve measurement and mapping of hunting activity",
+      "date": "12/2022",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://wildlife.onlinelibrary.wiley.com/doi/10.1002/wsb.1370",
+      "accessDate": "2026-09-22T11:37:25Z",
+      "rights": "http://creativecommons.org/licenses/by/4.0/",
+      "volume": "46",
+      "pages": "e1370",
+      "publicationTitle": "Wildlife Society Bulletin",
+      "DOI": "10.1002/wsb.1370",
+      "citationKey": "hedleyAcousticDetectionGunshots2022",
+      "issue": "5",
+      "journalAbbreviation": "Wildlife Society Bulletin",
+      "ISSN": "2328-5540, 2328-5540",
+      "creators": [
+        {
+          "firstName": "Richard W.",
+          "lastName": "Hedley",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Brian",
+          "lastName": "Joubert",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Harsimran K.",
+          "lastName": "Bains",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Erin M.",
+          "lastName": "Bayne",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "hunting"
+        },
+        {
+          "tag": "acoustic"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-09-22T11:37:25Z",
+      "dateModified": "2026-10-04T20:17:15Z",
+      "uri": "http://zotero.org/groups/6683328/items/N888KV37",
+      "itemID": 376,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "Wildl. Soc. Bull.",
+      "itemKey": "N888KV37",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/N888KV37"
+    },
+    {
+      "key": "JWP2Y7HW",
+      "version": 219,
+      "itemType": "journalArticle",
+      "title": "The relationship between acoustic indices, vegetation, and topographic characteristics is spatially dependent in a tropical forest in southwestern China",
+      "date": "09/2022",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://linkinghub.elsevier.com/retrieve/pii/S1470160X22007014",
+      "accessDate": "2026-11-29T17:12:13Z",
+      "volume": "142",
+      "pages": "109229",
+      "publicationTitle": "Ecological Indicators",
+      "DOI": "10.1016/j.ecolind.2022.109229",
+      "citationKey": "heRelationshipAcousticIndices2022",
+      "journalAbbreviation": "Ecological Indicators",
+      "ISSN": "1470160X",
+      "creators": [
+        {
+          "firstName": "Xuelian",
+          "lastName": "He",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Yun",
+          "lastName": "Deng",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Anran",
+          "lastName": "Dong",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Luxiang",
+          "lastName": "Lin",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [],
+      "relations": {},
+      "dateAdded": "2026-11-29T17:12:13Z",
+      "dateModified": "2026-11-29T17:12:13Z",
+      "uri": "http://zotero.org/groups/6683328/items/JWP2Y7HW",
+      "itemID": 463,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "Ecol. Indic.",
+      "itemKey": "JWP2Y7HW",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/JWP2Y7HW"
+    },
+    {
+      "key": "K5KD4P99",
+      "version": 144,
+      "itemType": "journalArticle",
+      "title": "Woody seedling community responses to deer herbivory, introduced shrubs, and ash mortality depend on canopy competition and site wetness",
+      "date": "11/2022",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://linkinghub.elsevier.com/retrieve/pii/S0378112722004820",
+      "accessDate": "2026-11-06T19:40:35Z",
+      "volume": "523",
+      "pages": "120488",
+      "publicationTitle": "Forest Ecology and Management",
+      "DOI": "10.1016/j.foreco.2022.120488",
+      "citationKey": "hovenWoodySeedlingCommunity2022",
+      "journalAbbreviation": "Forest Ecology and Management",
+      "ISSN": "03781127",
+      "creators": [
+        {
+          "firstName": "Brian M.",
+          "lastName": "Hoven",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Kathleen S.",
+          "lastName": "Knight",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Valerie E.",
+          "lastName": "Peters",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "David L.",
+          "lastName": "Gorchov",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "herbivory"
+        },
+        {
+          "tag": "seedlings"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-11-06T19:40:35Z",
+      "dateModified": "2026-11-06T19:40:50Z",
+      "uri": "http://zotero.org/groups/6683328/items/K5KD4P99",
+      "itemID": 431,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "For. Ecol. Manag.",
+      "itemKey": "K5KD4P99",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/K5KD4P99"
+    },
+    {
+      "key": "G5KIAZZM",
+      "version": 153,
+      "itemType": "bookSection",
+      "title": "3. Logging, Seed Dispersal by Vertebrates, and Natural Regeneration of Tropical Timber Trees",
+      "date": "2001-12-31",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://www.degruyter.com/document/doi/10.7312/fimb11454-006/html",
+      "accessDate": "2026-11-06T20:01:46Z",
+      "publisher": "Columbia University Press",
+      "ISBN": "978-0-231-11455-4",
+      "pages": "35-60",
+      "bookTitle": "The Cutting Edge",
+      "DOI": "10.7312/fimb11454-006",
+      "citationKey": "jansen3LoggingSeed2001",
+      "creators": [
+        {
+          "firstName": "Robert A.",
+          "lastName": "Fimbel",
+          "creatorType": "editor"
+        },
+        {
+          "firstName": "John",
+          "lastName": "Robinson",
+          "creatorType": "editor"
+        },
+        {
+          "firstName": "Alejandro",
+          "lastName": "Grajal",
+          "creatorType": "editor"
+        },
+        {
+          "firstName": "Patrick A.",
+          "lastName": "Jansen",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Pieter A.",
+          "lastName": "Zuidema",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "forest regeneration"
+        },
+        {
+          "tag": "seed dispersal"
+        },
+        {
+          "tag": "timber production"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-11-06T20:01:46Z",
+      "dateModified": "2026-11-06T20:02:12Z",
+      "uri": "http://zotero.org/groups/6683328/items/G5KIAZZM",
+      "itemID": 433,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "G5KIAZZM",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/G5KIAZZM"
+    },
+    {
+      "key": "J7TJ8L7M",
+      "version": 108,
+      "itemType": "journalArticle",
+      "title": "Consequences of survey method for estimating hunters' harvest rates",
+      "abstractNote": "Abstract\n            \n              Harvest data are widely used to understand hunting in tropical forests. However, survey methods are susceptible to biases which could affect results. We compare catch data from two approaches applied concurrently in the same villages (\n              n\n              = 7) in Gola Forest, Liberia: hunter recall interviews (\n              n\n              = 208 hunters, 253 trips) and continuous monitoring by village‐based assistants (\n              n\n              = 53 hunters, 404 trips). We use Bayesian multi‐level models to: (a) compare estimates of animals killed per trip for each data source; (b) test whether differences between villages are consistent across data sources and (c) identify potential sources of bias. Hunter recall produced higher, and more variable, catch estimates than village‐based monitoring, with mean of 7.3 animals [6.0–8.8 95%CI] compared to 3.0 [2.4–3.6], for a trip lasting 3.2 days (the average duration from village‐based monitoring). Mean catch‐per‐village from village‐based monitoring failed to predict hunter recall catch and villages with highest catch differed between methods. Differences in trip duration were a potential source of bias: hunter recall recorded longer, more variable, trips (mean 4.0 ± \n              SD\n              3.0 days, range = 1–32) than village‐based monitoring (mean 3.2 ± \n              SD\n              1.7, range = 1–10). Longer trips were associated with higher catch‐per‐day, use of guns, forest camps and accompaniment by another person; so nonrandom sampling of these traits may have introduced bias. Between‐hunter variability was lower with village‐based monitoring, suggesting sampling captured a less diverse subgroup of hunters, or that recall data were noisier due to reporting errors. Our results demonstrate that methodological biases can have large effects on catch estimates and should be carefully considered when designing or interpreting hunting studies.",
+      "date": "12/2020",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://conbio.onlinelibrary.wiley.com/doi/10.1111/csp2.315",
+      "accessDate": "2026-10-14T01:32:43Z",
+      "volume": "2",
+      "pages": "e315",
+      "publicationTitle": "Conservation Science and Practice",
+      "DOI": "10.1111/csp2.315",
+      "citationKey": "jonesConsequencesSurveyMethod2020",
+      "issue": "12",
+      "journalAbbreviation": "Conservat Sci and Prac",
+      "ISSN": "2578-4854, 2578-4854",
+      "creators": [
+        {
+          "firstName": "Sorrel C. Z.",
+          "lastName": "Jones",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Sarah K.",
+          "lastName": "Papworth",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Freya A. V.",
+          "lastName": "St. John",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Juliet A.",
+          "lastName": "Vickery",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Aidan M.",
+          "lastName": "Keane",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [],
+      "relations": {},
+      "dateAdded": "2026-10-14T01:32:43Z",
+      "dateModified": "2026-10-14T01:32:43Z",
+      "uri": "http://zotero.org/groups/6683328/items/J7TJ8L7M",
+      "itemID": 414,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "Conserv. Sci. Pract.",
+      "itemKey": "J7TJ8L7M",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/J7TJ8L7M"
+    },
+    {
+      "key": "M6VIR3F8",
+      "version": 85,
+      "itemType": "bookSection",
+      "title": "Fruits and frugivory.",
+      "date": "01/2014",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "http://www.cabidigitallibrary.org/doi/10.1079/9781780641836.0018",
+      "accessDate": "2026-10-04T20:27:01Z",
+      "place": "UK",
+      "publisher": "CABI",
+      "ISBN": "978-1-78064-183-6 978-1-78064-184-3",
+      "pages": "18-61",
+      "edition": "3",
+      "bookTitle": "Seeds: the ecology of regeneration in plant communities",
+      "DOI": "10.1079/9781780641836.0018",
+      "citationKey": "jordanoFruitsFrugivory2014",
+      "creators": [
+        {
+          "firstName": "R. S.",
+          "lastName": "Gallagher",
+          "creatorType": "editor"
+        },
+        {
+          "firstName": "P.",
+          "lastName": "Jordano",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [],
+      "relations": {},
+      "dateAdded": "2026-10-04T20:27:01Z",
+      "dateModified": "2026-10-04T20:27:01Z",
+      "uri": "http://zotero.org/groups/6683328/items/M6VIR3F8",
+      "itemID": 401,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "M6VIR3F8",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/M6VIR3F8"
+    },
+    {
+      "key": "K7TYICPD",
+      "version": 65,
       "itemType": "journalArticle",
       "title": "Automated detection of gunshots in tropical forests using convolutional neural networks",
       "date": "08/2022",
       "language": "en",
       "libraryCatalog": "DOI.org (Crossref)",
       "url": "https://linkinghub.elsevier.com/retrieve/pii/S1470160X22006008",
-      "accessDate": "2026-09-22T12:03:29Z",
+      "accessDate": "2026-09-22T11:34:40Z",
       "volume": "141",
       "pages": "109128",
       "publicationTitle": "Ecological Indicators",
@@ -171,117 +1496,2064 @@
           "creatorType": "author"
         }
       ],
-      "tags": [],
-      "relations": {},
-      "dateAdded": "2026-09-22T12:03:29Z",
-      "dateModified": "2026-09-22T12:03:29Z",
-      "uri": "http://zotero.org/users/20267178/items/J8HCUVKG",
-      "itemID": 370,
-      "attachments": [
+      "tags": [
         {
-          "itemType": "attachment",
-          "title": "Full Text",
-          "url": "https://www.sciencedirect.com/science/article/pii/S1470160X22006008/pdf",
-          "tags": [],
-          "relations": {},
-          "dateAdded": "2026-09-22T12:03:56Z",
-          "dateModified": "2026-09-22T12:03:56Z",
-          "uri": "http://zotero.org/users/20267178/items/YQDKLWWX",
-          "path": "C:\\Users\\HP\\Zotero\\storage\\YQDKLWWX\\Katsis et al. - 2022 - Automated detection of gunshots in tropical forests using convolutional neural networks.pdf",
-          "select": "zotero://select/library/items/YQDKLWWX"
+          "tag": "given papers"
+        },
+        {
+          "tag": "acoustic"
         }
       ],
+      "relations": {},
+      "dateAdded": "2026-09-22T11:34:40Z",
+      "dateModified": "2026-10-04T20:16:51Z",
+      "uri": "http://zotero.org/groups/6683328/items/K7TYICPD",
+      "itemID": 374,
+      "attachments": [],
       "notes": [],
       "autoJournalAbbreviation": "Ecol. Indic.",
-      "itemKey": "J8HCUVKG",
-      "libraryID": 1,
-      "select": "zotero://select/library/items/J8HCUVKG"
+      "itemKey": "K7TYICPD",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/K7TYICPD"
     },
     {
-      "key": "THAP5KXW",
-      "version": 704,
-      "itemType": "computerProgram",
-      "title": "Cornell Lab of Ornithology – Cornell University – Interactive Sound Analysis Software",
-      "date": "2026",
-      "url": "https://www.ravensoundsoftware.com/?utm_source=chatgpt.com",
-      "accessDate": "2026-11-29T16:09:36Z",
-      "versionNumber": "2.0.5",
-      "company": "Cornell University",
-      "citationKey": "yangCornellLabOrnithology2026",
+      "key": "GQYA7HAT",
+      "version": 117,
+      "itemType": "journalArticle",
+      "title": "Cascading effects of contemporaneous defaunation on tropical forest communities",
+      "date": "7/2013",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://linkinghub.elsevier.com/retrieve/pii/S0006320713001365",
+      "accessDate": "2026-10-14T12:01:25Z",
+      "rights": "https://www.elsevier.com/tdm/userlicense/1.0/",
+      "volume": "163",
+      "pages": "22-32",
+      "publicationTitle": "Biological Conservation",
+      "DOI": "10.1016/j.biocon.2013.04.025",
+      "citationKey": "kurtenCascadingEffectsContemporaneous2013",
+      "journalAbbreviation": "Biological Conservation",
+      "ISSN": "00063207",
       "creators": [
         {
-          "firstName": "K. Lisa",
-          "lastName": "Yang",
-          "creatorType": "programmer"
+          "firstName": "Erin L.",
+          "lastName": "Kurten",
+          "creatorType": "author"
         }
       ],
-      "tags": [],
+      "tags": [
+        {
+          "tag": "defaunation"
+        },
+        {
+          "tag": "seed dispersal"
+        },
+        {
+          "tag": "cascading effects"
+        },
+        {
+          "tag": "recruitment"
+        }
+      ],
       "relations": {},
-      "dateAdded": "2026-11-29T16:09:36Z",
-      "dateModified": "2026-11-29T16:13:20Z",
-      "uri": "http://zotero.org/users/20267178/items/THAP5KXW",
-      "itemID": 461,
-      "attachments": [
-        {
-          "itemType": "attachment",
-          "title": "Cornell Lab of Ornithology – Cornell University – Interactive Sound Analysis Software",
-          "url": "https://www.ravensoundsoftware.com/?utm_source=chatgpt.com",
-          "tags": [],
-          "relations": {},
-          "dateAdded": "2026-11-29T16:09:39Z",
-          "dateModified": "2026-11-29T16:09:39Z",
-          "uri": "http://zotero.org/users/20267178/items/9NVGG6XE",
-          "path": "C:\\Users\\HP\\Zotero\\storage\\9NVGG6XE\\www.ravensoundsoftware.com.html",
-          "select": "zotero://select/library/items/9NVGG6XE"
-        }
-      ],
+      "dateAdded": "2026-10-14T12:03:45Z",
+      "dateModified": "2026-10-14T12:17:12Z",
+      "uri": "http://zotero.org/groups/6683328/items/GQYA7HAT",
+      "itemID": 415,
+      "attachments": [],
       "notes": [],
-      "autoJournalAbbreviation": "",
-      "itemKey": "THAP5KXW",
-      "libraryID": 1,
-      "select": "zotero://select/library/items/THAP5KXW"
+      "autoJournalAbbreviation": "Biol. Conserv.",
+      "itemKey": "GQYA7HAT",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/GQYA7HAT"
     },
     {
-      "key": "PQUZXXPZ",
-      "version": 677,
-      "itemType": "webpage",
-      "title": "onfg_gunshot_classifier/README.md at main · PaulZer/onfg_gunshot_classifier",
-      "date": "2026",
-      "url": "https://github.com/PaulZer/onfg_gunshot_classifier/blob/main/README.md",
-      "accessDate": "2026-10-13T12:37:45Z",
-      "citationKey": "zerOnfg_gunshot_classifierREADMEmdMain2026",
+      "key": "HVWVVQYP",
+      "version": 64,
+      "itemType": "journalArticle",
+      "title": "The rising tide of conservation technology: empowering the fight against poaching and unsustainable wildlife harvest",
+      "date": "2025-5-27",
+      "shortTitle": "The rising tide of conservation technology",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://www.frontiersin.org/articles/10.3389/fevo.2025.1527976/full",
+      "accessDate": "2026-09-22T11:29:18Z",
+      "volume": "13",
+      "pages": "1527976",
+      "publicationTitle": "Frontiers in Ecology and Evolution",
+      "DOI": "10.3389/fevo.2025.1527976",
+      "citationKey": "lynamRisingTideConservation2025",
+      "journalAbbreviation": "Front. Ecol. Evol.",
+      "ISSN": "2296-701X",
       "creators": [
         {
-          "firstName": "Pauk",
-          "lastName": "Zer",
+          "firstName": "Antony John",
+          "lastName": "Lynam",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Drew T.",
+          "lastName": "Cronin",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Serge A.",
+          "lastName": "Wich",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Jordan",
+          "lastName": "Steward",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Andrew",
+          "lastName": "Howe",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Namrata",
+          "lastName": "Kolla",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Michael",
+          "lastName": "Markovina",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Omar",
+          "lastName": "Torrico",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Vanesa",
+          "lastName": "Reyes",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Kong",
+          "lastName": "Sophalrachana",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Xia",
+          "lastName": "Stevens",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Eric",
+          "lastName": "Schmidt",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Henrik",
+          "lastName": "Cox",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "acoustic"
+        },
+        {
+          "tag": "poaching"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-09-22T11:29:18Z",
+      "dateModified": "2026-10-04T20:16:42Z",
+      "uri": "http://zotero.org/groups/6683328/items/HVWVVQYP",
+      "itemID": 381,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "Front. Ecol. Evol.",
+      "itemKey": "HVWVVQYP",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/HVWVVQYP"
+    },
+    {
+      "key": "C3KBWGMU",
+      "version": 140,
+      "itemType": "journalArticle",
+      "title": "Meta‐Analysis of the Effects of Human Disturbance on Seed Dispersal by Animals",
+      "date": "12/2012",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://conbio.onlinelibrary.wiley.com/doi/10.1111/j.1523-1739.2012.01927.x",
+      "accessDate": "2026-10-14T17:15:01Z",
+      "volume": "26",
+      "pages": "1072-1081",
+      "publicationTitle": "Conservation Biology",
+      "DOI": "10.1111/j.1523-1739.2012.01927.x",
+      "citationKey": "marklMetaAnalysisEffectsHuman2012",
+      "issue": "6",
+      "journalAbbreviation": "Conservation Biology",
+      "ISSN": "0888-8892, 1523-1739",
+      "creators": [
+        {
+          "firstName": "Julia S.",
+          "lastName": "Markl",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Matthias",
+          "lastName": "Schleuning",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Pierre Michel",
+          "lastName": "Forget",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Pedro",
+          "lastName": "Jordano",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Joanna E.",
+          "lastName": "Lambert",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Anna",
+          "lastName": "Traveset",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "S. Joseph",
+          "lastName": "Wright",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Katrin",
+          "lastName": "Böhning‐Gaese",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "hunting"
+        },
+        {
+          "tag": "seed dispersal"
+        },
+        {
+          "tag": "forest fragmentation"
+        },
+        {
+          "tag": "frugivory"
+        },
+        {
+          "tag": "logging"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-10-14T17:15:01Z",
+      "dateModified": "2026-10-14T17:16:54Z",
+      "uri": "http://zotero.org/groups/6683328/items/C3KBWGMU",
+      "itemID": 420,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "Conserv. Biol.",
+      "itemKey": "C3KBWGMU",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/C3KBWGMU"
+    },
+    {
+      "key": "Y4XDHJMM",
+      "version": 63,
+      "itemType": "journalArticle",
+      "title": "Long‐Term Monitoring of Hunting Signs Reveals Complex Spatiotemporal Patterns of Hunting Activities in an Unprotected African Rainforest",
+      "date": "01/2025",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/ddi.13951",
+      "accessDate": "2026-09-22T11:33:05Z",
+      "volume": "31",
+      "pages": "e13951",
+      "publicationTitle": "Diversity and Distributions",
+      "DOI": "10.1111/ddi.13951",
+      "citationKey": "nguimdoLongTermMonitoringHunting2025",
+      "issue": "1",
+      "journalAbbreviation": "Diversity and Distributions",
+      "ISSN": "1366-9516, 1472-4642",
+      "creators": [
+        {
+          "firstName": "Vianny Rodel Vouffo",
+          "lastName": "Nguimdo",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Ekwoge Enang",
+          "lastName": "Abwe",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Bethan J.",
+          "lastName": "Morgan",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Marcel Eyong",
+          "lastName": "Ketchen",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Daniel Mbouombouo",
+          "lastName": "Mfossa",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Abwe Enang",
+          "lastName": "Abwe",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Nelson Ekole",
+          "lastName": "Betobe",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Robin C.",
+          "lastName": "Whytock",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Mathias W.",
+          "lastName": "Tobler",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Johannes",
+          "lastName": "Kamp",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Niko",
+          "lastName": "Balkenhol",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Matthias",
+          "lastName": "Waltert",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Mahmood",
+          "lastName": "Soofi",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "hunting"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-09-22T11:33:05Z",
+      "dateModified": "2026-10-04T20:16:06Z",
+      "uri": "http://zotero.org/groups/6683328/items/Y4XDHJMM",
+      "itemID": 380,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "Divers. Distrib.",
+      "itemKey": "Y4XDHJMM",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/Y4XDHJMM"
+    },
+    {
+      "key": "TFBXFN2W",
+      "version": 180,
+      "itemType": "journalArticle",
+      "title": "Systematic review of machine learning methods applied to ecoacoustics and soundscape monitoring",
+      "date": "10/2023",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://linkinghub.elsevier.com/retrieve/pii/S2405844023074832",
+      "accessDate": "2026-11-09T17:44:24Z",
+      "volume": "9",
+      "pages": "e20275",
+      "publicationTitle": "Heliyon",
+      "DOI": "10.1016/j.heliyon.2023.e20275",
+      "citationKey": "nieto-moraSystematicReviewMachine2023",
+      "issue": "10",
+      "journalAbbreviation": "Heliyon",
+      "ISSN": "24058440",
+      "creators": [
+        {
+          "firstName": "D.A.",
+          "lastName": "Nieto-Mora",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Susana",
+          "lastName": "Rodríguez-Buritica",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Paula",
+          "lastName": "Rodríguez-Marín",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "J.D.",
+          "lastName": "Martínez-Vargaz",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Claudia",
+          "lastName": "Isaza-Narváez",
           "creatorType": "author"
         }
       ],
       "tags": [],
       "relations": {},
-      "dateAdded": "2026-10-13T12:37:45Z",
-      "dateModified": "2026-10-13T12:39:02Z",
-      "uri": "http://zotero.org/users/20267178/items/PQUZXXPZ",
-      "itemID": 412,
+      "dateAdded": "2026-11-09T17:44:24Z",
+      "dateModified": "2026-11-09T17:44:24Z",
+      "uri": "http://zotero.org/groups/6683328/items/TFBXFN2W",
+      "itemID": 445,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "TFBXFN2W",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/TFBXFN2W"
+    },
+    {
+      "key": "TILF84Y5",
+      "version": 28,
+      "itemType": "journalArticle",
+      "title": "Terrestrial Ecoregions of the World: A New Map of Life on Earth",
+      "date": "2001",
+      "language": "en",
+      "shortTitle": "Terrestrial Ecoregions of the World",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://academic.oup.com/bioscience/article/51/11/933-938/227116",
+      "accessDate": "2026-10-01T15:25:32Z",
+      "volume": "51",
+      "pages": "933",
+      "publicationTitle": "BioScience",
+      "DOI": "10.1641/0006-3568(2001)051[0933:TEOTWA]2.0.CO;2",
+      "citationKey": "olsonTerrestrialEcoregionsWorld2001",
+      "issue": "11",
+      "journalAbbreviation": "BioScience",
+      "ISSN": "0006-3568",
+      "creators": [
+        {
+          "firstName": "David M.",
+          "lastName": "Olson",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Eric",
+          "lastName": "Dinerstein",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Eric D.",
+          "lastName": "Wikramanayake",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Neil D.",
+          "lastName": "Burgess",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "George V. N.",
+          "lastName": "Powell",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Emma C.",
+          "lastName": "Underwood",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Jennifer A.",
+          "lastName": "D'amico",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Illanga",
+          "lastName": "Itoua",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Holly E.",
+          "lastName": "Strand",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "John C.",
+          "lastName": "Morrison",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Colby J.",
+          "lastName": "Loucks",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Thomas F.",
+          "lastName": "Allnutt",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Taylor H.",
+          "lastName": "Ricketts",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Yumiko",
+          "lastName": "Kura",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "John F.",
+          "lastName": "Lamoreux",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Wesley W.",
+          "lastName": "Wettengel",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Prashant",
+          "lastName": "Hedao",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Kenneth R.",
+          "lastName": "Kassem",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [],
+      "relations": {},
+      "dateAdded": "2026-10-01T15:25:32Z",
+      "dateModified": "2026-10-01T15:25:32Z",
+      "uri": "http://zotero.org/groups/6683328/items/TILF84Y5",
+      "itemID": 387,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "TILF84Y5",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/TILF84Y5"
+    },
+    {
+      "key": "IEM27ZB2",
+      "version": 210,
+      "itemType": "report",
+      "title": "Programme régional de mise en valeur forestière pour la Guyane 2022–2026",
+      "date": "2022",
+      "language": "fr",
+      "libraryCatalog": "Zotero",
+      "url": "https://www.onf.fr/onf/+/d5f::programme-regional-de-mise-en-valeur-forestiere-pour-la-guyane.html",
+      "accessDate": "2026-11-14",
+      "place": "Cayenne",
+      "citationKey": "onfProgrammeRegionalMise2022",
+      "reportType": "Programme régional de mise en valeur forestière",
+      "institution": "Office National des Forêts, Direction territoriale de Guyane",
+      "creators": [
+        {
+          "name": "ONF",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [],
+      "relations": {},
+      "dateAdded": "2026-11-14T21:36:09Z",
+      "dateModified": "2026-11-27T19:26:19Z",
+      "uri": "http://zotero.org/groups/6683328/items/IEM27ZB2",
+      "itemID": 448,
       "attachments": [
         {
           "itemType": "attachment",
-          "title": "onfg_gunshot_classifier/README.md at main · PaulZer/onfg_gunshot_classifier",
-          "url": "https://github.com/PaulZer/onfg_gunshot_classifier/blob/main/README.md",
+          "title": "PDF",
           "tags": [],
           "relations": {},
-          "dateAdded": "2026-10-13T12:37:53Z",
-          "dateModified": "2026-10-13T12:37:53Z",
-          "uri": "http://zotero.org/users/20267178/items/MKRY4XG9",
-          "path": "C:\\Users\\HP\\Zotero\\storage\\MKRY4XG9\\README.html",
-          "select": "zotero://select/library/items/MKRY4XG9"
+          "dateAdded": "2026-11-14T21:35:57Z",
+          "dateModified": "2026-11-14T21:36:11Z",
+          "uri": "http://zotero.org/groups/6683328/items/VBUFLUKM",
+          "path": "C:\\Users\\HP\\Zotero\\storage\\VBUFLUKM\\ONF - 2022 - Programme régional de mise en valeur forestière pour la Guyane 2022–2026.pdf",
+          "select": "zotero://select/groups/6683328/items/VBUFLUKM"
         }
       ],
       "notes": [],
       "autoJournalAbbreviation": "",
-      "itemKey": "PQUZXXPZ",
-      "libraryID": 1,
-      "select": "zotero://select/library/items/PQUZXXPZ"
+      "itemKey": "IEM27ZB2",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/IEM27ZB2"
+    },
+    {
+      "key": "Q4EMNEYY",
+      "version": 61,
+      "itemType": "journalArticle",
+      "title": "Predicting poaching hotspots in the largest remnant of the Atlantic Forest by combining passive acoustic monitoring and occupancy models",
+      "date": "08/2022",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://linkinghub.elsevier.com/retrieve/pii/S0006320722001537",
+      "accessDate": "2026-09-22T11:36:26Z",
+      "volume": "272",
+      "pages": "109600",
+      "publicationTitle": "Biological Conservation",
+      "DOI": "10.1016/j.biocon.2022.109600",
+      "citationKey": "pardoPredictingPoachingHotspots2022",
+      "journalAbbreviation": "Biological Conservation",
+      "ISSN": "00063207",
+      "creators": [
+        {
+          "firstName": "Julia Martínez",
+          "lastName": "Pardo",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Paula",
+          "lastName": "Cruz",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Sergio",
+          "lastName": "Moya",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Esteban",
+          "lastName": "Pizzio",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Fernando",
+          "lastName": "Foletto",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Facundo",
+          "lastName": "Robino",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Jesica",
+          "lastName": "Aquino",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Sebastián",
+          "lastName": "Costa",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Yara",
+          "lastName": "Barros",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Falcao",
+          "lastName": "Cleo",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Mario S.",
+          "lastName": "Di Bitetti",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Maria Eugenia",
+          "lastName": "Iezzi",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Agustín",
+          "lastName": "Paviolo",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Carlos",
+          "lastName": "De Angelo",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "acoustic"
+        },
+        {
+          "tag": "poaching"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-09-22T11:36:26Z",
+      "dateModified": "2026-10-04T20:15:46Z",
+      "uri": "http://zotero.org/groups/6683328/items/Q4EMNEYY",
+      "itemID": 377,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "Biol. Conserv.",
+      "itemKey": "Q4EMNEYY",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/Q4EMNEYY"
+    },
+    {
+      "key": "W6FVDB28",
+      "version": 59,
+      "itemType": "journalArticle",
+      "title": "The role of conservation bioacoustics in achieving global biodiversity goals",
+      "date": "2026-08-06",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://www.nature.com/articles/s44358-026-00189-3",
+      "accessDate": "2026-09-22T11:38:09Z",
+      "volume": "2",
+      "pages": "565-581",
+      "publicationTitle": "Nature Reviews Biodiversity",
+      "DOI": "10.1038/s44358-026-00189-3",
+      "citationKey": "pereaRoleConservationBioacoustics2026",
+      "issue": "9",
+      "journalAbbreviation": "Nat. Rev. Biodivers.",
+      "ISSN": "3005-0677",
+      "creators": [
+        {
+          "firstName": "Santiago",
+          "lastName": "Perea",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Tessa A.",
+          "lastName": "Rhinehart",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Léa",
+          "lastName": "Bouffaut",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Marcelo",
+          "lastName": "Araya-Salas",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Isla K.",
+          "lastName": "Davidson",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Luisa F.",
+          "lastName": "Arcila-Pérez",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Justin",
+          "lastName": "Kitzes",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Zuzana",
+          "lastName": "Buřivalová",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "acoustic"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-09-22T11:38:09Z",
+      "dateModified": "2026-10-04T20:15:18Z",
+      "uri": "http://zotero.org/groups/6683328/items/W6FVDB28",
+      "itemID": 375,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "Nat. Rev. Biodivers.",
+      "itemKey": "W6FVDB28",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/W6FVDB28"
+    },
+    {
+      "key": "J3B9IUX3",
+      "version": 121,
+      "itemType": "journalArticle",
+      "title": "Effects of Subsistence Hunting on Vertebrate Community Structure in Amazonian Forests",
+      "date": "02/2000",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://conbio.onlinelibrary.wiley.com/doi/10.1046/j.1523-1739.2000.98485.x",
+      "accessDate": "2026-10-14T12:18:50Z",
+      "volume": "14",
+      "pages": "240-253",
+      "publicationTitle": "Conservation Biology",
+      "DOI": "10.1046/j.1523-1739.2000.98485.x",
+      "citationKey": "peresEffectsSubsistenceHunting2000",
+      "issue": "1",
+      "journalAbbreviation": "Conservation Biology",
+      "ISSN": "0888-8892, 1523-1739",
+      "creators": [
+        {
+          "firstName": "Carlos A.",
+          "lastName": "Peres",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "hunting"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-10-14T12:18:50Z",
+      "dateModified": "2026-10-14T12:19:05Z",
+      "uri": "http://zotero.org/groups/6683328/items/J3B9IUX3",
+      "itemID": 418,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "Conserv. Biol.",
+      "itemKey": "J3B9IUX3",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/J3B9IUX3"
+    },
+    {
+      "key": "9XMQKPB2",
+      "version": 58,
+      "itemType": "journalArticle",
+      "title": "The sound of the illegal: Applying bioacoustics for long-term monitoring of illegal cattle in protected areas",
+      "date": "05/2023",
+      "language": "en",
+      "shortTitle": "The sound of the illegal",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://linkinghub.elsevier.com/retrieve/pii/S1574954123000109",
+      "accessDate": "2026-09-22T11:35:54Z",
+      "volume": "74",
+      "pages": "101981",
+      "publicationTitle": "Ecological Informatics",
+      "DOI": "10.1016/j.ecoinf.2023.101981",
+      "citationKey": "perez-granadosSoundIllegalApplying2023",
+      "journalAbbreviation": "Ecological Informatics",
+      "ISSN": "15749541",
+      "creators": [
+        {
+          "firstName": "Cristian",
+          "lastName": "Pérez-Granados",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Karl-L.",
+          "lastName": "Schuchmann",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "acoustic"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-09-22T11:35:54Z",
+      "dateModified": "2026-10-04T20:15:10Z",
+      "uri": "http://zotero.org/groups/6683328/items/9XMQKPB2",
+      "itemID": 378,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "Ecol. Inform.",
+      "itemKey": "9XMQKPB2",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/9XMQKPB2"
+    },
+    {
+      "key": "9USND8RU",
+      "version": 81,
+      "itemType": "journalArticle",
+      "title": "Intra-specific downsizing of frugivores affects seed germination of fleshy-fruited plant species",
+      "date": "01/2018",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://linkinghub.elsevier.com/retrieve/pii/S1146609X17303004",
+      "accessDate": "2026-10-04T20:24:48Z",
+      "volume": "86",
+      "pages": "38-41",
+      "publicationTitle": "Acta Oecologica",
+      "DOI": "10.1016/j.actao.2017.11.017",
+      "citationKey": "perez-mendezIntraspecificDownsizingFrugivores2018",
+      "journalAbbreviation": "Acta Oecologica",
+      "ISSN": "1146609X",
+      "creators": [
+        {
+          "firstName": "Néstor",
+          "lastName": "Pérez-Méndez",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Airam",
+          "lastName": "Rodríguez",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Manuel",
+          "lastName": "Nogales",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "defaunation"
+        },
+        {
+          "tag": "seed germination"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-10-04T20:24:48Z",
+      "dateModified": "2026-10-04T20:25:04Z",
+      "uri": "http://zotero.org/groups/6683328/items/9USND8RU",
+      "itemID": 399,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "9USND8RU",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/9USND8RU"
+    },
+    {
+      "key": "KYYFN9RK",
+      "version": 78,
+      "itemType": "journalArticle",
+      "title": "The signatures of Anthropocene defaunation: cascading effects of the seed dispersal collapse",
+      "date": "2016-04-19",
+      "language": "en",
+      "shortTitle": "The signatures of Anthropocene defaunation",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://www.nature.com/articles/srep24820",
+      "accessDate": "2026-10-04T20:22:31Z",
+      "volume": "6",
+      "pages": "24820",
+      "publicationTitle": "Scientific Reports",
+      "DOI": "10.1038/srep24820",
+      "citationKey": "perez-mendezSignaturesAnthropoceneDefaunation2016",
+      "issue": "1",
+      "journalAbbreviation": "Sci Rep",
+      "ISSN": "2045-2322",
+      "creators": [
+        {
+          "firstName": "Néstor",
+          "lastName": "Pérez-Méndez",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Pedro",
+          "lastName": "Jordano",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Cristina",
+          "lastName": "García",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Alfredo",
+          "lastName": "Valido",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "defaunation"
+        },
+        {
+          "tag": "seed dispersal"
+        },
+        {
+          "tag": "genetic diversity"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-10-04T20:22:31Z",
+      "dateModified": "2026-10-04T20:23:04Z",
+      "uri": "http://zotero.org/groups/6683328/items/KYYFN9RK",
+      "itemID": 397,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "Sci. Rep.",
+      "itemKey": "KYYFN9RK",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/KYYFN9RK"
+    },
+    {
+      "key": "PYRUSEB8",
+      "version": 116,
+      "itemType": "journalArticle",
+      "title": "Ecological erosion of an Afrotropical forest and potential consequences for tree recruitment and forest biomass",
+      "date": "7/2013",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://linkinghub.elsevier.com/retrieve/pii/S0006320713000888",
+      "accessDate": "2026-10-14T11:52:20Z",
+      "rights": "https://www.elsevier.com/tdm/userlicense/1.0/",
+      "volume": "163",
+      "pages": "122-130",
+      "publicationTitle": "Biological Conservation",
+      "DOI": "10.1016/j.biocon.2013.03.021",
+      "citationKey": "poulsenEcologicalErosionAfrotropical2013",
+      "journalAbbreviation": "Biological Conservation",
+      "ISSN": "00063207",
+      "creators": [
+        {
+          "firstName": "John R.",
+          "lastName": "Poulsen",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Connie J.",
+          "lastName": "Clark",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Todd M.",
+          "lastName": "Palmer",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "defaunation"
+        },
+        {
+          "tag": "hunting"
+        },
+        {
+          "tag": "seed dispersal"
+        },
+        {
+          "tag": "carbon stores"
+        },
+        {
+          "tag": "forest biomass"
+        },
+        {
+          "tag": "recruitment"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-10-14T12:09:07Z",
+      "dateModified": "2026-10-14T12:15:06Z",
+      "uri": "http://zotero.org/groups/6683328/items/PYRUSEB8",
+      "itemID": 417,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "Biol. Conserv.",
+      "itemKey": "PYRUSEB8",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/PYRUSEB8"
+    },
+    {
+      "key": "2CNGKRW6",
+      "version": 141,
+      "itemType": "journalArticle",
+      "title": "Hunting in French Guiana Across Time, Space and Livelihoods",
+      "date": "2019-8-8",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://www.frontiersin.org/article/10.3389/fevo.2019.00289/full",
+      "accessDate": "2026-09-22T16:03:31Z",
+      "volume": "7",
+      "pages": "289",
+      "publicationTitle": "Frontiers in Ecology and Evolution",
+      "DOI": "10.3389/fevo.2019.00289",
+      "citationKey": "richard-hansenHuntingFrenchGuiana2019",
+      "journalAbbreviation": "Front. Ecol. Evol.",
+      "ISSN": "2296-701X",
+      "creators": [
+        {
+          "firstName": "Cecile",
+          "lastName": "Richard-Hansen",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Damien",
+          "lastName": "Davy",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Guillaume",
+          "lastName": "Longin",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Laurent",
+          "lastName": "Gaillard",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "François",
+          "lastName": "Renoux",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Pierre",
+          "lastName": "Grenand",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Raphaëlle",
+          "lastName": "Rinaldo",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [],
+      "relations": {},
+      "dateAdded": "2026-09-22T16:03:31Z",
+      "dateModified": "2026-10-17T23:44:15Z",
+      "uri": "http://zotero.org/groups/6683328/items/2CNGKRW6",
+      "itemID": 373,
+      "attachments": [
+        {
+          "itemType": "attachment",
+          "title": "Texte intégral",
+          "url": "https://www.frontiersin.org/articles/10.3389/fevo.2019.00289/pdf",
+          "tags": [],
+          "relations": {},
+          "dateAdded": "2026-09-22T16:03:35Z",
+          "dateModified": "2026-09-22T16:03:35Z",
+          "uri": "http://zotero.org/groups/6683328/items/4IWMUSN8",
+          "path": "C:\\Users\\HP\\Zotero\\storage\\4IWMUSN8\\Richard-Hansen et al. - 2019 - Hunting in French Guiana Across Time, Space and Livelihoods.pdf",
+          "select": "zotero://select/groups/6683328/items/4IWMUSN8"
+        }
+      ],
+      "notes": [],
+      "autoJournalAbbreviation": "Front. Ecol. Evol.",
+      "itemKey": "2CNGKRW6",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/2CNGKRW6"
+    },
+    {
+      "key": "U3DVWEX8",
+      "version": 165,
+      "itemType": "journalArticle",
+      "title": "Hunting in French Guiana Across Time, Space and Livelihoods",
+      "date": "2019-8-8",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://www.frontiersin.org/article/10.3389/fevo.2019.00289/full",
+      "accessDate": "2026-11-06T22:01:12Z",
+      "volume": "7",
+      "pages": "289",
+      "publicationTitle": "Frontiers in Ecology and Evolution",
+      "DOI": "10.3389/fevo.2019.00289",
+      "citationKey": "richard-hansenHuntingFrenchGuiana2019a",
+      "journalAbbreviation": "Front. Ecol. Evol.",
+      "ISSN": "2296-701X",
+      "creators": [
+        {
+          "firstName": "Cecile",
+          "lastName": "Richard-Hansen",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Damien",
+          "lastName": "Davy",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Guillaume",
+          "lastName": "Longin",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Laurent",
+          "lastName": "Gaillard",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "François",
+          "lastName": "Renoux",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Pierre",
+          "lastName": "Grenand",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Raphaëlle",
+          "lastName": "Rinaldo",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "hunting"
+        },
+        {
+          "tag": "french guiana"
+        },
+        {
+          "tag": "wildlife populations"
+        },
+        {
+          "tag": "hunting practices"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-11-06T22:01:12Z",
+      "dateModified": "2026-11-06T22:02:40Z",
+      "uri": "http://zotero.org/groups/6683328/items/U3DVWEX8",
+      "itemID": 437,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "Front. Ecol. Evol.",
+      "itemKey": "U3DVWEX8",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/U3DVWEX8"
+    },
+    {
+      "key": "NNFRCCJZ",
+      "version": 89,
+      "itemType": "journalArticle",
+      "title": "Cascading Impacts of Seed Disperser Loss on Plant Communities and Ecosystems",
+      "abstractNote": "Seed dispersal is key to the persistence and spread of plant populations. Because the majority of plant species rely on animals to disperse their seeds, global change drivers that directly affect animals can cause cascading impacts on plant communities. In this review, we synthesize studies assessing how disperser loss alters plant populations, community patterns, multitrophic interactions, and ecosystem functioning. We argue that the magnitude of risk to plants from disperser loss is shaped by the combination of a plant species’ inherent dependence on seed dispersal and the severity of the hazards faced by their dispersers. Because the factors determining a plant species’ risk of decline due to disperser loss can be related to traits of the plants and dispersers, our framework enables a trait-based understanding of change in plant community composition and ecosystem functioning. We discuss how interactions among plants, among dispersers, and across other trophic levels also mediate plant community responses, and we identify areas for future research to understand and mitigate the consequences of disperser loss on plants globally.",
+      "date": "2021-11-02",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://www.annualreviews.org/doi/10.1146/annurev-ecolsys-012221-111742",
+      "accessDate": "2026-10-04T20:28:30Z",
+      "volume": "52",
+      "pages": "641-666",
+      "publicationTitle": "Annual Review of Ecology, Evolution, and Systematics",
+      "DOI": "10.1146/annurev-ecolsys-012221-111742",
+      "citationKey": "rogersCascadingImpactsSeed2021",
+      "issue": "1",
+      "journalAbbreviation": "Annu. Rev. Ecol. Evol. Syst.",
+      "ISSN": "1543-592X, 1545-2069",
+      "creators": [
+        {
+          "firstName": "Haldre S.",
+          "lastName": "Rogers",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Isabel",
+          "lastName": "Donoso",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Anna",
+          "lastName": "Traveset",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Evan C.",
+          "lastName": "Fricke",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "hunting"
+        },
+        {
+          "tag": "plant communities"
+        },
+        {
+          "tag": "seed dispersal"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-10-04T20:28:30Z",
+      "dateModified": "2026-10-04T20:29:40Z",
+      "uri": "http://zotero.org/groups/6683328/items/NNFRCCJZ",
+      "itemID": 402,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "Annu. Rev. Ecol. Evol. Syst.",
+      "itemKey": "NNFRCCJZ",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/NNFRCCJZ"
+    },
+    {
+      "key": "VEDNMWHM",
+      "version": 171,
+      "itemType": "journalArticle",
+      "title": "Increasing synergistic effects of habitat destruction and hunting on mammals over three decades in the Gran Chaco",
+      "abstractNote": "Habitat destruction and overexploitation are the main threats to biodiversity and where they co‐occur, their combined impact is often larger than their individual one. Yet, detailed knowledge of the spatial footprints of these threats is lacking, including where they overlap and how they change over time. These knowledge gaps are real barriers for effective conservation planning. Here, we develop a novel approach to reconstruct the individual and combined footprints of both threats over time. We combine satellite‐based land‐cover change maps, habitat suitability models and hunting pressure models to demonstrate our approach for the community of larger mammals (48 species > 1 kg) across the 1.1 million km\n              2\n              Gran Chaco region, a global deforestation hotspot covering parts of Argentina, Bolivia and Paraguay. This provides three key insights. First, we find that the footprints of habitat destruction and hunting pressure expanded considerably between 1985 and 2015, across ~40% of the entire Chaco – twice the area affected by deforestation. Second, both threats increasingly acted together within the ranges of larger mammals in the Chaco (17% increase on average, ± 20% SD, cumulative increase of co‐occurring threats across 465 000 km\n              2\n              ), suggesting large synergistic effects. Conversely, core areas of high‐quality habitats declined on average by 38%. Third, we identified remaining priority areas for conservation in the northern and central Chaco, many of which are outside the protected area network. We also identify hotspots of high threat impacts in central Paraguay and northern Argentina, providing a spatial template for threat‐specific conservation action. Overall, our findings suggest increasing synergistic effects between habitat destruction and hunting pressure in the Chaco, a situation likely common in many tropical deforestation frontiers. Our work highlights how threats can be traced in space and time to understand their individual and combined impact, even in situations where data are sparse.",
+      "date": "07/2020",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://nsojournals.onlinelibrary.wiley.com/doi/10.1111/ecog.05053",
+      "accessDate": "2026-11-09T17:21:52Z",
+      "volume": "43",
+      "pages": "954-966",
+      "publicationTitle": "Ecography",
+      "DOI": "10.1111/ecog.05053",
+      "citationKey": "romero-munozIncreasingSynergisticEffects2020",
+      "issue": "7",
+      "journalAbbreviation": "Ecography",
+      "ISSN": "0906-7590, 1600-0587",
+      "creators": [
+        {
+          "firstName": "Alfredo",
+          "lastName": "Romero‐Muñoz",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Ana",
+          "lastName": "Benítez‐López",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Damaris",
+          "lastName": "Zurell",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Matthias",
+          "lastName": "Baumann",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Micaela",
+          "lastName": "Camino",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Julieta",
+          "lastName": "Decarre",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Hugo",
+          "lastName": "Castillo",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Anthony J.",
+          "lastName": "Giordano",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Bibiana",
+          "lastName": "Gómez‐Valencia",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Christian",
+          "lastName": "Levers",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Andrew J.",
+          "lastName": "Noss",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Verónica",
+          "lastName": "Quiroga",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "J. Jeffrey",
+          "lastName": "Thompson",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Ricardo",
+          "lastName": "Torres",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Marianela",
+          "lastName": "Velilla",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Andrea",
+          "lastName": "Weiler",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Tobias",
+          "lastName": "Kuemmerle",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [],
+      "relations": {},
+      "dateAdded": "2026-11-09T17:21:52Z",
+      "dateModified": "2026-11-09T17:21:52Z",
+      "uri": "http://zotero.org/groups/6683328/items/VEDNMWHM",
+      "itemID": 441,
+      "attachments": [
+        {
+          "itemType": "attachment",
+          "title": "Full Text PDF",
+          "url": "https://edoc.hu-berlin.de/bitstreams/e2d98f7d-a501-446c-b0ad-50615a9f8f04/download",
+          "tags": [],
+          "relations": {},
+          "dateAdded": "2026-11-09T17:22:50Z",
+          "dateModified": "2026-11-09T17:22:50Z",
+          "uri": "http://zotero.org/groups/6683328/items/PKXG5FBX",
+          "path": "C:\\Users\\HP\\Zotero\\storage\\PKXG5FBX\\Romero‐Muñoz et al. - 2020 - Increasing synergistic effects of habitat destruction and hunting on mammals over three decades in t.pdf",
+          "select": "zotero://select/groups/6683328/items/PKXG5FBX"
+        }
+      ],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "VEDNMWHM",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/VEDNMWHM"
+    },
+    {
+      "key": "MX4ZLKNM",
+      "version": 124,
+      "itemType": "journalArticle",
+      "title": "Hunting pressure modulates the composition and size structure of terrestrial and arboreal vertebrates in Amazonian forests",
+      "date": "10/2021",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://link.springer.com/10.1007/s10531-021-02266-9",
+      "accessDate": "2026-10-04T20:33:09Z",
+      "volume": "30",
+      "pages": "3613-3632",
+      "publicationTitle": "Biodiversity and Conservation",
+      "DOI": "10.1007/s10531-021-02266-9",
+      "citationKey": "scabinHuntingPressureModulates2021",
+      "issue": "12",
+      "journalAbbreviation": "Biodivers Conserv",
+      "ISSN": "0960-3115, 1572-9710",
+      "creators": [
+        {
+          "firstName": "Andressa B.",
+          "lastName": "Scabin",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Carlos A.",
+          "lastName": "Peres",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "forest regeneration"
+        },
+        {
+          "tag": "hunting"
+        },
+        {
+          "tag": "fauna communities"
+        },
+        {
+          "tag": "wildlife populations"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-10-04T20:33:09Z",
+      "dateModified": "2026-10-14T12:22:40Z",
+      "uri": "http://zotero.org/groups/6683328/items/MX4ZLKNM",
+      "itemID": 404,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "Biodivers. Conserv.",
+      "itemKey": "MX4ZLKNM",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/MX4ZLKNM"
+    },
+    {
+      "key": "UF729XNU",
+      "version": 212,
+      "itemType": "journalArticle",
+      "title": "Slope does not affect autonomous recorder detection shape: considerations for acoustic monitoring in forested landscapes",
+      "date": "2022-05-04",
+      "language": "en",
+      "shortTitle": "Slope does not affect autonomous recorder detection shape",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://www.tandfonline.com/doi/full/10.1080/09524622.2021.1925590",
+      "accessDate": "2026-11-27T20:23:23Z",
+      "volume": "31",
+      "pages": "261-282",
+      "publicationTitle": "Bioacoustics",
+      "DOI": "10.1080/09524622.2021.1925590",
+      "citationKey": "shawSlopeDoesNot2022",
+      "issue": "3",
+      "journalAbbreviation": "Bioacoustics",
+      "ISSN": "0952-4622, 2165-0586",
+      "creators": [
+        {
+          "firstName": "Taylor",
+          "lastName": "Shaw",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Sandra",
+          "lastName": "Müller",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Michael",
+          "lastName": "Scherer-Lorenzen",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [],
+      "relations": {},
+      "dateAdded": "2026-11-27T20:23:23Z",
+      "dateModified": "2026-11-27T20:23:23Z",
+      "uri": "http://zotero.org/groups/6683328/items/UF729XNU",
+      "itemID": 459,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "UF729XNU",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/UF729XNU"
+    },
+    {
+      "key": "48WTGYMB",
+      "version": 92,
+      "itemType": "journalArticle",
+      "title": "Hunting and Plant Community Dynamics in Tropical Forests: A Synthesis and Future Directions",
+      "date": "05/2007",
+      "language": "en",
+      "shortTitle": "Hunting and Plant Community Dynamics in Tropical Forests",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1744-7429.2007.00291.x",
+      "accessDate": "2026-10-04T20:31:28Z",
+      "volume": "39",
+      "pages": "385-392",
+      "publicationTitle": "Biotropica",
+      "DOI": "10.1111/j.1744-7429.2007.00291.x",
+      "citationKey": "stonerHuntingPlantCommunity2007",
+      "issue": "3",
+      "journalAbbreviation": "Biotropica",
+      "ISSN": "0006-3606, 1744-7429",
+      "creators": [
+        {
+          "firstName": "Kathryn E.",
+          "lastName": "Stoner",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Kevina",
+          "lastName": "Vulinec",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "S. Joseph",
+          "lastName": "Wright",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Carlos A.",
+          "lastName": "Peres",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "hunting"
+        },
+        {
+          "tag": "plant communities"
+        },
+        {
+          "tag": "seed dispersal"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-10-04T20:31:28Z",
+      "dateModified": "2026-10-04T20:31:47Z",
+      "uri": "http://zotero.org/groups/6683328/items/48WTGYMB",
+      "itemID": 403,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "48WTGYMB",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/48WTGYMB"
+    },
+    {
+      "key": "VKRPBY8R",
+      "version": 206,
+      "itemType": "journalArticle",
+      "title": "Economic pressures of Covid‐19 lockdowns result in increased timber extraction within a critically endangered region: A case study from the Pacific Forest of Ecuador",
+      "abstractNote": "Abstract\n            \n              Although the COVID‐19 lockdowns in 2020 had some environmental benefits, the pandemic's impact on the global economy has also had conservation repercussions, especially in biodiverse nations. Ecuador, which is heavily reliant on petroleum, agricultural exports, and ecotourism, experienced a rise in poverty in response to pandemic shutdowns. In this study, we sought to quantify levels of illegal timber extraction and poaching before and after the start of COVID‐19 lockdowns throughout two protected areas (Reserva Jama Coaque [JCR] and Bosque Seco Lalo Loor [BSLL]) in the endangered Pacific Forest of Ecuador. We analyzed chainsaw and gunshot acoustic data recorded from devices installed in the forest canopy from December 2019 to March 2020 and October 2020 to March 2021. Results from generalized linear mixed effects models indicated less chainsaw activity before lockdowns (\n              β\n              post.lockdown = 0.568 ± 0.266 SE,\n              p\n              ‐value = .030), although increased average rainfall also seemed to negatively affect chainsaw activity (\n              β\n              avg.rainfall = −0.002 ± 0.0006 SE,\n              p\n              ‐value = .003). Gunshots were too infrequent to conduct statistical models; however, 87% of gunshots were detected during the ‘lockdown’ period. Observational data collected by rangers from these protected areas also noted an increase in poaching activities beginning mid to late 2020 and persisting into 2021. These results add to the steadily growing literature indicating an increase in environmental crime, particularly in biodiverse nations, catalyzed by COVID‐19‐related economic hardships. Identifying areas where environmental crime increased during pandemic lockdowns is vital to address both socioeconomic drivers and enforcement deficiencies to prevent further biodiversity loss and disease outbreaks and to promote ecosystem resilience. Our study also demonstrates the utility of passive acoustic monitoring to detect illegal resource extraction patterns, which can inform strategies such as game theory modeling for ranger patrol circuits and placement of real‐time acoustic detection technologies to monitor and mitigate environmental crimes.",
+      "date": "11/2022",
+      "language": "en",
+      "shortTitle": "Economic pressures of Covid‐19 lockdowns result in increased timber extraction within a critically endangered region",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/ece3.9550",
+      "accessDate": "2026-11-22T18:29:58Z",
+      "volume": "12",
+      "pages": "e9550",
+      "publicationTitle": "Ecology and Evolution",
+      "DOI": "10.1002/ece3.9550",
+      "citationKey": "tleimatEconomicPressuresCovid192022",
+      "issue": "11",
+      "journalAbbreviation": "Ecology and Evolution",
+      "ISSN": "2045-7758, 2045-7758",
+      "creators": [
+        {
+          "firstName": "Jacquelyn M.",
+          "lastName": "Tleimat",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Sarah R.",
+          "lastName": "Fritts",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Rebecca M.",
+          "lastName": "Brunner",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "David",
+          "lastName": "Rodriguez",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Ryan L.",
+          "lastName": "Lynch",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Shawn F.",
+          "lastName": "McCracken",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [],
+      "relations": {},
+      "dateAdded": "2026-11-22T18:29:58Z",
+      "dateModified": "2026-11-22T18:29:58Z",
+      "uri": "http://zotero.org/groups/6683328/items/VKRPBY8R",
+      "itemID": 454,
+      "attachments": [
+        {
+          "itemType": "attachment",
+          "title": "Texte intégral",
+          "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/ece3.9550",
+          "tags": [],
+          "relations": {},
+          "dateAdded": "2026-11-22T18:30:02Z",
+          "dateModified": "2026-11-22T18:30:02Z",
+          "uri": "http://zotero.org/groups/6683328/items/VMTBRM3Z",
+          "path": "C:\\Users\\HP\\Zotero\\storage\\VMTBRM3Z\\Tleimat et al. - 2022 - Economic pressures of Covid‐19 lockdowns result in increased timber extraction within a critically e.pdf",
+          "select": "zotero://select/groups/6683328/items/VMTBRM3Z"
+        }
+      ],
+      "notes": [],
+      "autoJournalAbbreviation": "Ecol. Evol.",
+      "itemKey": "VKRPBY8R",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/VKRPBY8R"
+    },
+    {
+      "key": "C4QAQ5ET",
+      "version": 25,
+      "itemType": "journalArticle",
+      "title": "Defaunation changes leaf trait composition of recruit communities in tropical forests in French Guiana",
+      "abstractNote": "Abstract\n            Hunting impacts tropical vertebrate populations, causing declines of species that function as seed dispersers and predators, or that browse seedlings and saplings. Whether and how the resulting reductions in seed dispersal, seed predation, and browsing translate to changes in the tree composition is poorly understood. Here, we assess the effect of defaunation on the functional composition of communities of tree recruits in tropical rainforests in French Guiana. We selected eight sites along a gradient of defaunation, caused by differences in hunting pressure, in otherwise intact old‐growth forests in French Guiana. We measured shifts in functional composition by comparing leaf and fruit traits and wood density between tree recruits (up to 5 cm diameter at breast height) and adults, and tested whether and how these compositional shifts related to defaunation. We found a positive relationship with defaunation for shifts in specific leaf area, a negative relationship for shifts of leaf toughness and wood density, and a weak relationship for shifts in fruit traits. Our results suggest that the loss of vertebrates affects ecological processes such as seed dispersal and browsing, of which browsing remains understudied. Even though these changes sometimes seem minor, together they result in major shifts in forest composition. These changes have long‐term ramifications that may alter forest dynamics for generations.",
+      "date": "01/2023",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://esajournals.onlinelibrary.wiley.com/doi/10.1002/ecy.3872",
+      "accessDate": "2026-09-22T16:05:33Z",
+      "volume": "104",
+      "pages": "e3872",
+      "publicationTitle": "Ecology",
+      "DOI": "10.1002/ecy.3872",
+      "citationKey": "vaessenDefaunationChangesLeaf2023",
+      "issue": "1",
+      "journalAbbreviation": "Ecology",
+      "ISSN": "0012-9658, 1939-9170",
+      "creators": [
+        {
+          "firstName": "Rens W.",
+          "lastName": "Vaessen",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Patrick A.",
+          "lastName": "Jansen",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Cécile",
+          "lastName": "Richard‐Hansen",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "René G. A.",
+          "lastName": "Boot",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Thomas",
+          "lastName": "Denis",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Géraldine",
+          "lastName": "Derroire",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Pascal",
+          "lastName": "Petronelli",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Jesse S.",
+          "lastName": "De Vries",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Kathryn E.",
+          "lastName": "Barry",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Hans",
+          "lastName": "Ter Steege",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Marijke",
+          "lastName": "Van Kuijk",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [],
+      "relations": {},
+      "dateAdded": "2026-09-22T16:05:33Z",
+      "dateModified": "2026-09-22T16:05:33Z",
+      "uri": "http://zotero.org/groups/6683328/items/C4QAQ5ET",
+      "itemID": 372,
+      "attachments": [
+        {
+          "itemType": "attachment",
+          "title": "Version soumise",
+          "url": "https://agritrop.cirad.fr/605482/1/605482.pdf",
+          "tags": [],
+          "relations": {},
+          "dateAdded": "2026-09-22T16:05:45Z",
+          "dateModified": "2026-09-22T16:05:45Z",
+          "uri": "http://zotero.org/groups/6683328/items/VCAD3PQM",
+          "path": "C:\\Users\\HP\\Zotero\\storage\\VCAD3PQM\\Vaessen et al. - 2023 - Defaunation changes leaf trait composition of recruit communities in tropical forests in French Guia.pdf",
+          "select": "zotero://select/groups/6683328/items/VCAD3PQM"
+        }
+      ],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "C4QAQ5ET",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/C4QAQ5ET"
+    },
+    {
+      "key": "PY7Z6WNG",
+      "version": 159,
+      "itemType": "thesis",
+      "title": "Impacts of hunting on tree and vertebrate communities in French Guiana",
+      "date": "2024-01-02",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://dspace.library.uu.nl/handle/1874/433607",
+      "accessDate": "2026-11-06T21:58:47Z",
+      "extra": "Pages: 307784520240115",
+      "DOI": "10.33540/2101",
+      "citationKey": "vaessenImpactsHuntingTree2024",
+      "thesisType": "dr.",
+      "university": "Utrecht University",
+      "creators": [
+        {
+          "firstName": "Rens Willem",
+          "lastName": "Vaessen",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "hunting"
+        },
+        {
+          "tag": "plant communities"
+        },
+        {
+          "tag": "seed dispersal"
+        },
+        {
+          "tag": "french guiana"
+        },
+        {
+          "tag": "large-bodied vertebrates"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-11-06T21:58:47Z",
+      "dateModified": "2026-11-06T22:00:27Z",
+      "uri": "http://zotero.org/groups/6683328/items/PY7Z6WNG",
+      "itemID": 438,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "PY7Z6WNG",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/PY7Z6WNG"
+    },
+    {
+      "key": "VDMXD22U",
+      "version": 134,
+      "itemType": "journalArticle",
+      "title": "Large vertebrates as the missing components of seed-dispersal networks",
+      "date": "7/2013",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://linkinghub.elsevier.com/retrieve/pii/S000632071300092X",
+      "accessDate": "2026-10-14T16:51:54Z",
+      "rights": "https://www.elsevier.com/tdm/userlicense/1.0/",
+      "volume": "163",
+      "pages": "42-48",
+      "publicationTitle": "Biological Conservation",
+      "DOI": "10.1016/j.biocon.2013.03.025",
+      "citationKey": "vidalLargeVertebratesMissing2013",
+      "journalAbbreviation": "Biological Conservation",
+      "ISSN": "00063207",
+      "creators": [
+        {
+          "firstName": "Mariana M.",
+          "lastName": "Vidal",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Mathias M.",
+          "lastName": "Pires",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Paulo R.",
+          "lastName": "Guimarães",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "hunting"
+        },
+        {
+          "tag": "seed dispersal"
+        },
+        {
+          "tag": "large-bodied vertebrates"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-10-14T16:51:54Z",
+      "dateModified": "2026-10-14T16:52:13Z",
+      "uri": "http://zotero.org/groups/6683328/items/VDMXD22U",
+      "itemID": 421,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "Biol. Conserv.",
+      "itemKey": "VDMXD22U",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/VDMXD22U"
+    },
+    {
+      "key": "XZ3N8LZR",
+      "version": 57,
+      "itemType": "journalArticle",
+      "title": "Investigating hunting in a protected area in Southeast Asia using passive acoustic monitoring with mobile smartphones and deep learning",
+      "date": "10/2024",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://linkinghub.elsevier.com/retrieve/pii/S1470160X24009580",
+      "accessDate": "2026-09-22T11:35:07Z",
+      "volume": "167",
+      "pages": "112501",
+      "publicationTitle": "Ecological Indicators",
+      "DOI": "10.1016/j.ecolind.2024.112501",
+      "citationKey": "vuInvestigatingHuntingProtected2024",
+      "journalAbbreviation": "Ecological Indicators",
+      "ISSN": "1470160X",
+      "creators": [
+        {
+          "firstName": "Thinh Tien",
+          "lastName": "Vu",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Dai Viet",
+          "lastName": "Phan",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Thai Son",
+          "lastName": "Le",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Dena Jane",
+          "lastName": "Clink",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "hunting"
+        },
+        {
+          "tag": "acoustic"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-09-22T11:35:07Z",
+      "dateModified": "2026-10-04T20:14:51Z",
+      "uri": "http://zotero.org/groups/6683328/items/XZ3N8LZR",
+      "itemID": 379,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "Ecol. Indic.",
+      "itemKey": "XZ3N8LZR",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/XZ3N8LZR"
+    },
+    {
+      "key": "P7QVD3WP",
+      "version": 145,
+      "itemType": "journalArticle",
+      "title": "Forest dynamics and ungulate herbivory: from leaf to landscape",
+      "date": "8/2003",
+      "language": "en",
+      "shortTitle": "Forest dynamics and ungulate herbivory",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://linkinghub.elsevier.com/retrieve/pii/S0378112703001233",
+      "accessDate": "2026-11-06T19:39:12Z",
+      "rights": "https://www.elsevier.com/tdm/userlicense/1.0/",
+      "volume": "181",
+      "pages": "1-12",
+      "publicationTitle": "Forest Ecology and Management",
+      "DOI": "10.1016/S0378-1127(03)00123-3",
+      "citationKey": "weisbergForestDynamicsUngulate2003",
+      "issue": "1-2",
+      "journalAbbreviation": "Forest Ecology and Management",
+      "ISSN": "03781127",
+      "creators": [
+        {
+          "firstName": "Peter J.",
+          "lastName": "Weisberg",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Harald",
+          "lastName": "Bugmann",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "herbivory"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-11-06T19:39:12Z",
+      "dateModified": "2026-11-06T19:42:39Z",
+      "uri": "http://zotero.org/groups/6683328/items/P7QVD3WP",
+      "itemID": 430,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "For. Ecol. Manag.",
+      "itemKey": "P7QVD3WP",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/P7QVD3WP"
+    },
+    {
+      "key": "KMS63TDG",
+      "version": 56,
+      "itemType": "journalArticle",
+      "title": "The Plight of Large Animals in Tropical Forests and the Consequences for Plant Regeneration",
+      "date": "05/2007",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1744-7429.2007.00293.x",
+      "accessDate": "2026-10-04T20:03:46Z",
+      "volume": "39",
+      "pages": "289-291",
+      "publicationTitle": "Biotropica",
+      "DOI": "10.1111/j.1744-7429.2007.00293.x",
+      "citationKey": "wrightPlightLargeAnimals2007",
+      "issue": "3",
+      "journalAbbreviation": "Biotropica",
+      "ISSN": "0006-3606, 1744-7429",
+      "creators": [
+        {
+          "firstName": "S. Joseph",
+          "lastName": "Wright",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Kathryn E.",
+          "lastName": "Stoner",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Noelle",
+          "lastName": "Beckman",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Richard T.",
+          "lastName": "Corlett",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Rodolfo",
+          "lastName": "Dirzo",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Helene C.",
+          "lastName": "Muller‐Landau",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Gabriela",
+          "lastName": "Nuñez‐Iturri",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Carlos A.",
+          "lastName": "Peres",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Benjamin C.",
+          "lastName": "Wang",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "hunting"
+        },
+        {
+          "tag": "plant communities"
+        }
+      ],
+      "relations": {},
+      "dateAdded": "2026-10-04T20:03:46Z",
+      "dateModified": "2026-10-04T20:14:17Z",
+      "uri": "http://zotero.org/groups/6683328/items/KMS63TDG",
+      "itemID": 394,
+      "attachments": [],
+      "notes": [],
+      "autoJournalAbbreviation": "",
+      "itemKey": "KMS63TDG",
+      "libraryID": 2,
+      "select": "zotero://select/groups/6683328/items/KMS63TDG"
     }
   ]
 }
