@@ -196,6 +196,21 @@
 \twocolumn
 \end{figure}}
 \makeatother
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage[normalem]{ulem}
+\usepackage{makecell}
+\usepackage{xcolor}
 \definecolor{red}{RGB}{255, 0, 0}
 \definecolor{green}{RGB}{0, 255, 0}
 \definecolor{blue}{RGB}{0, 0, 255}
@@ -376,7 +391,7 @@ Text from Clara and Amelia.
 
 \section{Methods}\label{methods}
 
-\subsection{Study Sites}\label{study-sites}
+\subsection{Study sites}\label{study-sites}
 
 \scriptsize
 
@@ -384,25 +399,26 @@ Text from Clara and Amelia.
 
 \scriptsize
 
-\normalsize This study was conducted at two sites in the
-Régina--Saint-Georges forest in September 2026. The first site,
-Mataroni, is located in the main timber supply area of French Guiana,
-while the second site, Gabaret, belongs to the recently opened
-RN2--Saint-Georges logging area (ONF, 2022; Figure~\ref{fig-map}).
-Forestry engines were operating near the Gabaret sensors during the
-study period, but not at Mataroni.
+\normalsize
+
+This study was conducted at two sites in the Régina--Saint-Georges
+forest in September 2026. The first site, Mataroni, is located in the
+main timber supply area of French Guiana, while the second site,
+Gabaret, belongs to the recently opened RN2--Saint-Georges logging area
+(ONF, 2022; Figure~\ref{fig-map}). Forestry engines were operating near
+the Gabaret sensors during the study period, but not at Mataroni.
 
 \subsection{Protocol}\label{protocol}
 
 Fifteen Song Meter Mini 2 recorders (Wildlife Acoustics), autonomous
 dual-microphone sensors, were deployed per site, with a total recording
-time across all recorders of 421.58 h at Mataroni and 354.53 h at
+duration across all recorders of 421.58 h at Mataroni and 354.53 h at
 Gabaret. Each sensor was configured for continuous 24-hour recording in
 WAV format at a sampling rate of 24 kHz. Microphone gain was set to 18
 dB, with a 200 Hz high-pass filter to reduce wind and low-frequency
 background noise while preserving gunshots, whose peak frequencies range
 from 370 to 1,642 Hz (Hedley et al., 2022). The sensors were placed
-along the tracks in 1 km radius intervals (Figure~\ref{fig-map}), as
+along the tracks in 1 km-radius intervals (Figure~\ref{fig-map}), as
 hunting is concentrated along logging tracks (de Thoisy et al., 2005).
 Each sensor was attached to a tree about 50 m from the track and 2 m
 above the ground, on the upslope side of the track. Sensors were
@@ -418,13 +434,15 @@ coordinates of each shot were recorded. Since gunshots can be detected
 up to 1.2 km away in forest (Astaras et al., 2020), each one could be
 detected by at least two sensors.
 
-\scriptsize
-
-\begin{figure}[h]
+\begin{figure}
 
 \centering{
 
+\scriptsize
+
 \includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{images/map.jpg}
+
+\normalsize
 
 }
 
@@ -437,80 +455,77 @@ Copernicus Sentinel data 2020).}
 
 \end{figure}%
 
-\normalsize
-
-\scriptsize
-
 \begin{figure}
 
 \centering{
 
+\scriptsize
+
 \includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{images/sensor_shooting.png}
+
+\normalsize
 
 }
 
-\caption{\label{fig-sensor_shooting}a) Acoustic sensor (Song Meter Mini
-2) protected by half a plastic bottle. b) Controlled 12-gauge gunshot
-fired from a forest track during the field experiment.}
+\caption{\label{fig-sensor_shooting}Acoustic sensor (Song Meter Mini 2)
+protected by half a plastic bottle (a). Controlled 12-gauge gunshot
+fired from a forest track during the field experiment (b).}
 
 \end{figure}%
-
-\normalsize
 
 \subsection{Data treatment}\label{data-treatment}
 
 The acoustic recordings were analysed using a Python-based algorithm
-originally described by Katsis et al. (2022) Katsis et al.~(2022) and
-adapted by Zer (2026), run in a Docker container (Docker Engine
-v29.8.0). The algorithm cut the recordings into 4-second intervals with
-an overlap of 2 seconds each and then transformed them into
-spectrograms. These were analyzed with a convolutional neural network
-(CNN) model, trained to detect gunshots by recognizing audio peaks at
-low bandwidths. The model assigns a confidence score to each detection
-as it is difficult to differentiate between nature-related noises and
-gunshots at a low bandwidth. As loud sounds can be detected by several
-acoustic sensors simultaneously, the algorithm clusters temporally
-linked detections, resulting in 5759 detections and 1263 clusters with a
-confidence score higher than 0.5. To keep only one gunshot detection per
-cluster, we selected the one whose sensor was assigned the highest
-confidence score. Within a time window up to 30 seconds before and 59
-seconds after the registered gunshot time, we identified real gunshot
-detections by listening to recordings and checking on their spectrograms
-using Raven Lite version 2.0.5 (Yang, 2026). This time interval was
-chosen to account for inaccuracies in timestamping gunshots and sound
-delay. False positives were confusing sounds identified as forestry,
-falling branches and trees, and animals. Gunshots that were not fired by
-us but confirmed by listening to the recordings were filtered out from
-the dataset as their distance to the acoustic recorders was unknown and
-our protocol aims to validate gunshot detection in close proximity to
-acoustic recorders.
+originally described by Katsis et al. (2022) and adapted by Zer (2026),
+run in a Docker container (Docker Engine v29.8.0). The algorithm cut the
+recordings into 4-second intervals with an overlap of 2 seconds each and
+then transformed them into spectrograms. These were analyzed with a
+convolutional neural network (CNN) model, trained to detect gunshots by
+recognizing audio peaks at low bandwidths. The model assigns a
+confidence score to each detection as it is difficult to differentiate
+between nature-related noises and gunshots at a low bandwidth. As loud
+sounds can be detected by several acoustic sensors simultaneously, the
+algorithm clusters temporally linked detections, resulting in 5759
+detections and 1263 clusters with a confidence score higher than 0.5. To
+keep only one gunshot detection per cluster, we selected the one whose
+sensor was assigned the highest confidence score. Within a time window
+up to 30 seconds before and 59 seconds after the registered gunshot
+time, we identified real gunshot detections by listening to recordings
+and checking on their spectrograms using Raven Lite version 2.0.5 (Yang,
+2026). This time interval was chosen to account for inaccuracies in
+timestamping gunshots and sound delay. False positives were confusing
+sounds identified as forestry, falling branches and trees, and animals.
+Gunshots that were not fired by us but confirmed by listening to the
+recordings were filtered out from the dataset as their distance to the
+acoustic recorders was unknown and our protocol aims to validate gunshot
+detection in close proximity to acoustic recorders.
 
 \subsection{Data analysis}\label{data-analysis}
 
 We analysed the data combined for both study sites to analyse if the
 protocol works well in a sustainable forested area and separately for
 Mataroni and Gabaret to analyse differences based on active forestation.
-For each confidence score, we calculated the models precision:
+For each confidence score, we calculated the model's precision:
 \[Precision= \frac{TP}{TP+FP}\] with TP = true positive and FP = false
 positive, and recall: \[Recall = \frac{TP}{TP + FN}\] with FN = false
 negative, and plotted the output in a precision-recall plot. As Mataroni
 and Gabaret had different total observation times and both FP and TN
 (true negative) increase with observation time, we adjusted them by
-time: \[FP_{adj}=\frac{FP}{T}*T_{ref.}\]
-\[TN_{adj}=\frac{TN}{T}*T_{ref.}\] With T = observation time at given
-sample site and \(T_{ref.}\) = observation time at Gabaret and an
+time: \[FP_{adj}=\frac{FP}{T}*T_{ref}\]
+\[TN_{adj}=\frac{TN}{T}*T_{ref}\] With T = observation time at given
+sample site and \(T_{ref}\) = observation time at Gabaret and an
 adjusted precision for Mataroni:
 \[Precision_{adj}= \frac{TP}{TP+FP_{adj}}\]
 
 Based on these values, two methods were used to identify a threshold
 above which a detection should be considered as gunshot. First, the
-threshold was set for the recall to be at a minimum of 95\%, to maximise
-their detection at the cost of precision. Second, the threshold was
-selected to maximise the F1 score, which accounts for a balance between
-recall and precision.
-\[F1 = 2*\frac{Precision*Recall}{Precision+Recall}\] and observation
-time-adjusted F1 score for Mataroni:
-\[F1_{adj}=2*\frac{Precision_{adj}*Recall}{Precision_{adj}+Recall}\]
+threshold was set for the recall to be at a minimum of 95 \%, to
+maximise gunshot detection at the cost of precision. Second, the
+threshold was selected to maximise the F1 score, which accounts for a
+balance between recall and precision.
+\[F1 = 2\times\frac{Precision*Recall}{Precision+Recall}\] and
+observation time-adjusted F1 score for Mataroni:
+\[F1_{adj}=2\times\frac{Precision_{adj}*Recall}{Precision_{adj}+Recall}\]
 
 Using the identified thresholds, confusion matrices were calculated to
 represent the proportions of TP, FP, TN and FN for the two methods,
@@ -528,9 +543,9 @@ All analyses were conducted using R programming language (version 4.6.0)
 \section{Results}\label{results}
 
 The convolutional neural network (CNN) model detected gunshots at high
-convidance levels with only one exception in Gabaret, leading to
+confidence levels with only one exception in Gabaret, leading to
 differences by the threshold-selection method in this site
-(Table~\ref{tbl-threshold_and_F1}).
+(Table~\ref{tbl-threshold-and-f1}).
 
 \scriptsize
 
@@ -538,7 +553,7 @@ differences by the threshold-selection method in this site
 
 \begin{longtable}[]{@{}lllr@{}}
 
-\caption{\label{tbl-threshold_and_F1}Selected thresholds and F1 scores
+\caption{\label{tbl-threshold-and-f1}Selected thresholds and F1 scores
 to either achieve a recall of at least 95 \% or maximise F1. In
 Mataroni, F1 scores were adjusted for differences in monitoring
 duration, while Gabaret served as the reference site. CM =
@@ -552,11 +567,11 @@ Site & CM & Threshold & \(F1\) \\
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Combined & 95\% recall & 1.00000 & 0.861 \\
+Combined & 95 \% recall & 1.00000 & 0.861 \\
 Combined & F1 & 1.00000 & 0.861 \\
-Mataroni & 95\% recall & 1.00000 & 0.950 \\
+Mataroni & 95 \% recall & 1.00000 & 0.950 \\
 Mataroni & F1\_adj & 1.00000 & 0.950 \\
-Gabaret & 95\% recall & 0.99996 & 0.593 \\
+Gabaret & 95 \% recall & 0.99996 & 0.593 \\
 Gabaret & F1\_adj & 1.00000 & 0.789 \\
 
 \end{longtable}
@@ -566,33 +581,34 @@ Gabaret & F1\_adj & 1.00000 & 0.789 \\
 \normalsize
 
 The precision and recall of both threshold-selection methods are
-highlighted in (Figure~\ref{fig-Precision_recall_curves}).
-
-\scriptsize
+highlighted in Figure~\ref{fig-precision-recall-curves}.
 
 \begin{figure}
 
 \centering{
 
-\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/fig-Precision_recall_curves-1.pdf}}
+\scriptsize
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/Precision_recall_curves-1.pdf}}
+
+\normalsize
 
 }
 
-\caption{\label{fig-Precision_recall_curves}Precision and recall curves
+\caption{\label{fig-precision-recall-curves}Precision and recall curves
 of the CNN model on gunshot observations in A) both sites combined, B)
 Mataroni and C) Gabaret. In Mataroni, precision and F1 calculation were
 adjusted for differences in monitoring duration, while Gabaret served as
 the reference site. Thresholds were selected to either achieve at least
-95\% recall or maximise F1.}
+95 \% recall or maximise F1.}
 
 \end{figure}%
 
-\normalsize
-
-Less false positives (FP) were observed in Mataroni than in Gabaret
-(Table~\ref{tbl-confusion_matrix}), which is especially true for the 95
-\% recall threshold. Using the maximum F1 threshold selection method in
-Gabaret resulted in less FP but to one undetected gunshot.
+Fewer false positives (FP) were observed in Mataroni than in Gabaret
+(Table~\ref{tbl-confusion_matrix}), especially with the 95 \% recall
+threshold (2 FP\textsubscript{adj} in Mataroni and 22 FP in Gabaret). In
+Gabaret, the maximum F1 threshold-selection method resulted in fewer FP
+(7) but in one undetected gunshot.
 
 \scriptsize
 
@@ -615,95 +631,66 @@ Site & CM & TP & FP & TN & FN \\
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Combined & 95\% recall & 31 & 9 & 1215 & 1 \\
+Combined & 95 \% recall & 31 & 9 & 1215 & 1 \\
 Combined & F1 & 31 & 9 & 1215 & 1 \\
-Mataroni & 95\% recall & 16 & 2 & 661 & 0 \\
+Mataroni & 95 \% recall & 16 & 2 & 661 & 0 \\
 Mataroni & F1\_adj & 16 & 2 & 661 & 0 \\
-Gabaret & 95\% recall & 16 & 22 & 414 & 0 \\
+Gabaret & 95 \% recall & 16 & 22 & 414 & 0 \\
 Gabaret & F1\_adj & 15 & 7 & 429 & 1 \\
 
 \end{longtable}
 
 }
 
-\normalsize In addition to the 16 fired gunshots for model validation,
-the CNN detected two more gunshots in Gabaret that could be manually
-verified by listening to the audio recordings.
+\normalsize
+
+Besides the controlled gunshots for model validation, 6 additional
+gunshots were detected (1 in Mataroni and 5 in Gabaret) at confidence
+scores between 0.99998 and 1, probably from hunting, and were excluded
+from the evaluation.
+
+\scriptsize
+
+\begin{longtable}[t]{>{\raggedright\arraybackslash}p{2.8cm}rrrr}
+
+\caption{\label{tbl-fp_sound}Number of false positives by type of sound
+at Mataroni and Gabaret, for each threshold-selection method (95 \% = 95
+\% recall, F1 = maximum F1). At Mataroni, both methods gave the same
+threshold (1). Forestry includes noises made by forestry engines and by
+logged trees. One detection caused by the voices of the field team was
+excluded from Tables 2 and 3.}
+
+\tabularnewline
+
+\toprule
+\multicolumn{1}{c}{ } & \multicolumn{2}{c}{Mataroni} & \multicolumn{2}{c}{Gabaret} \\
+\cmidrule(l{3pt}r{3pt}){2-3} \cmidrule(l{3pt}r{3pt}){4-5}
+Sound & 95 \% & F1 & 95 \% & F1\\
+\midrule
+Forestry & 1 & 1 & 15 & 4\\
+Falling branches and trees & 0 & 0 & 4 & 2\\
+Animals & 0 & 0 & 1 & 1\\
+Unidentified & 1 & 1 & 2 & 0\\
+\textbf{Total false positives} & \textbf{2} & \textbf{2} & \textbf{22} & \textbf{7}\\
+\bottomrule
+
+\end{longtable}
+
+\normalsize
+
+Forestry was the main source of FP in Gabaret and represented the main
+difference in model performance between the two sites
+(Table~\ref{tbl-fp_sound}). It explained 15 of 22 FP using the 95 \%
+recall method and 4 of 7 using the maximum F1 method, compared with one
+FP in Mataroni for both methods. Falling branches and trees were the
+second source of FP in Gabaret.
 
 \section{Discussion}\label{discussion}
 
 Short observation time, the false positives will probably increase over
 observation time. This makes it important to select a threshold that
 also reduces FP so for longer observations, the Maximum F1 score
-threshold selection method is preferencial.
-
-The main features of Markdown are summarized here. The full
-documentation is on-line\footnote{\url{https://quarto.org/docs/authoring/markdown-basics.html/}}.
-
-\subsection{Bibliography}\label{bibliography}
-
-Bibliographic references included in the \texttt{.bib} file declared in
-the document header can be called by \texttt{{[}@CitationKey{]}}, in
-parentheses (\textbf{Xie2018?}), or without square brackets, in the
-text, as (\textbf{Xie2016?}).
-
-The bibliographic style can be specified, by adding the line
-
-\begin{verbatim}
-csl: file_name.csl
-\end{verbatim}
-
-in the document header and copying the \emph{.csl} style file to the
-project folder. More than a thousand styles are available\footnote{\url{https://github.com/citation-style-language/styles}}
-and their URL can be used instead of copying the file, e.g.:
-
-\begin{verbatim}
-csl: https://www.zotero.org/styles/xxx
-\end{verbatim}
-
-\section{GitHub Action}\label{github-action}
-
-Create a file named \texttt{quarto\_publish.yml} in the folder
-\texttt{.github/workflows} (to be created) to activate continuous
-integration:
-
-\begin{verbatim}
-on:
-  push:
-    branches: [main, master]
-
-name: Render and Publish
-
-jobs:
-  build-deploy:
-    runs-on: macOS-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v7
-      - name: Set up R
-        uses: r-lib/actions/setup-r@v2
-      - name: Set up Quarto
-        uses: quarto-dev/quarto-actions/setup@v2
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          tinytex: true
-      - name: Install dependencies
-        run: |
-          options(pkgType = "binary")
-          options(install.packages.check.source = "no")
-          install.packages(c("rmarkdown", "knitr"))
-        shell: Rscript {0}
-      - name: Publish to GitHub Pages
-        uses: quarto-dev/quarto-actions/publish@v2
-        with:
-          path: index.qmd
-          target: gh-pages
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-\end{verbatim}
+threshold selection method is preferable.
 
 \section*{References}\label{bibliography}
 \addcontentsline{toc}{section}{References}
