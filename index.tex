@@ -1,26 +1,32 @@
 % Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
 \PassOptionsToPackage{unicode}{hyperref}
 \PassOptionsToPackage{hyphens}{url}
 \PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+% Code above from https://github.com/quarto-dev/quarto-cli/blob/main/src/resources/formats/pdf/pandoc/passoptions.latex
+% Customization below
+\PassOptionsToPackage{babel}{csquotes}
 %
 \documentclass[
+  british,
   11pt,
 ]{stylisharticle}
-
+\usepackage{xcolor}
 \usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{2}
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
   \usepackage[utf8]{inputenc}
   \usepackage{textcomp} % provide euro and other symbols
 \else % if luatex or xetex
-  \usepackage{unicode-math}
+  \usepackage{unicode-math} % this also loads fontspec
   \defaultfontfeatures{Scale=MatchLowercase}
   \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
 \fi
 \usepackage{lmodern}
-\ifPDFTeX\else  
-    % xetex/luatex font selection
+\ifPDFTeX\else
+  % xetex/luatex font selection
 \fi
 % Use upquote if available, for straight quotes in verbatim environments
 \IfFileExists{upquote.sty}{\usepackage{upquote}}{}
@@ -38,22 +44,33 @@
 }{% if KOMA class
   \KOMAoptions{parskip=half}}
 \makeatother
-\usepackage{xcolor}
-\setlength{\emergencystretch}{3em} % prevent overfull lines
-\setcounter{secnumdepth}{2}
 % Make \paragraph and \subparagraph free-standing
+\makeatletter
 \ifx\paragraph\undefined\else
   \let\oldparagraph\paragraph
-  \renewcommand{\paragraph}[1]{\oldparagraph{#1}\mbox{}}
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
 \fi
 \ifx\subparagraph\undefined\else
   \let\oldsubparagraph\subparagraph
-  \renewcommand{\subparagraph}[1]{\oldsubparagraph{#1}\mbox{}}
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
 \fi
+\makeatother
 
 
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}\usepackage{longtable,booktabs,array}
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
@@ -65,40 +82,75 @@
 \makesavenoteenv{longtable}
 \usepackage{graphicx}
 \makeatletter
-\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
-\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
-\makeatother
-% Scale images if necessary, so that they will not overflow the page
-% margins by default, and it is still possible to overwrite the defaults
-% using explicit options in \includegraphics[width, height, ...]{}
-\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
 % Set default figure placement to htbp
-\makeatletter
 \def\fps@figure{htbp}
+\makeatother
+
+
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
 \makeatother
 \newlength{\cslhangindent}
 \setlength{\cslhangindent}{1.5em}
 \newlength{\csllabelwidth}
 \setlength{\csllabelwidth}{3em}
-\newlength{\cslentryspacingunit} % times entry-spacing
-\setlength{\cslentryspacingunit}{\parskip}
-\newenvironment{CSLReferences}[2] % #1 hanging-ident, #2 entry spacing
- {% don't indent paragraphs
-  \setlength{\parindent}{0pt}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
   % turn on hanging indent if param 1 is 1
   \ifodd #1
-  \let\oldpar\par
-  \def\par{\hangindent=\cslhangindent\oldpar}
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
   \fi
   % set entry spacing
-  \setlength{\parskip}{#2\cslentryspacingunit}
- }%
- {}
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
 \usepackage{calc}
-\newcommand{\CSLBlock}[1]{#1\hfill\break}
-\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{#1}}
-\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{#1}\break}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
 \newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off]{babel}
+\else
+\usepackage[bidi=default,shorthands=off]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+\usepackage[]{csquotes}
 
 % -------------- Additional packages
 \usepackage{orcidlink}  % Orcid logo and link to author page
@@ -164,10 +216,6 @@
 \definecolor{blue}{RGB}{0, 0, 255}
 \definecolor{grey}{RGB}{191, 191, 191}
 \makeatletter
-\makeatother
-\makeatletter
-\makeatother
-\makeatletter
 \@ifpackageloaded{caption}{}{\usepackage{caption}}
 \AtBeginDocument{%
 \ifdefined\contentsname
@@ -203,35 +251,14 @@
 \newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
 \makeatother
 \makeatletter
+\makeatother
+\makeatletter
 \@ifpackageloaded{caption}{}{\usepackage{caption}}
 \@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
 \makeatother
-\makeatletter
-\@ifpackageloaded{tcolorbox}{}{\usepackage[skins,breakable]{tcolorbox}}
-\makeatother
-\makeatletter
-\@ifundefined{shadecolor}{\definecolor{shadecolor}{rgb}{.97, .97, .97}}
-\makeatother
-\makeatletter
-\makeatother
-\makeatletter
-\makeatother
-\ifLuaTeX
-\usepackage[bidi=basic]{babel}
-\else
-\usepackage[bidi=default]{babel}
-\fi
-\babelprovide[main,import]{british}
-% get rid of language-specific shorthands (see #6817):
-\let\LanguageShortHands\languageshorthands
-\def\languageshorthands#1{}
-\ifLuaTeX
-  \usepackage{selnolig}  % disable illegal ligatures
-\fi
-\usepackage{csquotes}
-\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
-\urlstyle{same} % disable monospaced font for URLs
+\urlstyle{same}
 \hypersetup{
   pdftitle={Demo Stylish Article},
   pdfauthor={Aude Carels; Clara Laborczy; Amélia Olivier; Lukas Timme},
@@ -243,6 +270,7 @@
   citecolor={Blue},
   urlcolor={blue},
   pdfcreator={LaTeX via pandoc}}
+
 
 % Set up hyperref, after loading it
 \hypersetup{
@@ -355,18 +383,15 @@
 \tableofcontents
 
 % Remove page numbering from the first page
-\thispagestyle{empty}\ifdefined\Shaded\renewenvironment{Shaded}{\begin{tcolorbox}[breakable, boxrule=0pt, sharp corners, borderline west={3pt}{0pt}{shadecolor}, enhanced, interior hidden, frame hidden]}{\end{tcolorbox}}\fi
+\thispagestyle{empty}
 
-\hypertarget{introduction}{%
-\section{Introduction}\label{introduction}}
+\section{Introduction}\label{introduction}
 
 Text from Clara and Amelia.
 
-\hypertarget{methods}{%
-\section{Methods}\label{methods}}
+\section{Methods}\label{methods}
 
-\hypertarget{study-sites}{%
-\subsection{Study sites}\label{study-sites}}
+\subsection{Study sites}\label{study-sites}
 
 \scriptsize
 
@@ -383,8 +408,7 @@ Gabaret, belongs to the recently opened RN2--Saint-Georges logging area
 (ONF, 2022; Figure~\ref{fig-map}). Forestry engines were operating near
 the Gabaret sensors during the study period, but not at Mataroni.
 
-\hypertarget{protocol}{%
-\subsection{Protocol}\label{protocol}}
+\subsection{Protocol}\label{protocol}
 
 Fifteen Song Meter Mini 2 recorders (Wildlife Acoustics), autonomous
 dual-microphone sensors, were deployed per site, with a total recording
@@ -412,9 +436,9 @@ detected by at least two sensors.
 
 \begin{figure}
 
-{\centering 
+\centering{
 
-\includegraphics[width=1\textwidth,height=\textheight]{images/map.jpg}
+\includegraphics[width=8cm,height=\textheight,keepaspectratio]{images/map.jpg}
 
 }
 
@@ -425,13 +449,13 @@ municipalities: IGN BD TOPO. Basemap: Sentinel-2 cloudless
 (https://s2maps.eu) by EOX IT Services GmbH (contains modified
 Copernicus Sentinel data 2020).}
 
-\end{figure}
+\end{figure}%
 
 \begin{figure}
 
-{\centering 
+\centering{
 
-\includegraphics[width=1\textwidth,height=\textheight]{images/sensor_shooting.png}
+\includegraphics[width=8cm,height=\textheight,keepaspectratio]{images/sensor_shooting.png}
 
 }
 
@@ -439,10 +463,9 @@ Copernicus Sentinel data 2020).}
 protected by half a plastic bottle (a). Controlled 12-gauge gunshot
 fired from a forest track during the field experiment (b).}
 
-\end{figure}
+\end{figure}%
 
-\hypertarget{data-treatment}{%
-\subsection{Data treatment}\label{data-treatment}}
+\subsection{Data treatment}\label{data-treatment}
 
 The acoustic recordings were analysed using a Python-based algorithm
 originally described by Katsis et al. (2022) and adapted by Zer (2026),
@@ -469,8 +492,7 @@ recordings were filtered out from the dataset as their distance to the
 acoustic recorders was unknown and our protocol aims to validate gunshot
 detection in close proximity to acoustic recorders.
 
-\hypertarget{data-analysis}{%
-\subsection{Data analysis}\label{data-analysis}}
+\subsection{Data analysis}\label{data-analysis}
 
 We analysed the data combined for both study sites to analyse if the
 protocol works well in a sustainable forested area and separately for
@@ -510,8 +532,7 @@ All analyses were conducted using R programming language (version 4.6.0)
 
 \normalsize
 
-\hypertarget{results}{%
-\section{Results}\label{results}}
+\section{Results}\label{results}
 
 The CNN model detected 31 out of the 32 fired gunshots with a confidence
 score of 1, with the remaining gunshot being fired in Gabaret with a
@@ -525,21 +546,12 @@ difference in Gabaret (Table~\ref{tbl-threshold-and-f1}).
 to either achieve a recall of at least 95 \% or maximise F1. In
 Mataroni, F1 scores were adjusted for differences in monitoring
 duration, while Gabaret served as the reference site. CM =
-classification method.}\begin{minipage}[t]{\linewidth}
+classification method.}
 
-{\centering 
+\centering{
 
 \scriptsize
 
-}
-
-\end{minipage}%
-\newline
-\begin{minipage}[t]{\linewidth}
-
-{\centering 
-
-\hypertarget{tbl-threshold-and-f1-1}{}
 \begin{tabular}{lllr}
 \toprule
 Site & CM & Threshold & F1\\
@@ -553,21 +565,11 @@ Gabaret & F1\_adj & 1.00000 & 0.789\\
 \bottomrule
 \end{tabular}
 
-}
-
-\end{minipage}%
-\newline
-\begin{minipage}[t]{\linewidth}
-
-{\centering 
-
 \normalsize
 
 }
 
-\end{minipage}%
-
-\end{table}
+\end{table}%
 
 The model precision was high for the combined dataset and both sites,
 with Mataroni reaching slightly higher precision and recall values than
@@ -578,11 +580,11 @@ lower precision with an only slightly reduced recall
 
 \begin{figure}
 
-{\centering 
+\centering{
 
 \scriptsize
 
-\includegraphics{index_files/figure-pdf/Precision_recall_curves-1.pdf}
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/Precision_recall_curves-1.pdf}}
 
 \normalsize
 
@@ -595,7 +597,7 @@ adjusted for differences in monitoring duration, while Gabaret served as
 the reference site. Thresholds were selected to either achieve at least
 95 \% recall or maximise F1.}
 
-\end{figure}
+\end{figure}%
 
 For both methods of threshold selection, fewer FP were observed in
 Mataroni than in Gabaret (Table~\ref{tbl-confusion_matrix}), especially
@@ -610,22 +612,12 @@ gunshot identification model, showing true positives (TP), false
 positives (FP), true negatives (TN) and false negatives (FN). In
 Mataroni, false positives and true negatives were adjusted
 (\(FP_{adj}\), \(TN_{adj}\)) for differences in monitoring duration,
-while Gabaret served as the reference site. CM = classification
-method.}\begin{minipage}[t]{\linewidth}
+while Gabaret served as the reference site. CM = classification method.}
 
-{\centering 
+\centering{
 
 \scriptsize
 
-}
-
-\end{minipage}%
-\newline
-\begin{minipage}[t]{\linewidth}
-
-{\centering 
-
-\hypertarget{tbl-confusion_matrix-1}{}
 \begin{tabular}{llrrrr}
 \toprule
 Site & CM & TP & FP & TN & FN\\
@@ -639,21 +631,11 @@ Gabaret & F1\_adj & 15 & 7 & 429 & 1\\
 \bottomrule
 \end{tabular}
 
-}
-
-\end{minipage}%
-\newline
-\begin{minipage}[t]{\linewidth}
-
-{\centering 
-
 \normalsize
 
 }
 
-\end{minipage}%
-
-\end{table}
+\end{table}%
 
 Besides the controlled gunshots for model validation, 6 additional
 gunshots were detected (1 in Mataroni and 5 in Gabaret) at confidence
@@ -667,21 +649,12 @@ at Mataroni and Gabaret, for each threshold-selection method (95 \% = 95
 \% recall, F1 = maximum F1). At Mataroni, both methods gave the same
 threshold (1). Forestry includes noises made by forestry engines and by
 logged trees. One detection caused by the voices of the field team was
-excluded from Tables 2 and 3.}\begin{minipage}[t]{\linewidth}
+excluded from Tables 2 and 3.}
 
-{\centering 
+\centering{
 
 \scriptsize
 
-}
-
-\end{minipage}%
-\newline
-\begin{minipage}[t]{\linewidth}
-
-{\centering 
-
-\hypertarget{tbl-fp_sound-1}{}
 \begin{tabular}{>{\raggedright\arraybackslash}p{2.8cm}rrrr}
 \toprule
 \multicolumn{1}{c}{ } & \multicolumn{2}{c}{Mataroni} & \multicolumn{2}{c}{Gabaret} \\
@@ -696,21 +669,11 @@ Unidentified & 1 & 1 & 2 & 0\\
 \bottomrule
 \end{tabular}
 
-}
-
-\end{minipage}%
-\newline
-\begin{minipage}[t]{\linewidth}
-
-{\centering 
-
 \normalsize
 
 }
 
-\end{minipage}%
-
-\end{table}
+\end{table}%
 
 Forestry was the main source of FP in Gabaret and represented the main
 difference in model performance between the two sites
@@ -719,28 +682,26 @@ recall method and 4 of 7 using the maximum F1 method, compared with one
 FP in Mataroni for both methods. Falling branches and trees were the
 second source of FP in Gabaret.
 
-\hypertarget{discussion}{%
-\section{Discussion}\label{discussion}}
+\section{Discussion}\label{discussion}
 
 Short observation time, the false positives will probably increase over
 observation time. This makes it important to select a threshold that
 also reduces FP so for longer observations, the Maximum F1 score
 threshold selection method is preferable.
 
-\hypertarget{bibliography}{%
-\section*{References}\label{bibliography}}
+\section*{References}\label{bibliography}
 \addcontentsline{toc}{section}{References}
 
-\hypertarget{refs}{}
-\begin{CSLReferences}{1}{0}
-\leavevmode\vadjust pre{\hypertarget{ref-katsisAutomatedDetectionGunshots2022}{}}%
-Katsis, Lydia K. D., Andrew P. Hill, Evelyn Piña-Covarrubias, Peter
-Prince, Alex Rogers, C. Patrick Doncaster, and Jake L. Snaddon. 2022.
-{`Automated Detection of Gunshots in Tropical Forests Using
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{1}{1}
+\bibitem[\citeproctext]{ref-katsisAutomatedDetectionGunshots2022}
+Katsis, Lydia K. D., Andrew P. Hill, Evelyn Piña-Covarrubias, et al.
+2022. {`Automated Detection of Gunshots in Tropical Forests Using
 Convolutional Neural Networks'}. \emph{Ecological Indicators} 141
 (August): 109128. \url{https://doi.org/10.1016/j.ecolind.2022.109128}.
 
 \end{CSLReferences}
+
 
 
 
