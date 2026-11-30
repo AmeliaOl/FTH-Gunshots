@@ -378,46 +378,148 @@ Text from Clara and Amelia.
 
 \subsection{Study Sites}\label{study-sites}
 
-Text from Aude.
+\scriptsize
+
+\normalsize
+
+\scriptsize
+
+\normalsize This study was conducted at two sites in the
+Régina--Saint-Georges forest in September 2026. The first site,
+Mataroni, is located in the main timber supply area of French Guiana,
+while the second site, Gabaret, belongs to the recently opened
+RN2--Saint-Georges logging area (ONF, 2022; Figure~\ref{fig-map}).
+Forestry engines were operating near the Gabaret sensors during the
+study period, but not at Mataroni.
 
 \subsection{Protocol}\label{protocol}
 
-Text from Aude.
-
-\subsection{Data Treatment}\label{data-treatment}
-
-Text from Lukas.
-
-Text from Aude
-
-\subsection{Protocol}\label{protocol-1}
-
-Text from Aude
-
-\subsection{Data Treatment}\label{data-treatment-1}
-
-Text from Lukas
+Fifteen Song Meter Mini 2 recorders (Wildlife Acoustics), autonomous
+dual-microphone sensors, were deployed per site, with a total recording
+time across all recorders of 421.58 h at Mataroni and 354.53 h at
+Gabaret. Each sensor was configured for continuous 24-hour recording in
+WAV format at a sampling rate of 24 kHz. Microphone gain was set to 18
+dB, with a 200 Hz high-pass filter to reduce wind and low-frequency
+background noise while preserving gunshots, whose peak frequencies range
+from 370 to 1,642 Hz (Hedley et al., 2022). The sensors were placed
+along the tracks in 1 km radius intervals (Figure~\ref{fig-map}), as
+hunting is concentrated along logging tracks (de Thoisy et al., 2005).
+Each sensor was attached to a tree about 50 m from the track and 2 m
+above the ground, on the upslope side of the track. Sensors were
+oriented toward the track, as microphones are biased toward the
+direction they face (Shaw et al., 2022). They were protected from rain
+by half a plastic bottle (Figure~\ref{fig-sensor_shooting} a). Finally,
+the GPS coordinates of the sensors were recorded. Once all the sensors
+were installed, 32 controlled 12-gauge gunshots were fired over 48 h, 16
+per site (Figure~\ref{fig-sensor_shooting} b). Each gunshot was fired at
+a random location between two sensors (Figure~\ref{fig-map}), mostly
+during the day (a few at night in Mataroni). The time and GPS
+coordinates of each shot were recorded. Since gunshots can be detected
+up to 1.2 km away in forest (Astaras et al., 2020), each one could be
+detected by at least two sensors.
 
 \scriptsize
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{images/map.jpg}
+
+}
+
+\caption{\label{fig-map}Location of the two study sites in French
+Guiana, showing acoustic sensors and controlled gunshot locations at
+Mataroni and Gabaret. Forestry tracks: ONF; national roads and
+municipalities: IGN BD TOPO. Basemap: Sentinel-2 cloudless
+(https://s2maps.eu) by EOX IT Services GmbH (contains modified
+Copernicus Sentinel data 2020).}
+
+\end{figure}%
 
 \normalsize
 
 \scriptsize
 
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{images/sensor_shooting.png}
+
+}
+
+\caption{\label{fig-sensor_shooting}a) Acoustic sensor (Song Meter Mini
+2) protected by half a plastic bottle. b) Controlled 12-gauge gunshot
+fired from a forest track during the field experiment.}
+
+\end{figure}%
+
 \normalsize
 
-The total recording time across all recorders was 421.58 h in Mataroni
-and 354.53 h in Gabaret.
+\subsection{Data treatment}\label{data-treatment}
 
-Due to an inflation in FP and TN with longer observation time, we
-adjusted them by time.
+The acoustic recordings were analysed using a Python-based algorithm
+originally described by (\textbf{katsisAutomatedDetectionGunshots2022?})
+Katsis et al.~(2022) and adapted by Zer (2026), run in a Docker
+container (Docker Engine v29.8.0). The algorithm cut the recordings into
+4-second intervals with an overlap of 2 seconds each and then
+transformed them into spectrograms. These were analyzed with a
+convolutional neural network (CNN) model, trained to detect gunshots by
+recognizing audio peaks at low bandwidths. The model assigns a
+confidence score to each detection as it is difficult to differentiate
+between nature-related noises and gunshots at a low bandwidth. As loud
+sounds can be detected by several acoustic sensors simultaneously, the
+algorithm clusters temporally linked detections, resulting in 5759
+detections and 1263 clusters with a confidence score higher than 0.5. To
+keep only one gunshot detection per cluster, we selected the one whose
+sensor was assigned the highest confidence score. Within a time window
+up to 30 seconds before and 59 seconds after the registered gunshot
+time, we identified real gunshot detections by listening to recordings
+and checking on their spectrograms using Raven Lite version 2.0.5 (Yang,
+2026). This time interval was chosen to account for inaccuracies in
+timestamping gunshots and sound delay. False positives were confusing
+sounds identified as forestry, falling branches and trees, and animals.
+Gunshots that were not fired by us but confirmed by listening to the
+recordings were filtered out from the dataset as their distance to the
+acoustic recorders was unknown and our protocol aims to validate gunshot
+detection in close proximity to acoustic recorders.
 
-\[FP_{adj}=\frac{FP}{T}*T_{ref}\] \[TN_{adj}=\frac{TN}{T}*T_{ref}\]
+\subsection{Data analysis}\label{data-analysis}
 
-With T = observation time at given sample site and \(T_{ref}\) =
-observation time at Gabaret.
+We analysed the data combined for both study sites to analyse if the
+protocol works well in a sustainable forested area and separately for
+Mataroni and Gabaret to analyse differences based on active forestation.
+For each confidence score, we calculated the models precision:
+\[Precision= \frac{TP}{TP+FP}\] with TP = true positive and FP = false
+positive, and recall: \[Recall = \frac{TP}{TP + FN}\] with FN = false
+negative, and plotted the output in a precision-recall plot. As Mataroni
+and Gabaret had different total observation times and both FP and TN
+(true negative) increase with observation time, we adjusted them by
+time: \[FP_{adj}=\frac{FP}{T}*T_{ref.}\]
+\[TN_{adj}=\frac{TN}{T}*T_{ref.}\] With T = observation time at given
+sample site and T\_\{ref.\} = observation time at Gabaret and an
+adjusted precision for Mataroni:
+\[Precision_{adj}= \frac{TP}{TP+FP_{adj}}\]
 
-\[F1_{adj}=2*\frac{Precision_{adj}*RecallPrecision}{Precision_{adj}+Recall}\]
+Based on these values, two methods were used to identify a threshold
+above which a detection should be considered as gunshot. First, the
+threshold was set for the recall to be at a minimum of 95\%, to maximise
+their detection at the cost of precision. Second, the threshold was
+selected to maximise the F1 score, which accounts for a balance between
+recall and precision.
+\[F1 = 2*\frac{Precision*Recall}{Precision+Recall}\] and observation
+time-adjusted F1 score for Mataroni:
+\[F1_{adj}=2*\frac{Precision_{adj}*Recall}{Precision_{adj}+Recall}\]
+
+Using the identified thresholds, confusion matrices were calculated to
+represent the proportions of TP, FP, TN and FN for the two methods,
+using FP\_\{adj\} and TN\_\{adj\} for Mataroni.
+
+Finally, the sounds causing FP were detailed for each site and method.
+
+All analyses were conducted using R programming language (version 4.6.0)
+(R Core Team 2026).
 
 \scriptsize
 
@@ -454,7 +556,7 @@ Combined & 95\% recall & 1.00000 & 0.861 \\
 Combined & F1 & 1.00000 & 0.861 \\
 Mataroni & 95\% recall & 1.00000 & 0.950 \\
 Mataroni & F1\_adj & 1.00000 & 0.950 \\
-Gabaret & 95\% recall & 0.99996 & 0.582 \\
+Gabaret & 95\% recall & 0.99996 & 0.593 \\
 Gabaret & F1\_adj & 1.00000 & 0.789 \\
 
 \end{longtable}
@@ -513,12 +615,12 @@ Site & CM & TP & FP & TN & FN \\
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Combined & 95\% recall & 31 & 9 & 1216 & 1 \\
-Combined & F1 & 31 & 9 & 1216 & 1 \\
+Combined & 95\% recall & 31 & 9 & 1215 & 1 \\
+Combined & F1 & 31 & 9 & 1215 & 1 \\
 Mataroni & 95\% recall & 16 & 2 & 661 & 0 \\
 Mataroni & F1\_adj & 16 & 2 & 661 & 0 \\
-Gabaret & 95\% recall & 16 & 23 & 414 & 0 \\
-Gabaret & F1\_adj & 15 & 7 & 430 & 1 \\
+Gabaret & 95\% recall & 16 & 22 & 414 & 0 \\
+Gabaret & F1\_adj & 15 & 7 & 429 & 1 \\
 
 \end{longtable}
 
