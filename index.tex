@@ -542,10 +542,11 @@ All analyses were conducted using R programming language (version 4.6.0)
 
 \section{Results}\label{results}
 
-The convolutional neural network (CNN) model detected gunshots at high
-confidence levels with only one exception in Gabaret, leading to
-differences by the threshold-selection method in this site
-(Table~\ref{tbl-threshold-and-f1}).
+The CNN model detected 31 out of the 32 fired gunshots with a confidence
+score of 1, with the remaining gunshot being fired in Gabaret with a
+confidence score of 0.99996. This led to the same threshold selection
+with both methods in the combined dataset and in Mataroni and a
+difference in Gabaret (Table~\ref{tbl-threshold-and-f1}).
 
 \scriptsize
 
@@ -580,8 +581,12 @@ Gabaret & F1\_adj & 1.00000 & 0.789 \\
 
 \normalsize
 
-The precision and recall of both threshold-selection methods are
-highlighted in Figure~\ref{fig-precision-recall-curves}.
+The model precision was high for the combined dataset and both sites,
+with Mataroni reaching slightly higher precision and recall values than
+Gabaret under the maximising F1 score threshold selection. The 95\%
+recall threshold selection method in Gabaret resulted in a markedly
+lower precision with an only slightly reduced recall
+(Figure~\ref{fig-precision-recall-curves}).
 
 \begin{figure}
 
@@ -604,11 +609,11 @@ the reference site. Thresholds were selected to either achieve at least
 
 \end{figure}%
 
-Fewer false positives (FP) were observed in Mataroni than in Gabaret
-(Table~\ref{tbl-confusion_matrix}), especially with the 95 \% recall
-threshold (2 FP\textsubscript{adj} in Mataroni and 22 FP in Gabaret). In
-Gabaret, the maximum F1 threshold-selection method resulted in fewer FP
-(7) but in one undetected gunshot.
+For both methods of threshold selection, fewer FP were observed in
+Mataroni than in Gabaret (Table~\ref{tbl-confusion_matrix}), especially
+considering the 95\% recall method classifying 2 FP for Mataroni and 22
+for Gabaret. Using the maximum F1\_\{adj\} method in Gabaret resulted in
+15 fewer FP\_\{adj\} while adding one FN.
 
 \scriptsize
 
@@ -648,6 +653,12 @@ Besides the controlled gunshots for model validation, 6 additional
 gunshots were detected (1 in Mataroni and 5 in Gabaret) at confidence
 scores between 0.99998 and 1, probably from hunting, and were excluded
 from the evaluation.
+
+Forestry was the main source of FP in Gabaret and represented the main
+difference in model performance between the two sites (Table 3). It
+explained 15 of 22 FP using the 95\% recall method and 4 of 7 using the
+maximum F1 method, compared with one FP in Mataroni for both methods.
+Falling branches and trees were the second source of FP in Gabaret.
 
 \scriptsize
 
