@@ -5,7 +5,6 @@ title: "Demo Stylish Article"
 format:
   stylisharticle-pdf:
     keep-tex: true
-    latex-auto-install: false
     header-includes:
       - \definecolor{grey}{RGB}{191, 191, 191}
 
