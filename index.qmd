@@ -199,13 +199,24 @@ mataroni_hours <- site_duration %>%
   pull(total_duration_hours)
 ```
 
-This study was conducted at two sites in the Régina–Saint-Georges forest in September 2026. The first site, Mataroni, is located in the main timber supply area of French Guiana, while the second site, Gabaret, belongs to the recently opened RN2–Saint-Georges logging area (ONF, 2022; @fig-map). Forestry engines were operating near the Gabaret sensors during the study period, but not at Mataroni.
+This study was conducted at two sites in the Régina--Saint-Georges forest in September 2026.
+The first site, Mataroni, is located in the main timber supply area of French Guiana, while the second site, Gabaret, belongs to the recently opened RN2--Saint-Georges logging area (ONF, 2022; @fig-map).
+Forestry engines were operating near the Gabaret sensors during the study period, but not at Mataroni.
 
 ## Protocol
 
-Fifteen Song Meter Mini 2 recorders (Wildlife Acoustics), autonomous dual-microphone sensors, were deployed per site, with a total recording duration across all recorders of `r round(mataroni_hours, 2)` h at Mataroni and `r round(gabaret_hours, 2)` h at Gabaret. Each sensor was configured for continuous 24-hour recording in WAV format at a sampling rate of 24 kHz. Microphone gain was set to 18 dB, with a 200 Hz high-pass filter to reduce wind and low-frequency background noise while preserving gunshots, whose peak frequencies range from 370 to 1,642 Hz (Hedley et al., 2022).
-The sensors were placed along the tracks in 1 km-radius intervals (@fig-map), as hunting is concentrated along logging tracks (de Thoisy et al., 2005). Each sensor was attached to a tree about 50 m from the track and 2 m above the ground, on the upslope side of the track. Sensors were oriented toward the track, as microphones are biased toward the direction they face (Shaw et al., 2022). They were protected from rain by half a plastic bottle (@fig-sensor_shooting a). Finally, the GPS coordinates of the sensors were recorded.
-Once all the sensors were installed, 32 controlled 12-gauge gunshots were fired over 48 h, 16 per site (@fig-sensor_shooting b). Each gunshot was fired at a random location between two sensors (@fig-map), mostly during the day (a few at night in Mataroni). The time and GPS coordinates of each shot were recorded. Since gunshots can be detected up to 1.2 km away in forest (Astaras et al., 2020), each one could be detected by at least two sensors.
+Fifteen Song Meter Mini 2 recorders (Wildlife Acoustics), autonomous dual-microphone sensors, were deployed per site, with a total recording duration across all recorders of `r round(mataroni_hours, 2)` h at Mataroni and `r round(gabaret_hours, 2)` h at Gabaret.
+Each sensor was configured for continuous 24-hour recording in WAV format at a sampling rate of 24 kHz.
+Microphone gain was set to 18 dB, with a 200 Hz high-pass filter to reduce wind and low-frequency background noise while preserving gunshots, whose peak frequencies range from 370 to 1,642 Hz (Hedley et al., 2022).
+The sensors were placed along the tracks in 1 km-radius intervals (@fig-map), as hunting is concentrated along logging tracks (de Thoisy et al., 2005).
+Each sensor was attached to a tree about 50 m from the track and 2 m above the ground, on the upslope side of the track.
+Sensors were oriented toward the track, as microphones are biased toward the direction they face (Shaw et al., 2022).
+They were protected from rain by half a plastic bottle (@fig-sensor_shooting a).
+Finally, the GPS coordinates of the sensors were recorded.
+Once all the sensors were installed, 32 controlled 12-gauge gunshots were fired over 48 h, 16 per site (@fig-sensor_shooting b).
+Each gunshot was fired at a random location between two sensors (@fig-map), mostly during the day (a few at night in Mataroni).
+The time and GPS coordinates of each shot were recorded.
+Since gunshots can be detected up to 1.2 km away in forest (Astaras et al., 2020), each one could be detected by at least two sensors.
 
 ::: {#fig-map}
 ```{r}
@@ -214,7 +225,8 @@ Once all the sensors were installed, 32 controlled 12-gauge gunshots were fired 
 knitr::include_graphics("images/map.jpg")
 ```
 
-Location of the two study sites in French Guiana, showing acoustic sensors and controlled gunshot locations at Mataroni and Gabaret. Forestry tracks: ONF; national roads and municipalities: IGN BD TOPO. Basemap: Sentinel-2 cloudless (https://s2maps.eu) by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2020).
+Location of the two study sites in French Guiana, showing acoustic sensors and controlled gunshot locations at Mataroni and Gabaret.
+Forestry tracks: ONF; national roads and municipalities: IGN BD TOPO. Basemap: Sentinel-2 cloudless (https://s2maps.eu) by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2020).
 :::
 
 ::: {#fig-sensor_shooting}
@@ -224,31 +236,33 @@ Location of the two study sites in French Guiana, showing acoustic sensors and c
 knitr::include_graphics("images/sensor_shooting.png")
 ```
 
-Acoustic sensor (Song Meter Mini 2) protected by half a plastic bottle (a). Controlled 12-gauge gunshot fired from a forest track during the field experiment (b).
+Acoustic sensor (Song Meter Mini 2) protected by half a plastic bottle (a).
+Controlled 12-gauge gunshot fired from a forest track during the field experiment (b).
 :::
 
 ## Data treatment
 
-The acoustic recordings were analysed using a Python-based algorithm originally described by @katsisAutomatedDetectionGunshots2022 and adapted by Zer (2026), run in a Docker container (Docker Engine v29.8.0). The algorithm cut the recordings into 4-second intervals with an overlap of 2 seconds each and then transformed them into spectrograms. These were analyzed with a convolutional neural network (CNN) model, trained to detect gunshots by recognizing audio peaks at low bandwidths. The model assigns a confidence score to each detection as it is difficult to differentiate between nature-related noises and gunshots at a low bandwidth. As loud sounds can be detected by several acoustic sensors simultaneously, the algorithm clusters temporally linked detections, resulting in 5759 detections and 1263 clusters with a confidence score higher than 0.5. To keep only one gunshot detection per cluster, we selected the one whose sensor was assigned the highest confidence score.
-Within a time window up to 30 seconds before and 59 seconds after the registered gunshot time, we identified real gunshot detections by listening to recordings and checking on their spectrograms using Raven Lite version 2.0.5 (Yang, 2026). This time interval was chosen to account for inaccuracies in timestamping gunshots and sound delay. False positives were confusing sounds identified as forestry, falling branches and trees, and animals. Gunshots that were not fired by us but confirmed by listening to the recordings were filtered out from the dataset as their distance to the acoustic recorders was unknown and our protocol aims to validate gunshot detection in close proximity to acoustic recorders.
-
+The acoustic recordings were analysed using a Python-based algorithm originally described by @katsisAutomatedDetectionGunshots2022 and adapted by Zer (2026), run in a Docker container (Docker Engine v29.8.0).
+The algorithm cut the recordings into 4-second intervals with an overlap of 2 seconds each and then transformed them into spectrograms.
+These were analyzed with a convolutional neural network (CNN) model, trained to detect gunshots by recognizing audio peaks at low bandwidths.
+The model assigns a confidence score to each detection as it is difficult to differentiate between nature-related noises and gunshots at a low bandwidth.
+As loud sounds can be detected by several acoustic sensors simultaneously, the algorithm clusters temporally linked detections, resulting in 5759 detections and 1263 clusters with a confidence score higher than 0.5.
+To keep only one gunshot detection per cluster, we selected the one whose sensor was assigned the highest confidence score.
+Within a time window up to 30 seconds before and 59 seconds after the registered gunshot time, we identified real gunshot detections by listening to recordings and checking on their spectrograms using Raven Lite version 2.0.5 (Yang, 2026).
+This time interval was chosen to account for inaccuracies in timestamping gunshots and sound delay.
+False positives were confusing sounds identified as forestry, falling branches and trees, and animals.
+Gunshots that were not fired by us but confirmed by listening to the recordings were filtered out from the dataset as their distance to the acoustic recorders was unknown and our protocol aims to validate gunshot detection in close proximity to acoustic recorders.
 
 ## Data analysis
 
-We analysed the data combined for both study sites to analyse if the protocol works well in a sustainable forested area and separately for Mataroni and Gabaret to analyse differences based on active forestation. For each confidence score, we calculated the model's precision:
-$$Precision= \frac{TP}{TP+FP}$$
-with TP = true positive and FP = false positive, and recall:
-$$Recall = \frac{TP}{TP + FN}$$
-with FN = false negative, and plotted the output in a precision-recall plot. As Mataroni and Gabaret had different total observation times and both FP and TN (true negative) increase with observation time, we adjusted them by time:
-$$FP_{adj}=\frac{FP}{T}*T_{ref}$$
-$$TN_{adj}=\frac{TN}{T}*T_{ref}$$
-With T = observation time at given sample site and $T_{ref}$ = observation time at Gabaret and an adjusted precision for Mataroni:
-$$Precision_{adj}= \frac{TP}{TP+FP_{adj}}$$
+We analysed the data combined for both study sites to analyse if the protocol works well in a sustainable forested area and separately for Mataroni and Gabaret to analyse differences based on active forestation.
+For each confidence score, we calculated the model's precision: $$Precision= \frac{TP}{TP+FP}$$ with TP = true positive and FP = false positive, and recall: $$Recall = \frac{TP}{TP + FN}$$ with FN = false negative, and plotted the output in a precision-recall plot.
+As Mataroni and Gabaret had different total observation times and both FP and TN (true negative) increase with observation time, we adjusted them by time: $$FP_{adj}=\frac{FP}{T}*T_{ref}$$ $$TN_{adj}=\frac{TN}{T}*T_{ref}$$ With T = observation time at given sample site and $T_{ref}$ = observation time at Gabaret and an adjusted precision for Mataroni: $$Precision_{adj}= \frac{TP}{TP+FP_{adj}}$$
 
-Based on these values, two methods were used to identify a threshold above which a detection should be considered as gunshot. First, the threshold was set for the recall to be at a minimum of 95 %, to maximise gunshot detection at the cost of precision. Second, the threshold was selected to maximise the F1 score, which accounts for a balance between recall and precision.
-$$F1 = 2\times\frac{Precision*Recall}{Precision+Recall}$$
-and observation time-adjusted F1 score for Mataroni:
-$$F1_{adj}=2\times\frac{Precision_{adj}*Recall}{Precision_{adj}+Recall}$$
+Based on these values, two methods were used to identify a threshold above which a detection should be considered as gunshot.
+First, the threshold was set for the recall to be at a minimum of 95 %, to maximise gunshot detection at the cost of precision.
+Second, the threshold was selected to maximise the F1 score, which accounts for a balance between recall and precision.
+$$F1 = 2\times\frac{Precision*Recall}{Precision+Recall}$$ and observation time-adjusted F1 score for Mataroni: $$F1_{adj}=2\times\frac{Precision_{adj}*Recall}{Precision_{adj}+Recall}$$
 
 Using the identified thresholds, confusion matrices were calculated to represent the proportions of TP, FP, TN and FN for the two methods, using $FP_{adj}$ and $TN_{adj}$ for Mataroni.
 
@@ -483,12 +497,11 @@ analyse_combined <- function(data) {
 results_combined <- analyse_combined(combined_data)
 ```
 
-
 # Results
 
 The convolutional neural network (CNN) model detected gunshots at high confidence levels with only one exception in Gabaret, leading to differences by the threshold-selection method in this site (@tbl-threshold-and-f1).
 
-::: {#tbl-threshold-and-f1}
+::: {#tbl-threshold-and-f1 fig-env="figure"}
 ```{r}
 #| label: threshold_and_F1
 #| echo: false
@@ -575,12 +588,14 @@ knitr::kable(
 )
 ```
 
-Selected thresholds and F1 scores to either achieve a recall of at least 95 % or maximise F1. In Mataroni, F1 scores were adjusted for differences in monitoring duration, while Gabaret served as the reference site. CM = classification method.
+Selected thresholds and F1 scores to either achieve a recall of at least 95 % or maximise F1.
+In Mataroni, F1 scores were adjusted for differences in monitoring duration, while Gabaret served as the reference site.
+CM = classification method.
 :::
 
 The precision and recall of both threshold-selection methods are highlighted in @fig-precision-recall-curves.
 
-::: {#fig-precision-recall-curves}
+::: {#fig-precision-recall-curves fig-env="figure"}
 ```{r}
 #| label: Precision_recall_curves
 #| echo: false
@@ -715,10 +730,13 @@ final_plot <- plot_grid(
 print(final_plot)
 ```
 
-Precision and recall curves of the CNN model on gunshot observations in A) both sites combined, B) Mataroni and C) Gabaret. In Mataroni, precision and F1 calculation were adjusted for differences in monitoring duration, while Gabaret served as the reference site. Thresholds were selected to either achieve at least 95 % recall or maximise F1.
+Precision and recall curves of the CNN model on gunshot observations in A) both sites combined, B) Mataroni and C) Gabaret.
+In Mataroni, precision and F1 calculation were adjusted for differences in monitoring duration, while Gabaret served as the reference site.
+Thresholds were selected to either achieve at least 95 % recall or maximise F1.
 :::
 
-Fewer false positives (FP) were observed in Mataroni than in Gabaret (@tbl-confusion_matrix), especially with the 95 % recall threshold (2 FP~adj~ in Mataroni and 22 FP in Gabaret). In Gabaret, the maximum F1 threshold-selection method resulted in fewer FP (7) but in one undetected gunshot.
+Fewer false positives (FP) were observed in Mataroni than in Gabaret (@tbl-confusion_matrix), especially with the 95 % recall threshold (2 FP~adj~ in Mataroni and 22 FP in Gabaret).
+In Gabaret, the maximum F1 threshold-selection method resulted in fewer FP (7) but in one undetected gunshot.
 
 ::: {#tbl-confusion_matrix}
 ```{r}
@@ -864,7 +882,9 @@ knitr::kable(
 )
 ```
 
-Classification results of the CNN gunshot identification model, showing true positives (TP), false positives (FP), true negatives (TN) and false negatives (FN). In Mataroni, false positives and true negatives were adjusted ($FP_{adj}$, $TN_{adj}$) for differences in monitoring duration, while Gabaret served as the reference site. CM = classification method.
+Classification results of the CNN gunshot identification model, showing true positives (TP), false positives (FP), true negatives (TN) and false negatives (FN).
+In Mataroni, false positives and true negatives were adjusted ($FP_{adj}$, $TN_{adj}$) for differences in monitoring duration, while Gabaret served as the reference site.
+CM = classification method.
 :::
 
 Besides the controlled gunshots for model validation, `r n_filtered_mataroni + n_filtered_gabaret` additional gunshots were detected (`r n_filtered_mataroni` in Mataroni and `r n_filtered_gabaret` in Gabaret) at confidence scores between 0.99998 and 1, probably from hunting, and were excluded from the evaluation.
@@ -890,15 +910,17 @@ knitr::kable(
   kableExtra::column_spec(1, width = "2.8cm") 
 ```
 
-Number of false positives by type of sound at Mataroni and Gabaret, for each threshold-selection method (95 % = 95 % recall, F1 = maximum F1). At Mataroni, both methods gave the same threshold (1). Forestry includes noises made by forestry engines and by logged trees. One detection caused by the voices of the field team was excluded from Tables 2 and 3.
+Number of false positives by type of sound at Mataroni and Gabaret, for each threshold-selection method (95 % = 95 % recall, F1 = maximum F1).
+At Mataroni, both methods gave the same threshold (1).
+Forestry includes noises made by forestry engines and by logged trees.
+One detection caused by the voices of the field team was excluded from Tables 2 and 3.
 :::
 
-Forestry was the main source of FP in Gabaret and represented the main difference in model performance between the two sites (@tbl-fp_sound). It explained 15 of 22 FP using the 95 % recall method and 4 of 7 using the maximum F1 method, compared with one FP in Mataroni for both methods. Falling branches and trees were the second source of FP in Gabaret.
+Forestry was the main source of FP in Gabaret and represented the main difference in model performance between the two sites (@tbl-fp_sound).
+It explained 15 of 22 FP using the 95 % recall method and 4 of 7 using the maximum F1 method, compared with one FP in Mataroni for both methods.
+Falling branches and trees were the second source of FP in Gabaret.
 
 # Discussion
 
 Short observation time, the false positives will probably increase over observation time.
 This makes it important to select a threshold that also reduces FP so for longer observations, the Maximum F1 score threshold selection method is preferable.
-
-
-
