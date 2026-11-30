@@ -5,6 +5,7 @@ title: "Demo Stylish Article"
 format:
   stylisharticle-pdf:
     keep-tex: true
+    latex-auto-install: false
     header-includes:
       - \definecolor{grey}{RGB}{191, 191, 191}
 
@@ -75,7 +76,8 @@ packages_required <- c(
   "patchwork",
   "cowplot",
   "here",
-  "lubridate"
+  "lubridate",
+  "kableExtra"
 )
 # Already installed?
 packages_installed <- vapply(
@@ -223,7 +225,7 @@ knitr::include_graphics("images/sensor_shooting.png")
 
 
 ## Data treatment
-The acoustic recordings were analysed using a Python-based algorithm originally described by @katsisAutomatedDetectionGunshots2022 Katsis et al. (2022) and adapted by Zer (2026), run in a Docker container (Docker Engine v29.8.0). The algorithm cut the recordings into 4-second intervals with an overlap of 2 seconds each and then transformed them into spectrograms. These were analyzed with a convolutional neural network (CNN) model, trained to detect gunshots by recognizing audio peaks at low bandwidths. The model assigns a confidence score to each detection as it is difficult to differentiate between nature-related noises and gunshots at a low bandwidth. As loud sounds can be detected by several acoustic sensors simultaneously, the algorithm clusters temporally linked detections, resulting in 5759 detections and 1263 clusters with a confidence score higher than 0.5. To keep only one gunshot detection per cluster, we selected the one whose sensor was assigned the highest confidence score.
+The acoustic recordings were analysed using a Python-based algorithm originally described by @katsisAutomatedDetectionGunshots2022 and adapted by Zer (2026), run in a Docker container (Docker Engine v29.8.0). The algorithm cut the recordings into 4-second intervals with an overlap of 2 seconds each and then transformed them into spectrograms. These were analyzed with a convolutional neural network (CNN) model, trained to detect gunshots by recognizing audio peaks at low bandwidths. The model assigns a confidence score to each detection as it is difficult to differentiate between nature-related noises and gunshots at a low bandwidth. As loud sounds can be detected by several acoustic sensors simultaneously, the algorithm clusters temporally linked detections, resulting in 5759 detections and 1263 clusters with a confidence score higher than 0.5. To keep only one gunshot detection per cluster, we selected the one whose sensor was assigned the highest confidence score.
 Within a time window up to 30 seconds before and 59 seconds after the registered gunshot time, we identified real gunshot detections by listening to recordings and checking on their spectrograms using Raven Lite version 2.0.5 (Yang, 2026). This time interval was chosen to account for inaccuracies in timestamping gunshots and sound delay. False positives were confusing sounds identified as forestry, falling branches and trees, and animals. Gunshots that were not fired by us but confirmed by listening to the recordings were filtered out from the dataset as their distance to the acoustic recorders was unknown and our protocol aims to validate gunshot detection in close proximity to acoustic recorders.
 
 
@@ -480,7 +482,7 @@ results_combined <- analyse_combined(combined_data)
 
 # Results
 
-The convolutional neural network (CNN) model detected gunshots at high convidance levels with only one exception in Gabaret, leading to differences by the threshold-selection method in this site (@tbl-threshold_and_F1).
+The convolutional neural network (CNN) model detected gunshots at high confidence levels with only one exception in Gabaret, leading to differences by the threshold-selection method in this site (@tbl-threshold_and_F1).
 
 ```{r}
 #| label: tbl-threshold_and_F1
@@ -569,7 +571,7 @@ knitr::kable(
 )
 ```
 
-The precision and recall of both threshold-selection methods are highlighted in (@fig-Precision_recall_curves).
+The precision and recall of both threshold-selection methods are highlighted in @fig-Precision_recall_curves.
 
 ```{r}
 #| label: fig-Precision_recall_curves
@@ -706,8 +708,7 @@ final_plot <- plot_grid(
 print(final_plot)
 ```
 
-Less false positives (FP) were observed in Mataroni than in Gabaret (@tbl-confusion_matrix), which is especially true for the 95 % recall threshold.
-Using the maximum F1 threshold selection method in Gabaret resulted in less FP but to one undetected gunshot.
+Fewer false positives (FP) were observed in Mataroni than in Gabaret (@tbl-confusion_matrix), especially with the 95% recall threshold (2 FP~adj~ in Mataroni and 22 FP in Gabaret). In Gabaret, the maximum F1 threshold-selection method resulted in fewer FP (7) but in one undetected gunshot.
 
 ```{r}
 #| label: tbl-confusion_matrix
@@ -852,7 +853,31 @@ knitr::kable(
   )
 )
 ```
-In addition to the 16 fired gunshots for model validation, the CNN detected two more gunshots in Gabaret that could be manually verified by listening to the audio recordings.
+
+Besides the controlled gunshots for model validation, `r n_filtered_mataroni + n_filtered_gabaret` additional gunshots were detected (`r n_filtered_mataroni` in Mataroni and `r n_filtered_gabaret` in Gabaret) at confidence scores between 0.99998 and 1, probably from hunting, and were excluded from the evaluation.
+
+```{r}
+#| include: false
+fp_env <- new.env()
+source(here("analyses", "datatreatment_table_FP.R"), local = fp_env)
+```
+
+```{r}
+#| label: tbl-fp_sound
+#| tbl-cap: "Number of false positives by type of sound at Mataroni and Gabaret, for each threshold-selection method (95% = 95% recall, F1 = maximum F1). At Mataroni, both methods gave the same threshold (1). Forestry includes noises made by forestry engines and by logged trees. One detection caused by the voices of the field team was excluded from Tables 2 and 3."
+#| echo: false
+fp_data <- as.data.frame(fp_env$table_fp_gt[["_data"]])
+knitr::kable(
+  fp_data,
+  col.names = c("Sound", "95%", "F1", "95%", "F1"),
+  booktabs = TRUE
+) %>%
+  kableExtra::add_header_above(c(" " = 1, "Mataroni" = 2, "Gabaret" = 2)) %>%
+  kableExtra::row_spec(nrow(fp_data), bold = TRUE) %>%
+  kableExtra::column_spec(1, width = "2.8cm")
+```
+
+Forestry was the main source of FP in Gabaret and represented the main difference in model performance between the two sites (@tbl-fp_sound). It explained 15 of 22 FP using the 95% recall method and 4 of 7 using the maximum F1 method, compared with one FP in Mataroni for both methods. Falling branches and trees were the second source of FP in Gabaret.
 
 # Discussion
 
