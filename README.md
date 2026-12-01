@@ -1,4 +1,4 @@
-Structure of the Github
+Structure of the repository
 -
 - The *analyse* folder contains the scripts for data treatment.
 - The *image* and *index_files* folders contain the figures and tables inserted in the quarto document.
