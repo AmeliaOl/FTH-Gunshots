@@ -4,6 +4,10 @@
 .RData
 .Ruserdata
 
+# Specific files
+convert_csv_to_RData.R
+convert_xlsx_to_RData.R
+
 *.Rproj
 /*figures/
 
@@ -11,8 +15,8 @@
 .DS_Store
 
 # Data
-/*.csv
-/*.xlsx
+*.csv
+*.xlsx
 
 # Output
 /*.html
