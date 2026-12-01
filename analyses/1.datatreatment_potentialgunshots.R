@@ -6,12 +6,33 @@ library(here)       # here()
 library(openxlsx)   # read.xlsx()
 library(data.table) # the way datasets are processed here (different from dplyr)
 
+
 # Import data as data frames
-mataroni_data <- as.data.table(fread(here("data", "raw_data", "SIMULTANEOUS_detections_mataroni.csv")))
-gabaret_data <- as.data.table(fread(here("data", "raw_data", "SIMULTANEOUS_detections_gabaret.csv")))
-gunshots_data <- read.xlsx(here("data", "raw_data", "gunshot_time_location.xlsx"), sheet = 1)
-mataroni_truepositive_data <- read.xlsx(here("data", "raw_data", "SIMULTANEOUS_detections_mataroni.xlsx"), sheet = 1)
-gabaret_truepositive_data <- read.xlsx(here("data", "raw_data", "SIMULTANEOUS_detections_gabaret.xlsx"), sheet = 1)
+mataroni_data <- as.data.table(
+  get(load(here("data", "raw_data",
+                "SIMULTANEOUS_detections_mataroni.RData"),
+           envir = e <- new.env()), envir = e))
+
+gabaret_data <- as.data.table(
+  get(load(here("data", "raw_data",
+                "SIMULTANEOUS_detections_gabaret.RData"),
+           envir = e <- new.env()), envir = e))
+
+gunshots_data <- as.data.table(
+  get(load(here("data", "raw_data",
+                "gunshot_time_location.RData"),
+           envir = e <- new.env()), envir = e))
+
+mataroni_truepositive_data <- as.data.table(
+  get(load(here("data", "raw_data",
+                "SIMULTANEOUS_detections_mataroni_TP.RData"),
+           envir = e <- new.env()), envir = e))
+
+gabaret_truepositive_data <- as.data.table(
+  get(load(here("data", "raw_data",
+                "SIMULTANEOUS_detections_gabaret_TP.RData"),
+           envir = e <- new.env()), envir = e))
+
 
 
 # 1. Prepare data ----
@@ -23,6 +44,21 @@ gabaret_data[, site_gunshot := "gabaret"]
 # Check the time zone
 attributes(gabaret_data$start_datetime)
 attributes(mataroni_data$start_datetime)
+
+
+# Convert character columns to POSIXct
+gabaret_data[, start_datetime := as.POSIXct(
+  start_datetime, format = "%Y-%m-%d %H:%M:%S", tz = "UTC")]
+
+gabaret_data[, end_datetime := as.POSIXct(
+  end_datetime, format = "%Y-%m-%d %H:%M:%S", tz = "UTC")]
+
+mataroni_data[, start_datetime := as.POSIXct(
+  start_datetime, format = "%Y-%m-%d %H:%M:%S", tz = "UTC")]
+
+mataroni_data[, end_datetime := as.POSIXct(
+  end_datetime, format = "%Y-%m-%d %H:%M:%S", tz = "UTC")]
+
 
 # Correct the time zone
 gabaret_data[, start_datetime := as.POSIXct(format(start_datetime, "%Y-%m-%d %H:%M:%S", tz = "UTC"),
@@ -62,7 +98,7 @@ truepositive_data <- rbindlist(list(mataroni_truepositive_data_simplified,
 
 # Convert date and time
 gunshots_data[, date_gunshot := as.Date(date_gunshot, origin = "1899-12-30")]
-gunshots_data[, time_gunshot := as.ITime(time_gunshot * 86400)]
+gunshots_data[, time_gunshot := as.ITime(format(time_gunshot, "%H:%M:%S"))]
 
 # Correct an hour exact time
 gunshots_data[time_gunshot == as.ITime("12:21:59"), time_gunshot := as.ITime("12:22:00")]
@@ -135,5 +171,8 @@ data <- merge(data, truepositive_data[, .(best_index, true_positive, detected_so
 
 
 # 3. Export data ----
-fwrite(data, here("data", "derived_data", "data_potentialgunshots.csv"), na = "NA")
-fwrite(gunshots_data, here("data", "derived_data", "gunshots_data.csv"), na = "NA")
+save(data, file = here("data", "derived_data",
+                       "data_potentialgunshots.RData"))
+
+save(gunshots_data, file = here("data", "derived_data",
+                                "gunshots_data.RData"))
