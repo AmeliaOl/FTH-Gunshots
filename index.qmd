@@ -221,14 +221,14 @@ Each gunshot was fired at a random location between two sensors (@fig-map), most
 The time and GPS coordinates of each shot were recorded.
 Since gunshots can be detected up to 1.2 km away in forest (Astaras et al., 2020), each one could be detected by at least two sensors.
 
-::: {#fig-map}
+::: {#fig-map fig-pos="t"}
 ![](images/map.jpg){width=8cm}
 
 Location of the two study sites in French Guiana, showing acoustic sensors and controlled gunshot locations at Mataroni and Gabaret.
 Forestry tracks: ONF; national roads and municipalities: IGN BD TOPO. Basemap: Sentinel-2 cloudless (https://s2maps.eu) by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2020).
 :::
 
-::: {#fig-sensor_shooting}
+::: {#fig-sensor_shooting fig-pos="t"}
 ![](images/sensor_shooting.png){width=8cm}
 
 Acoustic sensor (Song Meter Mini 2) protected by half a plastic bottle (a).
