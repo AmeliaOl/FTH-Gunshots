@@ -6,10 +6,13 @@
 
 *.Rproj
 /*figures/
-/*data/
 
 # Mac OS
 .DS_Store
+
+# Data
+/*.csv
+/*.xlsx
 
 # Output
 /*.html
