@@ -70,7 +70,6 @@
 
 
 \usepackage{longtable,booktabs,array}
-\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
@@ -132,12 +131,15 @@
 \newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
 
 \ifLuaTeX
-\usepackage[bidi=basic,shorthands=off]{babel}
+\usepackage[bidi=basic]{babel}
 \else
-\usepackage[bidi=default,shorthands=off]{babel}
+\usepackage[bidi=default]{babel}
 \fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
 \ifLuaTeX
-  \usepackage{selnolig} % disable illegal ligatures
+  \usepackage[english]{selnolig} % disable illegal ligatures
 \fi
 
 
@@ -346,7 +348,7 @@
     }
     \affiliation{%
       \textsuperscript{3}%
-      APT-BioGET%
+      Université de Montpellier%
       %
       %
       %
@@ -398,18 +400,18 @@ and Peres 2021) and thereby plant populations, changing the composition
 and functional diversity of plant communities (Rogers et al. 2021).
 Those impacts result from direct and indirect cascading effects (Effiom
 et al. 2013; Gardner et al. 2019; Kurten 2013) affecting seedling
-recruitment (Kurten 2013) and forest biomass (Poulsen et al. 2013).
-Hunting regulation is a way to ensure sustainable forest stand
+recruitment (Kurten 2013) and forest biomass (Poulsen, Clark, and Palmer
+2013). Hunting regulation is a way to ensure sustainable forest stand
 management and the continuity of timber production as a crucial
 ecosystem service(Gupta et al. 2026). However, little is known on the
 state of wildlife population densities and hunting practices that are
 difficult to monitor in French Guiana, with few recent studies tackling
 the issue (Richard-Hansen et al. 2019; Vaessen 2024). Although hunting
 activity seems to be concentrated in areas opened by roads and forestry
-logging tracks (De Thoisy et al. 2005; Romero-Muñoz et al. 2020), these
-areas are very large, limiting the coverage of ranger patrols and field
-surveys. Furthermore, methods directly relying on hunters
-(i.e.~interviews or harvest declarations) are prone to bias as
+logging tracks (De Thoisy, Renoux, and Julliot 2005; Romero-Muñoz et al.
+2020), these areas are very large, limiting the coverage of ranger
+patrols and field surveys. Furthermore, methods directly relying on
+hunters (i.e.~interviews or harvest declarations) are prone to bias as
 respondents may be reluctant to report illegal activities (Jones et al.
 2020). As a result, the spatial and temporal distribution of hunting
 activity is still poorly documented in the territory. Recently, passive
@@ -423,7 +425,7 @@ Automated detection models, using for instance convolutional neural
 networks (CNNs) (Dhar 2026; Nieto-Mora et al. 2023), can detect acoustic
 peaks and assign confidence scores based on the likelihood that the
 acoustic signal was caused by a gunshot. Selecting a precise threshold
-on the confidence score above which the detection should be considered
+on the confidence score above which the observation should be considered
 as gunshot is tricky, as it represents a tradeoff between maximising
 both recall and precision (Katsis et al. 2022) and depends on the local
 acoustic environment. While acoustic detection of gunshots through CNNs
@@ -436,13 +438,13 @@ interfere with the detection of the gunshots by the model, therefore
 decreasing its precision (Katsis et al. 2022).
 
 In this study, we assess whether active forestry affects gunshot
-detection by the CNN model developed by (Katsis et al. 2022) when
+detection by the CNN model developed by Katsis et al. (2022) when
 applied to logged sites in a similar tropical rainforest context in
 French Guiana. We hypothesise that (a) the model will perform as in
 Katsis et al. (2022) in our not-actively logged site as it is similar to
 the one on which their model was trained, but that it will perform less
-well, in our actively logged site {[}Katsis et al. (2022); @???{]}
-(Katsis et al., 2022, Best et al., 2021). We also hypothesize that (b)
+well in our actively logged site {[}Katsis et al. (2022); @???{]}
+(Katsis et al., 2022, Best et al., 2021). We also hypothesise that (b)
 false positive rates will be higher in the actively logged site as
 forestry-related sounds, absent from the original dataset, could be
 misclassified as gunshots. This study aims to determine the
@@ -466,34 +468,35 @@ This study was conducted at two sites in the Régina--Saint-Georges
 forest in September 2026. The first site, Mataroni, is located in the
 main timber supply area of French Guiana, while the second site,
 Gabaret, belongs to the recently opened RN2--Saint-Georges logging area
-(ONF, 2022; Figure~\ref{fig-map}). Forestry engines were operating near
+(ONF 2022) (Figure~\ref{fig-map}). Forestry engines were operating near
 the Gabaret sensors during the study period, but not at Mataroni.
 
 \subsection{Protocol}\label{protocol}
 
-Fifteen Song Meter Mini 2 recorders (Wildlife Acoustics), autonomous
-dual-microphone sensors, were deployed per site, with a total recording
-duration across all recorders of 421.58 h at Mataroni and 354.53 h at
-Gabaret. Each sensor was configured for continuous 24-hour recording in
-WAV format at a sampling rate of 24 kHz. Microphone gain was set to 18
-dB, with a 200 Hz high-pass filter to reduce wind and low-frequency
-background noise while preserving gunshots, whose peak frequencies range
-from 370 to 1,642 Hz (Hedley et al., 2022). The sensors were placed
-along the tracks in 1 km-radius intervals (Figure~\ref{fig-map}), as
-hunting is concentrated along logging tracks (de Thoisy et al., 2005).
-Each sensor was attached to a tree about 50 m from the track and 2 m
-above the ground, on the upslope side of the track. Sensors were
-oriented toward the track, as microphones are biased toward the
-direction they face (Shaw et al., 2022). They were protected from rain
-by half a plastic bottle (Figure~\ref{fig-sensor_shooting} a). Finally,
-the GPS coordinates of the sensors were recorded. Once all the sensors
-were installed, 32 controlled 12-gauge gunshots were fired over 48 h, 16
-per site (Figure~\ref{fig-sensor_shooting} b). Each gunshot was fired at
-a random location between two sensors (Figure~\ref{fig-map}), mostly
-during the day (a few at night in Mataroni). The time and GPS
-coordinates of each shot were recorded. Since gunshots can be detected
-up to 1.2 km away in forest (Astaras et al., 2020), each one could be
-detected by at least two sensors.
+Fifteen autonomous dual-microphone sensors - Song Meter Mini 2 (Wildlife
+Acoustics) - were deployed per site, with a total recording time across
+all recorders of 421.58 h at Mataroni and 354.53 h at Gabaret. Each
+sensor was configured for continuous 24-hour recording in WAV format at
+a sampling rate of 24 kHz. Microphone gain was set to 18 dB, with a 200
+Hz high-pass filter to reduce wind and low-frequency background noise
+while preserving gunshots, whose peak frequencies range from 370 to
+1,642 Hz (Hedley et al. 2022).\\
+As hunting is concentrated along logging tracks (De Thoisy, Renoux, and
+Julliot 2005), the sensors were placed along the tracks in 1 km radius
+intervals (Figure~\ref{fig-map}). Each sensor was attached to a tree
+about 50 m from the track and 2 m above the ground, on the upslope side
+of the track. Sensors were oriented toward the track, as microphones are
+biased toward the direction they face (Shaw, Müller, and
+Scherer-Lorenzen 2022). They were protected from rain by half a plastic
+bottle (Figure~\ref{fig-sensor_shooting} a). Finally, the GPS
+coordinates of the sensors were recorded.\\
+Once all the sensors were installed, 32 controlled 12-gauge gunshots
+were fired over 48 h, 16 per site (Figure~\ref{fig-sensor_shooting} b).
+Each gunshot was fired at a random location between two sensors
+(Figure~\ref{fig-map}). The time and GPS coordinates of each shot were
+recorded. Since gunshots can be detected up to 1.2 km away in forest
+(Astaras et al. 2020), each one could be detected by at least two
+sensors.
 
 \begin{figure}[t]
 
@@ -508,7 +511,8 @@ Guiana, showing acoustic sensors and controlled gunshot locations at
 Mataroni and Gabaret. Forestry tracks: ONF; national roads and
 municipalities: IGN BD TOPO. Basemap: Sentinel-2 cloudless
 (https://s2maps.eu) by EOX IT Services GmbH (contains modified
-Copernicus Sentinel data 2020).}
+Copernicus Sentinel data 2020). Mapping was made using QGIS Geographic
+Information System (version 4.2.2) (Q. D. Team 2026).}
 
 \end{figure}%
 
@@ -520,9 +524,9 @@ Copernicus Sentinel data 2020).}
 
 }
 
-\caption{\label{fig-sensor_shooting}Acoustic sensor (Song Meter Mini 2)
-protected by half a plastic bottle (a). Controlled 12-gauge gunshot
-fired from a forest track during the field experiment (b).}
+\caption{\label{fig-sensor_shooting}a) Acoustic sensor (Song Meter Mini
+2) protected by half a plastic bottle. b) Controlled 12-gauge gunshot
+fired from a forest track during the field experiment.}
 
 \end{figure}%
 
@@ -530,64 +534,65 @@ fired from a forest track during the field experiment (b).}
 
 The acoustic recordings were analysed using a Python-based algorithm
 originally described by Katsis et al. (2022) and adapted by Zer (2026),
-run in a Docker container (Docker Engine v29.8.0). The algorithm cut the
-recordings into 4-second intervals with an overlap of 2 seconds each and
-then transformed them into spectrograms. These were analyzed with a
-convolutional neural network (CNN) model, trained to detect gunshots by
-recognizing audio peaks at low bandwidths. The model assigns a
-confidence score to each detection as it is difficult to differentiate
-between nature-related noises and gunshots at a low bandwidth. As loud
-sounds can be detected by several acoustic sensors simultaneously, the
-algorithm clusters temporally linked detections, resulting in 5759
-detections and 1263 clusters with a confidence score higher than 0.5. To
-keep only one gunshot detection per cluster, we selected the one whose
-sensor was assigned the highest confidence score. Within a time window
-up to 30 seconds before and 59 seconds after the registered gunshot
-time, we identified real gunshot detections by listening to recordings
-and checking on their spectrograms using Raven Lite version 2.0.5 (Yang,
-2026). This time interval was chosen to account for inaccuracies in
-timestamping gunshots and sound delay. False positives were confusing
-sounds identified as forestry, falling branches and trees, and animals.
-Gunshots that were not fired by us but confirmed by listening to the
-recordings were filtered out from the dataset as their distance to the
-acoustic recorders was unknown and our protocol aims to validate gunshot
-detection in close proximity to acoustic recorders.
+run in a Docker container (Docker Engine version 29.8.0). The algorithm
+cut the recordings into 4-second intervals with an overlap of 2 seconds
+each and then transformed them into spectrograms. These were analyzed
+with a convolutional neural network (CNN) model, trained to detect
+gunshots by recognizing audio peaks at low bandwidths. The model assigns
+a confidence score to each observation as it is difficult to
+differentiate between nature-related noises and gunshots at a low
+bandwidth. As loud sounds can be detected by several acoustic sensors
+simultaneously, the algorithm clusters temporally linked observations,
+resulting in 5759 observations and 1263 clusters with a confidence score
+higher than 0.5. To keep only one observation per cluster, we selected
+the one whose sensor was assigned the highest confidence score. Within a
+time window up to 30 seconds before and 59 seconds after the registered
+gunshot time, we identified real gunshot detections by listening to
+recordings and checking on their spectrograms using Raven Lite
+{[}version 2.0.5; Yang (2026){]}. This time interval was chosen to
+account for inaccuracies in timestamping gunshots and sound delay. False
+positives were classified as forestry, falling branches and trees, and
+animals. Forestry includes noises made by forestry engines and logged
+trees that are distinct from natural falls of branches and trees.
 
 \subsection{Data analysis}\label{data-analysis}
 
 We analysed the data combined for both study sites to analyse if the
 protocol works well in a sustainable forested area and separately for
 Mataroni and Gabaret to analyse differences based on active forestation.
-For each confidence score, we calculated the model's precision:
-\[Precision= \frac{TP}{TP+FP}\] with TP = true positive and FP = false
-positive, and recall: \[Recall = \frac{TP}{TP + FN}\] with FN = false
-negative, and plotted the output in a precision-recall plot. As Mataroni
-and Gabaret had different total observation times and both FP and TN
-(true negative) increase with observation time, we adjusted them by
-time: \[FP_{adj}=\frac{FP}{T}*T_{ref}\]
-\[TN_{adj}=\frac{TN}{T}*T_{ref}\] With T = observation time at given
-sample site and \(T_{ref}\) = observation time at Gabaret and an
-adjusted precision for Mataroni:
-\[Precision_{adj}= \frac{TP}{TP+FP_{adj}}\]
+For each confidence score, we calculated the models precision:
+\[Precision= \frac{TP}{TP+FP}\] where TP = true positive and FP = false
+positive, and recall: \[Recall = \frac{TP}{TP + FN}\] where FN = false
+negative, and plotted the output in a Precision-Recall Curve (PRC). A
+PRC was chosen instead of the commonly applied Receiver Operation
+Characteristic (ROC) plot due to its robustness to highly imbalance data
+with far more negative than positive observations (Saito and Rehmsmeier
+2015). As Mataroni and Gabaret had different total observation times and
+both FP and TN (true negative) increase with observation time, we
+adjusted them by time: \[FP_{adj}=\frac{FP}{T}*T_{ref}\]
+\[TN_{adj}=\frac{TN}{T}*T_{ref}\] Where T = observation time at given
+sample site and Tref. = observation time at Gabaret and an adjusted
+precision for Mataroni: \[Precision_{adj}= \frac{TP}{TP+FP_{adj}}\]
 
 Based on these values, two methods were used to identify a threshold
-above which a detection should be considered as gunshot. First, the
-threshold was set for the recall to be at a minimum of 95 \%, to
-maximise gunshot detection at the cost of precision. Second, the
-threshold was selected to maximise the F1 score, which accounts for a
-balance between recall and precision.
+above which an observation should be considered as gunshot. First, the
+threshold was set for the recall to be at a minimum of 95\%, to maximise
+their detection at the cost of precision. Second, the threshold was
+selected to maximise the F1 score, which accounts for a balance between
+recall and precision.
 \[F1 = 2\times\frac{Precision*Recall}{Precision+Recall}\] and
 observation time-adjusted F1 score for Mataroni:
 \[F1_{adj}=2\times\frac{Precision_{adj}*Recall}{Precision_{adj}+Recall}\]
 
 Using the identified thresholds, confusion matrices were calculated to
 represent the proportions of TP, FP, TN and FN for the two methods,
-using \(FP_{adj}\) and \(TN_{adj}\) for Mataroni.
-
-Finally, the sounds causing FP were detailed for each site and method.
-
-All analyses were conducted using R programming language (version 4.6.0)
-(R Core Team 2026).
+using \(FP_{adj}\) and \(TN_{adj}\) for Mataroni.\\
+Finally, the sounds causing FP were detailed for each site and method.\\
+Figures were plotted with the ggplot2 package (version 4.0.4) (Wickham
+et al. 2007) and cowplot package (version 1.2.0) (Wilke 2015). Tables
+were plotted with the kableExtra package (version 1.4.1) (Zhu et al.
+2017). All analyses were conducted using R programming language (version
+4.6.2) (R. C. Team 2026).
 
 \scriptsize
 
@@ -604,10 +609,9 @@ difference in Gabaret (Table~\ref{tbl-threshold-and-f1}).
 \begin{table}
 
 \caption{\label{tbl-threshold-and-f1}Selected thresholds and F1 scores
-to either achieve a recall of at least 95 \% or maximise F1. In
-Mataroni, F1 scores were adjusted for differences in monitoring
-duration, while Gabaret served as the reference site. CM =
-classification method.}
+to either achieve a recall of at least 95\% or maximise F1. In Mataroni,
+F1 scores were adjusted for differences in monitoring duration, while
+Gabaret served as the reference site. CM = classification method.}
 
 \centering{
 
@@ -617,11 +621,11 @@ classification method.}
 \toprule
 Site & CM & Threshold & F1\\
 \midrule
-Combined & 95 \% recall & 1.00000 & 0.861\\
+Combined & 95\% recall & 1.00000 & 0.861\\
 Combined & F1 & 1.00000 & 0.861\\
-Mataroni & 95 \% recall & 1.00000 & 0.950\\
+Mataroni & 95\% recall & 1.00000 & 0.950\\
 Mataroni & F1\_adj & 1.00000 & 0.950\\
-Gabaret & 95 \% recall & 0.99996 & 0.593\\
+Gabaret & 95\% recall & 0.99996 & 0.593\\
 Gabaret & F1\_adj & 1.00000 & 0.789\\
 \bottomrule
 \end{tabular}
@@ -656,13 +660,13 @@ of the CNN model on gunshot observations in A) both sites combined, B)
 Mataroni and C) Gabaret. In Mataroni, precision and F1 calculation were
 adjusted for differences in monitoring duration, while Gabaret served as
 the reference site. Thresholds were selected to either achieve at least
-95 \% recall or maximise F1.}
+95\% recall or maximise F1.}
 
 \end{figure}%
 
 For both methods of threshold selection, fewer FP were observed in
 Mataroni than in Gabaret (Table~\ref{tbl-confusion_matrix}), especially
-considering the 95 \% recall method classifying 2 FP for Mataroni and 22
+considering the 95\% recall method classifying 2 FP for Mataroni and 22
 for Gabaret. Using the maximum \(F1_{adj}\) method in Gabaret resulted
 in 15 fewer \(FP_{adj}\) while adding one FN.
 
@@ -683,11 +687,11 @@ while Gabaret served as the reference site. CM = classification method.}
 \toprule
 Site & CM & TP & FP & TN & FN\\
 \midrule
-Combined & 95 \% recall & 31 & 9 & 1215 & 1\\
+Combined & 95\% recall & 31 & 9 & 1215 & 1\\
 Combined & F1 & 31 & 9 & 1215 & 1\\
-Mataroni & 95 \% recall & 16 & 2 & 661 & 0\\
+Mataroni & 95\% recall & 16 & 2 & 661 & 0\\
 Mataroni & F1\_adj & 16 & 2 & 661 & 0\\
-Gabaret & 95 \% recall & 16 & 22 & 414 & 0\\
+Gabaret & 95\% recall & 16 & 22 & 414 & 0\\
 Gabaret & F1\_adj & 15 & 7 & 429 & 1\\
 \bottomrule
 \end{tabular}
@@ -706,10 +710,11 @@ from the evaluation.
 \begin{table}
 
 \caption{\label{tbl-fp_sound}Number of false positives by type of sound
-at Mataroni and Gabaret, for each threshold-selection method (95 \% = 95
-\% recall, F1 = maximum F1). At Mataroni, both methods gave the same
+at Mataroni and Gabaret, for each threshold-selection method (95\% =
+95\% recall, F1 = maximum F1). At Mataroni, both methods gave the same
 threshold (1). Forestry includes noises made by forestry engines and by
-logged trees. One detection caused by the voices of the field team was
+logged trees while the falling branches and trees category refers to
+natural falls. One detection caused by the voices of the field team was
 excluded from Tables 2 and 3.}
 
 \centering{
@@ -720,10 +725,10 @@ excluded from Tables 2 and 3.}
 \toprule
 \multicolumn{1}{c}{ } & \multicolumn{2}{c}{Mataroni} & \multicolumn{2}{c}{Gabaret} \\
 \cmidrule(l{3pt}r{3pt}){2-3} \cmidrule(l{3pt}r{3pt}){4-5}
-Sound & 95 \% & F1 & 95 \% & F1\\
+Sound & 95\% & F1 & 95\% & F1\\
 \midrule
-Forestry & 1 & 1 & 15 & 4\\
-Falling branches and trees & 0 & 0 & 4 & 2\\
+Forestry & 1 & 1 & 16 & 5\\
+Falling branches and trees & 0 & 0 & 3 & 1\\
 Animals & 0 & 0 & 1 & 1\\
 Unidentified & 1 & 1 & 2 & 0\\
 \textbf{Total false positives} & \textbf{2} & \textbf{2} & \textbf{22} & \textbf{7}\\
@@ -738,8 +743,8 @@ Unidentified & 1 & 1 & 2 & 0\\
 
 Forestry was the main source of FP in Gabaret and represented the main
 difference in model performance between the two sites
-(Table~\ref{tbl-fp_sound}). It explained 15 of 22 FP using the 95 \%
-recall method and 4 of 7 using the maximum F1 method, compared with one
+(Table~\ref{tbl-fp_sound}). It explained 16 of 22 FP using the 95\%
+recall method and 5 of 7 using the maximum F1 method, compared with one
 FP in Mataroni for both methods. Falling branches and trees were the
 second source of FP in Gabaret.
 
@@ -753,8 +758,8 @@ threshold selection method is preferable.
 \section*{References}\label{bibliography}
 \addcontentsline{toc}{section}{References}
 
-\protect\phantomsection\label{refs}
-\begin{CSLReferences}{1}{1}
+\phantomsection\label{refs}
+\begin{CSLReferences}{1}{0}
 \bibitem[\citeproctext]{ref-astarasPassiveAcousticMonitoring2017}
 Astaras, Christos, Joshua M Linder, Peter Wrege, Robinson Diotoh Orume,
 and David W Macdonald. 2017. {`Passive Acoustic Monitoring as a Law
@@ -795,8 +800,8 @@ J. B. Isaac, and Ben Collen. 2014. {`Defaunation in the
 \bibitem[\citeproctext]{ref-dobbinsIntegratedApproachMeasure2020}
 Dobbins, Michael, Rahel Sollmann, Scot Menke, Angelica Almeyda Zambrano,
 and Eben Broadbent. 2020. {`An Integrated Approach to Measure Hunting
-Intensity and Assess Its Impacts on Mammal Populations'}. \emph{Journal
-of Applied Ecology} 57 (11): 2100--2111.
+Intensity and Assess Its Impacts on Mammal Populations'}. Edited by
+Sharif Mukul. \emph{Journal of Applied Ecology} 57 (11): 2100--2111.
 \url{https://doi.org/10.1111/1365-2664.13750}.
 
 \bibitem[\citeproctext]{ref-effiomBushmeatHuntingChanges2013}
@@ -814,10 +819,11 @@ Defaunation on Natural Forest Regeneration in a Global Meta-Analysis'}.
 \url{https://doi.org/10.1038/s41467-019-12539-1}.
 
 \bibitem[\citeproctext]{ref-guptaForestResourcesSustainable2026}
-Gupta, Garima, Rakesh Kumar, Kaushal Singh, et al. 2026. {`Forest
-Resources: {Sustainable} Exploitation and Management'}. In
-\emph{Advanced {Geospatial} and {Ground Based Techniques} in {Forest
-Monitoring}}. Elsevier.
+Gupta, Garima, Rakesh Kumar, Kaushal Singh, Vikas Rawat, Pankaj Lavania,
+Preeti Kumari, Meenu Rani, Manmohan Dobriyal, Manish Srivastav, and
+Pavan Kumar. 2026. {`Forest Resources: {Sustainable} Exploitation and
+Management'}. In \emph{Advanced {Geospatial} and {Ground Based
+Techniques} in {Forest Monitoring}}, 85--109. Elsevier.
 \url{https://doi.org/10.1016/B978-0-443-18949-4.00003-8}.
 
 \bibitem[\citeproctext]{ref-hammondCompilationKnownGuianan1996}
@@ -827,6 +833,12 @@ the Significance of Their Dispersal Mode, Seed Size and Taxonomic
 Affinity to Tropical Rain Forest Management'}. \emph{Forest Ecology and
 Management} 83 (1-2): 99--116.
 \url{https://doi.org/10.1016/0378-1127(95)03680-6}.
+
+\bibitem[\citeproctext]{ref-hedleyAcousticDetectionGunshots2022}
+Hedley, Richard W., Brian Joubert, Harsimran K. Bains, and Erin M.
+Bayne. 2022. {`Acoustic Detection of Gunshots to Improve Measurement and
+Mapping of Hunting Activity'}. \emph{Wildlife Society Bulletin} 46 (5):
+e1370. \url{https://doi.org/10.1002/wsb.1370}.
 
 \bibitem[\citeproctext]{ref-hovenWoodySeedlingCommunity2022}
 Hoven, Brian M., Kathleen S. Knight, Valerie E. Peters, and David L.
@@ -839,7 +851,7 @@ Site Wetness'}. \emph{Forest Ecology and Management} 523 (November):
 Jansen, Patrick A., and Pieter A. Zuidema. 2001. {`3. {Logging}, Seed
 Dispersal by Vertebrates, and Natural Regeneration of Tropical Timber
 Trees'}. In \emph{The {Cutting Edge}}, edited by Robert A. Fimbel, John
-Robinson, and Alejandro Grajal. Columbia University Press.
+Robinson, and Alejandro Grajal, 35--60. Columbia University Press.
 \url{https://doi.org/10.7312/fimb11454-006}.
 
 \bibitem[\citeproctext]{ref-jonesConsequencesSurveyMethod2020}
@@ -849,8 +861,9 @@ Estimating Hunters' Harvest Rates'}. \emph{Conservation Science and
 Practice} 2 (12): e315. \url{https://doi.org/10.1111/csp2.315}.
 
 \bibitem[\citeproctext]{ref-katsisAutomatedDetectionGunshots2022}
-Katsis, Lydia K. D., Andrew P. Hill, Evelyn Piña-Covarrubias, et al.
-2022. {`Automated Detection of Gunshots in Tropical Forests Using
+Katsis, Lydia K. D., Andrew P. Hill, Evelyn Piña-Covarrubias, Peter
+Prince, Alex Rogers, C. Patrick Doncaster, and Jake L. Snaddon. 2022.
+{`Automated Detection of Gunshots in Tropical Forests Using
 Convolutional Neural Networks'}. \emph{Ecological Indicators} 141
 (August): 109128. \url{https://doi.org/10.1016/j.ecolind.2022.109128}.
 
@@ -866,10 +879,18 @@ of Machine Learning Methods Applied to Ecoacoustics and Soundscape
 Monitoring'}. \emph{Heliyon} 9 (10): e20275.
 \url{https://doi.org/10.1016/j.heliyon.2023.e20275}.
 
+\bibitem[\citeproctext]{ref-onfProgrammeRegionalMise2022}
+ONF. 2022. {`{Programme régional de mise en valeur forestière pour la
+Guyane 2022--2026}'}. \{Programme
+r\textbackslash\textquotesingle egional de mise en valeur
+foresti\textbackslash`ere\}. Cayenne: Office National des Forêts,
+Direction territoriale de Guyane.
+
 \bibitem[\citeproctext]{ref-pardoPredictingPoachingHotspots2022}
-Pardo, Julia Martínez, Paula Cruz, Sergio Moya, et al. 2022.
-{`Predicting Poaching Hotspots in the Largest Remnant of the {Atlantic}
-Forest by Combining Passive Acoustic Monitoring and Occupancy Models'}.
+Pardo, Julia Martínez, Paula Cruz, Sergio Moya, Esteban Pizzio, Fernando
+Foletto, Facundo Robino, Jesica Aquino, et al. 2022. {`Predicting
+Poaching Hotspots in the Largest Remnant of the {Atlantic} Forest by
+Combining Passive Acoustic Monitoring and Occupancy Models'}.
 \emph{Biological Conservation} 272 (August): 109600.
 \url{https://doi.org/10.1016/j.biocon.2022.109600}.
 
@@ -881,9 +902,10 @@ Conservation} 163 (July): 122--30.
 \url{https://doi.org/10.1016/j.biocon.2013.03.021}.
 
 \bibitem[\citeproctext]{ref-richard-hansenHuntingFrenchGuiana2019}
-Richard-Hansen, Cecile, Damien Davy, Guillaume Longin, et al. 2019.
-{`Hunting in {French Guiana} Across Time, Space and Livelihoods'}.
-\emph{Frontiers in Ecology and Evolution} 7 (August): 289.
+Richard-Hansen, Cecile, Damien Davy, Guillaume Longin, Laurent Gaillard,
+François Renoux, Pierre Grenand, and Raphaëlle Rinaldo. 2019. {`Hunting
+in {French Guiana} Across Time, Space and Livelihoods'}. \emph{Frontiers
+in Ecology and Evolution} 7 (August): 289.
 \url{https://doi.org/10.3389/fevo.2019.00289}.
 
 \bibitem[\citeproctext]{ref-rogersCascadingImpactsSeed2021}
@@ -894,10 +916,18 @@ Systematics} 52 (1): 641--66.
 \url{https://doi.org/10.1146/annurev-ecolsys-012221-111742}.
 
 \bibitem[\citeproctext]{ref-romero-munozIncreasingSynergisticEffects2020}
-Romero-Muñoz, Alfredo, Ana Benítez-López, Damaris Zurell, et al. 2020.
+Romero-Muñoz, Alfredo, Ana Benítez-López, Damaris Zurell, Matthias
+Baumann, Micaela Camino, Julieta Decarre, Hugo Castillo, et al. 2020.
 {`Increasing Synergistic Effects of Habitat Destruction and Hunting on
 Mammals over Three Decades in the {Gran Chaco}'}. \emph{Ecography} 43
 (7): 954--66. \url{https://doi.org/10.1111/ecog.05053}.
+
+\bibitem[\citeproctext]{ref-saitoPrecisionRecallPlotMore2015}
+Saito, Takaya, and Marc Rehmsmeier. 2015. {`The {Precision-Recall Plot
+Is More Informative} Than the {ROC Plot When Evaluating Binary
+Classifiers} on {Imbalanced Datasets}'}. Edited by Guy Brock. \emph{PLOS
+ONE} 10 (3): e0118432.
+\url{https://doi.org/10.1371/journal.pone.0118432}.
 
 \bibitem[\citeproctext]{ref-scabinHuntingPressureModulates2021}
 Scabin, Andressa B., and Carlos A. Peres. 2021. {`Hunting Pressure
@@ -905,6 +935,20 @@ Modulates the Composition and Size Structure of Terrestrial and Arboreal
 Vertebrates in {Amazonian} Forests'}. \emph{Biodiversity and
 Conservation} 30 (12): 3613--32.
 \url{https://doi.org/10.1007/s10531-021-02266-9}.
+
+\bibitem[\citeproctext]{ref-shawSlopeDoesNot2022}
+Shaw, Taylor, Sandra Müller, and Michael Scherer-Lorenzen. 2022. {`Slope
+Does Not Affect Autonomous Recorder Detection Shape: {Considerations}
+for Acoustic Monitoring in Forested Landscapes'}. \emph{Bioacoustics} 31
+(3): 261--82. \url{https://doi.org/10.1080/09524622.2021.1925590}.
+
+\bibitem[\citeproctext]{ref-qgisdevelopmentteamQGISGeographicInformation2026}
+Team, QGIS Development. 2026. {`{QGIS Geographic Information System}'}.
+\url{https://doi.org/10.5281/zenodo.22144220}.
+
+\bibitem[\citeproctext]{ref-rcoreteamLanguageEnvironmentStatistical2026}
+Team, R Core. 2026. {`R: {A} Language and Environment for Statistical
+Computing'}. Vienna, Austria: R Foundation for Statistical Computing.
 
 \bibitem[\citeproctext]{ref-vaessenImpactsHuntingTree2024}
 Vaessen, Rens Willem. 2024. {`Impacts of Hunting on Tree and Vertebrate
@@ -916,6 +960,35 @@ Weisberg, Peter J., and Harald Bugmann. 2003. {`Forest Dynamics and
 Ungulate Herbivory: {From} Leaf to Landscape'}. \emph{Forest Ecology and
 Management} 181 (1-2): 1--12.
 \url{https://doi.org/10.1016/S0378-1127(03)00123-3}.
+
+\bibitem[\citeproctext]{ref-wickhamGgplot2CreateElegant2007}
+Wickham, Hadley, Winston Chang, Lionel Henry, Thomas Lin Pedersen,
+Kohske Takahashi, Claus Wilke, Kara Woo, Hiroaki Yutani, Dewey
+Dunnington, and Teun Van Den Brand. 2007. {`Ggplot2: {Create} Elegant
+Data Visualisations Using the Grammar of Graphics'}. Comprehensive R
+Archive Network. \url{https://doi.org/10.32614/CRAN.package.ggplot2}.
+
+\bibitem[\citeproctext]{ref-wilkeCowplotStreamlinedPlot2015}
+Wilke, Claus O. 2015. {`Cowplot: {Streamlined} Plot Theme and Plot
+Annotations for 'Ggplot2''}. Comprehensive R Archive Network.
+\url{https://doi.org/10.32614/CRAN.package.cowplot}.
+
+\bibitem[\citeproctext]{ref-yangCornellLabOrnithology2026}
+Yang, K. Lisa. 2026. {`Cornell {Lab} of {Ornithology} -- {Cornell
+University} -- {Interactive Sound Analysis Software}'}. Cornell
+University.
+
+\bibitem[\citeproctext]{ref-Onfg_gunshot_classifierREADMEmdMain}
+Zer, Paul. 2026. {`Onfg\_gunshot\_classifier/{README}.md at Main
+{\(\cdot\)} {PaulZer}/Onfg\_gunshot\_classifier'}.
+https://github.com/PaulZer/onfg\_gunshot\_classifier/blob/main/README.md.
+
+\bibitem[\citeproctext]{ref-zhuKableExtraConstructComplex2017}
+Zhu, Hao, Thomas Travison, Timothy Tsai, Will Beasley, Yihui Xie,
+GuangChuang Yu, Stéphane Laurent, et al. 2017. {`{kableExtra}:
+{Construct} Complex Table with 'Kable' and Pipe Syntax'}. Comprehensive
+R Archive Network.
+\url{https://doi.org/10.32614/CRAN.package.kableExtra}.
 
 \end{CSLReferences}
 

@@ -67,6 +67,7 @@ packages_required <- c(
   # R tools, do not modify
   "knitr",   # to run the code chunks
   "formatR", # if tidy = TRUE below
+  "data.table",
   "tidyverse", 
   "gt",
   "ggplot2",
@@ -147,7 +148,7 @@ Hunting regulation is a way to ensure sustainable forest stand management and th
 Recently, passive acoustic monitoring (PAM) has emerged as a promising approach to detect gunshots continuously over large areas [@dobbinsIntegratedApproachMeasure2020] and can be used to quantify hunting intensity and its spatio-temporal patterns [@astarasPassiveAcousticMonitoring2017; @astarasBootsGroundRole2020; @pardoPredictingPoachingHotspots2022]. However, PAM generates very large volumes of data in which gunshots are rare events, and manual checking of individual audio files is extremely time consuming. Automated detection models, using for instance convolutional neural networks (CNNs) [@dharFightingPoachingHighPrecision2026; @nieto-moraSystematicReviewMachine2023], can detect acoustic peaks and assign confidence scores based on the likelihood that the acoustic signal was caused by a gunshot. Selecting a precise threshold on the confidence score above which the observation should be considered as gunshot is tricky, as it represents a tradeoff between maximising both recall and precision [@katsisAutomatedDetectionGunshots2022] and depends on the local acoustic environment. 
 While acoustic detection of gunshots through CNNs has been tested in a nature reserve of moist tropical forests in Belize [@katsisAutomatedDetectionGunshots2022], it has yet to be applied in active forestry sites. The soundscape differs between managed and preserved forests due to changes in tree-densities and noisy exploitation activities (i.e. opening of tracks, logging) recorded at low frequencies that could interfere with the detection of the gunshots by the model, therefore decreasing its precision [@katsisAutomatedDetectionGunshots2022].
 
-In this study, we assess whether active forestry affects gunshot detection by the CNN model developed by [@katsisAutomatedDetectionGunshots2022] when applied to logged sites in a similar tropical rainforest context in French Guiana. We hypothesise that (a) the model will perform as in @katsisAutomatedDetectionGunshots2022 in our not-actively logged site as it is similar to the one on which their model was trained, but that it will perform less well, in our actively logged site [@katsisAutomatedDetectionGunshots2022; @???] (Katsis et al., 2022, Best et al., 2021). We also hypothesize that (b) false positive rates will be higher in the actively logged site as forestry-related sounds, absent from the original dataset, could be misclassified as gunshots. This study aims to determine the transferability of this CNN model to logged forests in French Guiana to better monitor hunting activity and support sustainable forest management.
+In this study, we assess whether active forestry affects gunshot detection by the CNN model developed by @katsisAutomatedDetectionGunshots2022 when applied to logged sites in a similar tropical rainforest context in French Guiana. We hypothesise that (a) the model will perform as in @katsisAutomatedDetectionGunshots2022 in our not-actively logged site as it is similar to the one on which their model was trained, but that it will perform less well in our actively logged site [@katsisAutomatedDetectionGunshots2022; @???] (Katsis et al., 2022, Best et al., 2021). We also hypothesise that (b) false positive rates will be higher in the actively logged site as forestry-related sounds, absent from the original dataset, could be misclassified as gunshots. This study aims to determine the transferability of this CNN model to logged forests in French Guiana to better monitor hunting activity and support sustainable forest management.
 
 
 # Methods
@@ -210,7 +211,7 @@ mataroni_hours <- site_duration %>%
 ```
 
 This study was conducted at two sites in the Régina–Saint-Georges forest in September 2026. 
-The first site, Mataroni, is located in the main timber supply area of French Guiana, while the second site, Gabaret, belongs to the recently opened RN2–Saint-Georges logging area [@onfProgrammeRegionalMise2022; @fig-map]. 
+The first site, Mataroni, is located in the main timber supply area of French Guiana, while the second site, Gabaret, belongs to the recently opened RN2–Saint-Georges logging area [@onfProgrammeRegionalMise2022] (@fig-map). 
 Forestry engines were operating near the Gabaret sensors during the study period, but not at Mataroni.
 
 ## Protocol
@@ -236,7 +237,7 @@ Location of the two study sites in French Guiana, showing acoustic sensors and c
 ::: {#fig-sensor_shooting fig-pos="t"}
 ![](images/sensor_shooting.png){width=8cm}
 
-"a) Acoustic sensor (Song Meter Mini 2) protected by half a plastic bottle. b) Controlled 12-gauge gunshot fired from a forest track during the field experiment".
+a\) Acoustic sensor (Song Meter Mini 2) protected by half a plastic bottle. b) Controlled 12-gauge gunshot fired from a forest track during the field experiment.
 :::
 
 ## Data treatment
@@ -364,7 +365,7 @@ analyse_site <- function(data, site_name, monitoring_hours,
       )
     )
 
-  # Select threshold achieving >=95 % recall
+  # Select threshold achieving >=95% recall
   eligible_thresholds <- pr_data %>%
     filter(recall >= 0.95)
 
@@ -474,7 +475,7 @@ analyse_combined <- function(data) {
       )
     )
 
-  # Select threshold achieving >=95 % recall
+  # Select threshold achieving >=95% recall
   eligible_thresholds <- pr_data %>%
     filter(recall >= 0.95)
 
@@ -524,7 +525,7 @@ threshold_summary <- bind_rows(
   results_combined$selected_95 %>%
     transmute(
       site = "Combined",
-      method = "95 % recall",
+      method = "95% recall",
       threshold,
       F1 = F1
     ),
@@ -541,7 +542,7 @@ threshold_summary <- bind_rows(
   results_mataroni$selected_95 %>%
     transmute(
       site = "Mataroni",
-      method = "95 % recall",
+      method = "95% recall",
       threshold,
       F1 = F1_adjusted
     ),
@@ -558,7 +559,7 @@ threshold_summary <- bind_rows(
   results_gabaret$selected_95 %>%
     transmute(
       site = "Gabaret",
-      method = "95 % recall",
+      method = "95% recall",
       threshold,
       F1 = F1_adjusted
     ),
@@ -579,7 +580,7 @@ threshold_summary <- bind_rows(
     ),
     method = factor(
       method,
-      levels = c("95 % recall", "F1", "F1_adj")
+      levels = c("95% recall", "F1", "F1_adj")
     )
   ) %>%
   arrange(site, method) %>%
@@ -602,7 +603,7 @@ knitr::kable(
 )
 ```
 
-Selected thresholds and F1 scores to either achieve a recall of at least 95 % or maximise F1.
+Selected thresholds and F1 scores to either achieve a recall of at least 95% or maximise F1.
 In Mataroni, F1 scores were adjusted for differences in monitoring duration, while Gabaret served as the reference site.
 CM = classification method.
 :::
@@ -620,7 +621,7 @@ plot_pr <- function(results, panel_label, precision_column, show_y_axis = TRUE) 
 
   selected_points <- bind_rows(
     results$selected_95 %>%
-      mutate(strategy = "95 % recall"),
+      mutate(strategy = "95% recall"),
     results$selected_f1 %>%
       mutate(strategy = "F1")
   )
@@ -651,9 +652,9 @@ plot_pr <- function(results, panel_label, precision_column, show_y_axis = TRUE) 
     ) +
     scale_shape_manual(
       name = NULL,
-      values = c("95 % recall" = 4, "F1" = 3),
-      breaks = c("95 % recall", "F1"),
-      labels = c("95 % recall", "F1")
+      values = c("95% recall" = 4, "F1" = 3),
+      breaks = c("95% recall", "F1"),
+      labels = c("95% recall", "F1")
     ) +
     scale_linetype_manual(
       name = NULL,
@@ -747,10 +748,10 @@ print(final_plot)
 
 Precision and recall curves of the CNN model on gunshot observations in A) both sites combined, B) Mataroni and C) Gabaret.
 In Mataroni, precision and F1 calculation were adjusted for differences in monitoring duration, while Gabaret served as the reference site.
-Thresholds were selected to either achieve at least 95 % recall or maximise F1.
+Thresholds were selected to either achieve at least 95% recall or maximise F1.
 :::
 
-For both methods of threshold selection, fewer FP were observed in Mataroni than in Gabaret (@tbl-confusion_matrix), especially considering the 95 % recall method classifying 2 FP for Mataroni and 22 for Gabaret.
+For both methods of threshold selection, fewer FP were observed in Mataroni than in Gabaret (@tbl-confusion_matrix), especially considering the 95% recall method classifying 2 FP for Mataroni and 22 for Gabaret.
 Using the maximum $F1_{adj}$ method in Gabaret resulted in 15 fewer $FP_{adj}$ while adding one FN.
 
 ::: {#tbl-confusion_matrix}
@@ -816,7 +817,7 @@ combined_confusion <- bind_rows(
   calculate_confusion_matrix_unadjusted(
     results_combined$site_data,
     results_combined$selected_95$threshold
-  ) %>% mutate(site = "Combined", method = "95 % recall"),
+  ) %>% mutate(site = "Combined", method = "95% recall"),
 
   calculate_confusion_matrix_unadjusted(
     results_combined$site_data,
@@ -833,7 +834,7 @@ site_confusion <- bind_rows(
     results_mataroni$site_data,
     results_mataroni$selected_95$threshold,
     monitoring_hours = 422
-  ) %>% mutate(site = "Mataroni", method = "95 % recall"),
+  ) %>% mutate(site = "Mataroni", method = "95% recall"),
 
   calculate_confusion_matrix(
     results_mataroni$site_data,
@@ -845,7 +846,7 @@ site_confusion <- bind_rows(
     results_gabaret$site_data,
     results_gabaret$selected_95$threshold,
     monitoring_hours = 355
-  ) %>% mutate(site = "Gabaret", method = "95 % recall"),
+  ) %>% mutate(site = "Gabaret", method = "95% recall"),
 
   calculate_confusion_matrix(
     results_gabaret$site_data,
@@ -873,7 +874,7 @@ confusion_summary <- bind_rows(
     ),
     method = factor(
       method,
-      levels = c("95 % recall", "F1", "F1_adj")
+      levels = c("95% recall", "F1", "F1_adj")
     )
   ) %>%
   arrange(site, method) %>%
@@ -901,19 +902,88 @@ CM = classification method.
 Besides the controlled gunshots for model validation, `r n_filtered_mataroni + n_filtered_gabaret` additional gunshots were detected (`r n_filtered_mataroni` in Mataroni and `r n_filtered_gabaret` in Gabaret) at confidence scores between 0.99998 and 1, probably from hunting, and were excluded from the evaluation.
 
 ```{r}
+#| label: False positives by sound
 #| include: false
-fp_env <- new.env()
-source(here("analyses", "datatreatment_table_FP.R"), local = fp_env)
+
+# Use the data already loaded from the RData file (df), as a data.table
+data <- as.data.table(df)
+data[, detected_sound := as.character(detected_sound)]
+
+# 1. Thresholds to compare (Mataroni: 1 for both methods, Gabaret: 0.99996 and 1)
+thresholds <- data.table(
+  site_gunshot = c("mataroni", "mataroni", "gabaret", "gabaret"),
+  threshold    = c(1, 1, 0.99996, 1),
+  column_name  = c("Mataroni_95", "Mataroni_F1", "Gabaret_95", "Gabaret_F1")
+)
+
+# 2. Keep the highest-scoring observation per cluster
+# The annotation may be written on any row of a cluster: keep the first non-empty one
+cluster_sounds <- data[!is.na(detected_sound) & trimws(detected_sound) != "",
+                       .(detected_sound = detected_sound[which.min(original_row)]),
+                       by = .(site_gunshot, cluster_id)]
+
+best_per_cluster <- data[order(site_gunshot, cluster_id, -best_score, original_row)][
+  , .SD[1], by = .(site_gunshot, cluster_id)]
+
+best_per_cluster[, detected_sound := NULL]
+best_per_cluster <- merge(best_per_cluster, cluster_sounds,
+                          by = c("site_gunshot", "cluster_id"), all.x = TRUE)
+
+# 3. Group annotations into sound categories (the first matching rule wins)
+categorise_sound <- function(x) {
+  x <- tolower(trimws(gsub("\\s+", " ", x)))
+  fcase(
+    grepl("unknown|unclear", x), "Unidentified",
+    grepl("forest|machine|\\bcar\\b|exploitation|tractor", x), "Forestry",
+    grepl("branch|tree|chablis|chute|tombe", x), "Falling branches and trees",
+    grepl("rain|pluie", x), "Rain",
+    grepl("bird|frog|monkey|circade|cicada|fly|insect|animal", x), "Animals",
+    grepl("human|humain|voice|voix", x), "Human activity",
+    default = "Unidentified"
+  )
+}
+
+best_per_cluster[, sound_category := categorise_sound(detected_sound)]
+
+# Remove human voices of the field team
+best_per_cluster <- best_per_cluster[sound_category != "Human activity"]
+
+# 4. Count false positives by sound category and threshold
+fp_counts <- rbindlist(lapply(seq_len(nrow(thresholds)), function(i) {
+  best_per_cluster[site_gunshot == thresholds$site_gunshot[i] &
+                     best_score >= thresholds$threshold[i] & gunshot == 0,
+                   .N, by = sound_category][
+                     , column_name := thresholds$column_name[i]]
+}))
+
+# 5. Build the table: one row per sound, one column per threshold
+sound_levels <- c("Forestry", "Falling branches and trees", "Rain",
+                  "Animals", "Unidentified")
+
+fp_counts[, sound_category := factor(sound_category, levels = sound_levels)]
+fp_counts[, column_name := factor(column_name, levels = thresholds$column_name)]
+
+table_fp <- dcast(fp_counts, sound_category ~ column_name,
+                  value.var = "N", fill = 0, drop = FALSE)
+
+# Remove categories with no false positive, then add the total row
+num_cols <- thresholds$column_name
+table_fp <- table_fp[rowSums(table_fp[, ..num_cols]) > 0]
+total_row <- table_fp[, lapply(.SD, sum), .SDcols = num_cols]
+total_row[, sound_category := "Total false positives"]
+table_fp[, sound_category := as.character(sound_category)]
+table_fp <- rbind(table_fp, total_row, use.names = TRUE)
+
+fp_data <- as.data.frame(table_fp)
 ```
 
 ::: {#tbl-fp_sound}
 ```{r}
 #| label: fp_sound
 #| echo: false
-fp_data <- as.data.frame(fp_env$table_fp_gt[["_data"]])
 knitr::kable(
   fp_data,
-  col.names = c("Sound", "95 %", "F1", "95 %", "F1"),
+  col.names = c("Sound", "95%", "F1", "95%", "F1"),
   format = tbl_format,
   booktabs = TRUE,
   linesep = ""
@@ -923,14 +993,14 @@ knitr::kable(
   kableExtra::column_spec(1, width = "2.8cm") 
 ```
 
-Number of false positives by type of sound at Mataroni and Gabaret, for each threshold-selection method (95 % = 95 % recall, F1 = maximum F1).
+Number of false positives by type of sound at Mataroni and Gabaret, for each threshold-selection method (95% = 95% recall, F1 = maximum F1).
 At Mataroni, both methods gave the same threshold (1).
-Forestry includes noises made by forestry engines and by logged trees.
+Forestry includes noises made by forestry engines and by logged trees while the falling branches and trees category refers to natural falls.
 One detection caused by the voices of the field team was excluded from Tables 2 and 3.
 :::
 
 Forestry was the main source of FP in Gabaret and represented the main difference in model performance between the two sites (@tbl-fp_sound).
-It explained 15 of 22 FP using the 95 % recall method and 4 of 7 using the maximum F1 method, compared with one FP in Mataroni for both methods.
+It explained 16 of 22 FP using the 95% recall method and 5 of 7 using the maximum F1 method, compared with one FP in Mataroni for both methods.
 Falling branches and trees were the second source of FP in Gabaret.
 
 # Discussion
