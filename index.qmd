@@ -157,29 +157,18 @@ In this study, we assess whether active forestry affects gunshot detection by th
 ```{r}
 #| label: load data
 #| echo: false
-<<<<<<< HEAD
+
 # load convolutional neural network (CNN) output file with manually-verified gunshot detections. 
-df <- read.csv(
-  here(
-    "data",
-    "derived_data",
-    "data_potentialgunshots_distances.csv"
-  ),
-  header = TRUE
-) %>% 
-  mutate(
-    original_row = row_number(), # creates an unique identifier for each row, used for data filtering later on
-    gunshot = replace_na(true_positive, 0) # creates a column that assumes model output that we did not identify as gunshot to be 0 = no-gunshot
-  ) %>% 
-=======
-df <- get(load(here("data", "derived_data", "data_potentialgunshots_distances.RData"),
+df <- get(load(here("data", "derived_data", "data_potentialgunshots.RData"),
                envir = e <- new.env()), envir = e)
 
-df <- df %>% 
-  mutate(original_row = row_number(),
-         gunshot = replace_na(true_positive, 0)) %>% 
->>>>>>> d6c07c88f08d66b8ce8693ff428185e3a73f87c2
-  # Remove human voices: recorded when the field team retrieved the recorders
+df <- df %>%
+  mutate(
+    original_row = row_number(), # creates an unique identifier for each row, used for data filtering later on
+    true_positive = as.numeric(true_positive),
+    gunshot = replace_na(true_positive, 0) # creates a column that assumes model output that we did not identify as gunshot to be 0 = no-gunshot
+  ) %>%
+  # Remove human voices recorded during recorder retrieval
   filter(!(site_gunshot == "gabaret" & cluster_id == 1676))
 ```
 
