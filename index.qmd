@@ -37,6 +37,7 @@ author:
 
 # Abstract and Keywords
 abstract: |
+
   Hunting is a major driver of defaunation in tropical forests, affecting forest regeneration. However, hunting activity in French Guiana's forestry sites is poorly documented as reliable data are difficult to obtain. Passive acoustic monitoring (PAM), combined with automated detection, is a promising approach to monitor hunting activity over large areas, but its performance in actively logged forests is unknown. We therefore aimed to evaluate a convolutional neural network (CNN) developed by @katsisAutomatedDetectionGunshots2022 for detecting gunshots in two sites of a tropical rainforest in French Guiana, including an active logging area, using two threshold-selection methods (maximum F1 and 95% recall). The CNN had a high recall, detecting 31 out of 32 gunshots with the maximum confidence score. Under both methods, precision was lower at the actively logged site, where most false positives were caused by forestry activities. The CNN seems to be reliable for detecting gunshots in forestry sites. Threshold selection should depend on whether exhaustive detection or a reduced manual workload is the priority. These findings support the use of PAM to assess the spatio-temporal distribution of hunting, providing a basis for hunting management in logged forests. Future work could improve discrimination between gunshots and forestry-related sounds by retraining the model with such noises. 
 
 keywords:
