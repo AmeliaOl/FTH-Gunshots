@@ -16,7 +16,7 @@ author:
   - name: Aude Carels
     affiliations:
       - name: UG-Tropimundo
-    email: JD@example.org
+    email: audecarels1@gmail.com
 
   - name: Clara Laborczy
     affiliations:
@@ -25,13 +25,13 @@ author:
 
   - name: Amélia Olivier
     affiliations:
-      - name: APT-BioGET
-    email: JD@example.org
+      - name: Université de Montpellier
+    email: amelia.olivier@etu.umontpellier.fr
 
   - name: Lukas Timme
     affiliations:
       - name: UG-Tropimundo
-    email: JD@example.org
+    email: lukas.timme@ulb.be
 
 # Abstract and Keywords
 abstract: |
@@ -152,20 +152,14 @@ Text from Clara and Amelia.
 ```{r}
 #| label: load data
 #| echo: false
-df <- read.csv(
-  here(
-    "data",
-    "derived_data",
-    "data_potentialgunshots_distances.csv"
-  ),
-  header = TRUE
-) %>% 
-  mutate(
-    original_row = row_number(),
-    gunshot = replace_na(true_positive, 0)
-  ) %>% 
+df <- get(load(here("data", "derived_data", "data_potentialgunshots_distances.RData"),
+               envir = e <- new.env()), envir = e)
+
+df <- df %>% 
+  mutate(original_row = row_number(),
+         gunshot = replace_na(true_positive, 0)) %>% 
   # Remove human voices: recorded when the field team retrieved the recorders
- filter(!(site_gunshot == "gabaret" & cluster_id == 1676))
+  filter(!(site_gunshot == "gabaret" & cluster_id == 1676))
 ```
 
 ```{r}
