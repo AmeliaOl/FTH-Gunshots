@@ -1,6 +1,6 @@
 # README
 
-The ***data_treatment.R*** script is the only file of interest here. Its main purpose is defining potential gunshots based on fire timing and fire site through the following steps:
+The main purpose of the ***data_treatment.R*** script is to define potential gunshots based on fire timing and fire site through the following steps:
 
 - correct date and time variables type
 - correct errors in fire timing
