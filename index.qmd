@@ -21,13 +21,13 @@ author:
   - name: Clara Laborczy
     affiliations:
       - name: Université de Montpellier
-      - name : AgroParisTech
+      - name: AgroParisTech
     email: clara.laborczy@agroparistech.fr
 
   - name: Amélia Olivier
     affiliations:
       - name: Université de Montpellier
-      - name : AgroParisTech
+      - name: AgroParisTech
     email: amelia.olivier@etu.umontpellier.fr
 
   - name: Lukas Timme
