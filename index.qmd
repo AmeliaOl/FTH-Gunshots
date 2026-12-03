@@ -142,8 +142,13 @@ set.seed(973)
 ```
 
 # Introduction
+Hunting is a major cause of defaunation that endangers forest regeneration, especially as hunters prefer large-bodied vertebrates [@bodmerManagingAmazonianWildlife1995] that are important seed dispersers. Wildlife populations are ecosystem engineers; herbivory reduces seedling survival [@hovenWoodySeedlingCommunity2022; @weisbergForestDynamicsUngulate2003] and frugivory promotes seed dispersal [@hammondCompilationKnownGuianan1996; @jansen3LoggingSeed2001]. Hunting impacts terrestrial vertebrate populations [@dirzoDefaunationAnthropocene2014; @scabinHuntingPressureModulates2021] and thereby plant populations, changing the composition and functional diversity of plant communities [@rogersCascadingImpactsSeed2021]. Those impacts result from direct and indirect cascading effects [@effiomBushmeatHuntingChanges2013; @gardnerQuantifyingImpactsDefaunation2019; @kurtenCascadingEffectsContemporaneous2013] affecting seedling recruitment [@kurtenCascadingEffectsContemporaneous2013] and forest biomass [@poulsenEcologicalErosionAfrotropical2013].
+Hunting regulation is a way to ensure sustainable forest stand management and the continuity of timber production as a crucial ecosystem service[@guptaForestResourcesSustainable2026]. However, little is known on the state of wildlife population densities and hunting practices that are difficult to monitor in French Guiana, with few recent studies tackling the issue [@richard-hansenHuntingFrenchGuiana2019; @vaessenImpactsHuntingTree2024]. Although hunting activity seems to be concentrated in areas opened by roads and forestry logging tracks [@dethoisyHuntingNorthernFrench2005; @romero-munozIncreasingSynergisticEffects2020], these areas are very large, limiting the coverage of ranger patrols and field surveys. Furthermore, methods directly relying on hunters (i.e. interviews or harvest declarations) are prone to bias as respondents may be reluctant to report illegal activities [@jonesConsequencesSurveyMethod2020]. As a result, the spatial and temporal distribution of hunting activity is still poorly documented in the territory.
+Recently, passive acoustic monitoring (PAM) has emerged as a promising approach to detect gunshots continuously over large areas [@dobbinsIntegratedApproachMeasure2020] and can be used to quantify hunting intensity and its spatio-temporal patterns [@astarasPassiveAcousticMonitoring2017; @astarasBootsGroundRole2020; @pardoPredictingPoachingHotspots2022]. However, PAM generates very large volumes of data in which gunshots are rare events, and manual checking of individual audio files is extremely time consuming. Automated detection models, using for instance convolutional neural networks (CNNs) [@dharFightingPoachingHighPrecision2026; @nieto-moraSystematicReviewMachine2023], can detect acoustic peaks and assign confidence scores based on the likelihood that the acoustic signal was caused by a gunshot. Selecting a precise threshold on the confidence score above which the detection should be considered as gunshot is tricky, as it represents a tradeoff between maximising both recall and precision [@katsisAutomatedDetectionGunshots2022] and depends on the local acoustic environment. 
+While acoustic detection of gunshots through CNNs has been tested in a nature reserve of moist tropical forests in Belize [@katsisAutomatedDetectionGunshots2022], it has yet to be applied in active forestry sites. The soundscape differs between managed and preserved forests due to changes in tree-densities and noisy exploitation activities (i.e. opening of tracks, logging) recorded at low frequencies that could interfere with the detection of the gunshots by the model, therefore decreasing its precision [@katsisAutomatedDetectionGunshots2022].
 
-Text from Clara and Amelia.
+In this study, we assess whether active forestry affects gunshot detection by the CNN model developed by [@katsisAutomatedDetectionGunshots2022] when applied to logged sites in a similar tropical rainforest context in French Guiana. We hypothesise that (a) the model will perform as in @katsisAutomatedDetectionGunshots2022 in our not-actively logged site as it is similar to the one on which their model was trained, but that it will perform less well, in our actively logged site [@katsisAutomatedDetectionGunshots2022; @???] (Katsis et al., 2022, Best et al., 2021). We also hypothesize that (b) false positive rates will be higher in the actively logged site as forestry-related sounds, absent from the original dataset, could be misclassified as gunshots. This study aims to determine the transferability of this CNN model to logged forests in French Guiana to better monitor hunting activity and support sustainable forest management.
+
 
 # Methods
 
@@ -152,6 +157,7 @@ Text from Clara and Amelia.
 ```{r}
 #| label: load data
 #| echo: false
+# load convolutional neural network (CNN) output file with manually-verified gunshot detections. 
 df <- read.csv(
   here(
     "data",
@@ -161,8 +167,8 @@ df <- read.csv(
   header = TRUE
 ) %>% 
   mutate(
-    original_row = row_number(),
-    gunshot = replace_na(true_positive, 0)
+    original_row = row_number(), # creates an unique identifier for each row, used for data filtering later on
+    gunshot = replace_na(true_positive, 0) # creates a column that assumes model output that we did not identify as gunshot to be 0 = no-gunshot
   ) %>% 
   # Remove human voices: recorded when the field team retrieved the recorders
  filter(!(site_gunshot == "gabaret" & cluster_id == 1676))
@@ -172,12 +178,14 @@ df <- read.csv(
 #| label: total observed time by site
 #| echo: false
 
+# Total recording time differed by sample site, therefore the data need to be normalized.
+# Calculate total duration of recordings for Mataroni and Gabaret 
 site_duration <- df %>%
   mutate(
     start_datetime = ymd_hms(start_datetime, tz = "UTC"),
     end_datetime = ymd_hms(end_datetime, tz = "UTC")
   ) %>%
-  group_by(site_gunshot, recorder_id) %>%
+  group_by(site_gunshot, recorder_id) %>% # recording time by individual recorders
   summarise(
     duration_hours = as.numeric(
       difftime(
@@ -189,11 +197,12 @@ site_duration <- df %>%
     .groups = "drop"
   ) %>%
   summarise(
-    total_duration_hours = sum(duration_hours),
+    total_duration_hours = sum(duration_hours), # sum of the recording times of all recorders per site
     .by = site_gunshot
   )
 
-gabaret_hours <- site_duration %>%
+# extract the total recording duration for each study site
+gabaret_hours <- site_duration %>% 
   filter(site_gunshot == "gabaret") %>%
   pull(total_duration_hours)
 
@@ -266,13 +275,15 @@ Finally, the sounds causing FP were detailed for each site and method.
 All analyses were conducted using R programming language (version 4.6.0) (R Core Team 2026).
 
 ```{r}
-#| label: Calculate PR metrics and select thresholds
+#| label: Calculate Precision-Recall (PR) metrics and select thresholds
 #| echo: false
 
-# Analyse site and calculate PR metrics
+# Set reference time for later on standardization 
 analyse_site <- function(data, site_name, monitoring_hours,
                          reference_hours = 355) {
 
+  # The dataset reports the same sound for each recorder that observed it and stores information on which observation is part of the same sound in "cluster_id". 
+  # Keep only the entry with the highest confidence score (best_score) per cluster
   # Retain highest-scoring observation per cluster
   site_data <- data %>%
     filter(site_gunshot == site_name) %>%
@@ -281,6 +292,7 @@ analyse_site <- function(data, site_name, monitoring_hours,
     slice_head(n = 1) %>%
     ungroup()
 
+  # We observed gunshots that were not fired by us. The distance of the gunshot to the recorders is important, as high distances lower the detection of the gunshot. We do not know the distance of the gunshot to the nearest recorders. We want to optimize our model to detect gunshots in close vicinity, so we filter them out for our model selection and validation.
   # Count observations to be filtered out
   n_filtered <- sum(
     is.na(site_data$id_gunshot) & site_data$true_positive == 1,
@@ -293,7 +305,7 @@ analyse_site <- function(data, site_name, monitoring_hours,
       !(is.na(id_gunshot) & coalesce(true_positive == 1, FALSE))
     )
 
-  # No-skill baseline
+  # No-skill baseline determines the model precision if its gunshot-allocation would be random
   no_skill_baseline <- mean(site_data$gunshot == 1)
 
   # Calculate time-adjustment factor
@@ -308,25 +320,26 @@ analyse_site <- function(data, site_name, monitoring_hours,
 
   pr_data <- map_dfr(thresholds, function(threshold) {
 
-    predicted_positive <- site_data$best_score >= threshold
+    predicted_positive <- site_data$best_score >= threshold # predict observation to be a gunshot if confidence score (best_score) is higher than values defined in "thrsholds"
 
-    TP <- sum(predicted_positive & site_data$gunshot == 1)
-    FP <- sum(predicted_positive & site_data$gunshot == 0)
-    FN <- sum(!predicted_positive & site_data$gunshot == 1)
+    TP <- sum(predicted_positive & site_data$gunshot == 1) # Define True Positives (TP)
+    FP <- sum(predicted_positive & site_data$gunshot == 0) # Define False Positives (FP)
+    FN <- sum(!predicted_positive & site_data$gunshot == 1) # Define False Negatives (FN)
 
     # Adjust false positives by monitoring duration
     FP_adjusted <- FP * time_adjustment
 
-    # Calculate adjusted precision
+    # Calculate adjusted precision of model
     precision_adjusted <- if (
       TP + FP_adjusted == 0
     ) NA_real_ else TP / (TP + FP_adjusted)
 
-    # Recall
+    # calculate model recall
     recall <- if (
       TP + FN == 0
     ) NA_real_ else TP / (TP + FN)
 
+    # Create output table
     tibble(
       threshold,
       TP,
@@ -338,6 +351,7 @@ analyse_site <- function(data, site_name, monitoring_hours,
     )
 
   }) %>%
+    # Calculate adjusted F1 score based on differences in observation time between both sites
     mutate(
       F1_adjusted = if_else(
         is.na(precision_adjusted) | is.na(recall) |
