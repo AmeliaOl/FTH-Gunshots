@@ -228,13 +228,13 @@ Each gunshot was fired at a random location between two sensors (@fig-map).
 The time and GPS coordinates of each shot were recorded. 
 Since gunshots can be detected up to 1.2 km away in forest [@astarasBootsGroundRole2020], each one could be detected by at least two sensors.
 
-::: {#fig-map fig-pos="t"}
+::: {#fig-map fig-pos="H"}
 ![](images/map.jpg){width=8cm}
 
 Location of the two study sites in French Guiana, showing acoustic sensors and controlled gunshot locations at Mataroni and Gabaret. Forestry tracks: ONF; national roads and municipalities: IGN BD TOPO. Basemap: Sentinel-2 cloudless (https://s2maps.eu) by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2020). Mapping was made using QGIS Geographic Information System (version 4.2.2) [@qgisdevelopmentteamQGISGeographicInformation2026].
 :::
 
-::: {#fig-sensor_shooting fig-pos="t"}
+::: {#fig-sensor_shooting fig-pos="H"}
 ![](images/sensor_shooting.png){width=8cm}
 
 a\) Acoustic sensor (Song Meter Mini 2) protected by half a plastic bottle. b) Controlled 12-gauge gunshot fired from a forest track during the field experiment.
@@ -511,10 +511,10 @@ results_combined <- analyse_combined(combined_data)
 
 # Results
 
-The CNN model detected 31 out of the 32 fired gunshots with a confidence score of 1, with the remaining gunshot being fired in Gabaret with a confidence score of 0.99996.
-This led to the same threshold selection with both methods in the combined dataset and in Mataroni and a difference in Gabaret (@tbl-threshold-and-f1).
+The CNN model assigned a confidence score of 1 to 31 out of the 32 fired gunshots, with the remaining gunshot being fired in Gabaret with a confidence score of 0.99996.
+This led to the same selected threshold for both methods in the combined dataset and in the Mataroni dataset, and a different selected threshold in the Gabaret dataset (@tbl-threshold-and-f1).
 
-::: {#tbl-threshold-and-f1}
+::: {#tbl-threshold-and-f1 tbl-pos="H"}
 ```{r}
 #| label: threshold_and_F1
 #| echo: false
@@ -608,10 +608,10 @@ In Mataroni, F1 scores were adjusted for differences in monitoring duration, whi
 CM = classification method.
 :::
 
-The model precision was high for the combined dataset and both sites, with Mataroni reaching slightly higher precision and recall values than Gabaret under the maximising F1 score threshold selection.
-The 95% recall threshold selection method in Gabaret resulted in a markedly lower precision with an only slightly reduced recall (@fig-precision-recall-curves).
+The model precision was high for the combined dataset (precision = `r round(results_combined$selected_95$precision, 2)`) and Mataroni (precision = `r round(results_mataroni$selected_95$precision_adjusted, 2)`) for both threshold selection methods.
+Gabaret had a lower precision under the maximising F1 score threshold selection method (precision = `r round(results_gabaret$selected_f1$precision_adjusted, 2)`), while the 95% recall threshold selection method resulted in a markedly lower precision (precision = `r round(results_gabaret$selected_95$precision_adjusted, 2)`) (@fig-precision-recall-curves).
 
-::: {#fig-precision-recall-curves}
+::: {#fig-precision-recall-curves fig-pos="H"}
 ```{r}
 #| label: Precision_recall_curves
 #| echo: false
@@ -754,7 +754,7 @@ Thresholds were selected to either achieve at least 95% recall or maximise F1.
 For both methods of threshold selection, fewer FP were observed in Mataroni than in Gabaret (@tbl-confusion_matrix), especially considering the 95% recall method classifying 2 FP for Mataroni and 22 for Gabaret.
 Using the maximum $F1_{adj}$ method in Gabaret resulted in 15 fewer $FP_{adj}$ while adding one FN.
 
-::: {#tbl-confusion_matrix}
+::: {#tbl-confusion_matrix tbl-pos="H"}
 ```{r}
 #| label: confusion_matrix
 #| echo: false
@@ -977,7 +977,7 @@ table_fp <- rbind(table_fp, total_row, use.names = TRUE)
 fp_data <- as.data.frame(table_fp)
 ```
 
-::: {#tbl-fp_sound}
+::: {#tbl-fp_sound tbl-pos="H"}
 ```{r}
 #| label: fp_sound
 #| echo: false

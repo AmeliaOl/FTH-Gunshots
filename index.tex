@@ -498,7 +498,7 @@ recorded. Since gunshots can be detected up to 1.2 km away in forest
 (Astaras et al. 2020), each one could be detected by at least two
 sensors.
 
-\begin{figure}[t]
+\begin{figure}[H]
 
 \centering{
 
@@ -516,7 +516,7 @@ Information System (version 4.2.2) (Q. D. Team 2026).}
 
 \end{figure}%
 
-\begin{figure}[t]
+\begin{figure}[H]
 
 \centering{
 
@@ -600,13 +600,14 @@ were plotted with the kableExtra package (version 1.4.1) (Zhu et al.
 
 \section{Results}\label{results}
 
-The CNN model detected 31 out of the 32 fired gunshots with a confidence
-score of 1, with the remaining gunshot being fired in Gabaret with a
-confidence score of 0.99996. This led to the same threshold selection
-with both methods in the combined dataset and in Mataroni and a
-difference in Gabaret (Table~\ref{tbl-threshold-and-f1}).
+The CNN model assigned a confidence score of 1 to 31 out of the 32 fired
+gunshots, with the remaining gunshot being fired in Gabaret with a
+confidence score of 0.99996. This led to the same selected threshold for
+both methods in the combined dataset and in the Mataroni dataset, and a
+different selected threshold in the Gabaret dataset
+(Table~\ref{tbl-threshold-and-f1}).
 
-\begin{table}
+\begin{table}[H]
 
 \caption{\label{tbl-threshold-and-f1}Selected thresholds and F1 scores
 to either achieve a recall of at least 95\% or maximise F1. In Mataroni,
@@ -636,14 +637,14 @@ Gabaret & F1\_adj & 1.00000 & 0.789\\
 
 \end{table}%
 
-The model precision was high for the combined dataset and both sites,
-with Mataroni reaching slightly higher precision and recall values than
-Gabaret under the maximising F1 score threshold selection. The 95\%
-recall threshold selection method in Gabaret resulted in a markedly
-lower precision with an only slightly reduced recall
-(Figure~\ref{fig-precision-recall-curves}).
+The model precision was high for the combined dataset (precision = 0.78)
+and Mataroni (precision = 0.9) for both threshold selection methods.
+Gabaret had a lower precision under the maximising F1 score threshold
+selection method (precision = 0.68), while the 95\% recall threshold
+selection method resulted in a markedly lower precision (precision =
+0.42) (Figure~\ref{fig-precision-recall-curves}).
 
-\begin{figure}
+\begin{figure}[H]
 
 \centering{
 
@@ -670,7 +671,7 @@ considering the 95\% recall method classifying 2 FP for Mataroni and 22
 for Gabaret. Using the maximum \(F1_{adj}\) method in Gabaret resulted
 in 15 fewer \(FP_{adj}\) while adding one FN.
 
-\begin{table}
+\begin{table}[H]
 
 \caption{\label{tbl-confusion_matrix}Classification results of the CNN
 gunshot identification model, showing true positives (TP), false
@@ -707,7 +708,7 @@ gunshots were detected (1 in Mataroni and 5 in Gabaret) at confidence
 scores between 0.99998 and 1, probably from hunting, and were excluded
 from the evaluation.
 
-\begin{table}
+\begin{table}[H]
 
 \caption{\label{tbl-fp_sound}Number of false positives by type of sound
 at Mataroni and Gabaret, for each threshold-selection method (95\% =
