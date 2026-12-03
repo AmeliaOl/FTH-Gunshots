@@ -15,7 +15,7 @@ format:
 author:
   - name: Aude Carels
     affiliations:
-      - name: UG-Tropimundo
+      - name: Université de Guyane - Tropimundo
     email: audecarels1@gmail.com
 
   - name: Clara Laborczy
@@ -32,7 +32,7 @@ author:
 
   - name: Lukas Timme
     affiliations:
-      - name: UG-Tropimundo
+      - name: Université de Guyane - Tropimundo
     email: lukas.timme@ulb.be
 
 # Abstract and Keywords
