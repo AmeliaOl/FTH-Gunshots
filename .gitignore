@@ -1,3 +1,6 @@
+*.Rproj
+/*figures/
+
 # RStudio files and folders
 .Rproj.user
 .Rhistory
@@ -7,9 +10,10 @@
 # Specific files
 convert_csv_to_RData.R
 convert_xlsx_to_RData.R
-
-*.Rproj
-/*figures/
+datatreatment_potentialgunshots.R
+datatreatment_bestscoreclosestsensor.R
+datatreatment_doeshighestbestscoremeansclosestsensor.R
+datatreatment_distancetogunshot.R
 
 # Mac OS
 .DS_Store
