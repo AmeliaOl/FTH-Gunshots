@@ -1050,7 +1050,7 @@ Our results are encouraging because of the high recall obtained for gunshot dete
 
 The continuous sound recording of our protocol required high storage capacity, making long-term monitoring challenging. We propose to apply an algorithm that only activates recording when loud sounds are detected, as applied by @katsisAutomatedDetectionGunshots2022. Deactivating the recorders during ONF working hours could further reduce false positives triggered by forestry sounds while still capturing hunting activity, assuming that hunting does not occur during active logging.
 
-Despite these limitations, PAM represents a promising approach to assess hunting activity in logged tropical forests and to support conservation efforts. Its potential could be enhanced by combining it with camera trapping. While camera traps provide information about the presence and movement of hunters they do not capture infrequent and unpredictable events like gunshots [@dobbinsIntegratedApproachMeasure2020] that are better assessed with PAM. This combination could help increase precision during manual checking.rease precision during manual checking.
+Despite these limitations, PAM represents a promising approach to assess hunting activity in logged tropical forests and to support conservation efforts. Its potential could be enhanced by combining it with camera trapping. While camera traps provide information about the presence and movement of hunters they do not capture infrequent and unpredictable events like gunshots [@dobbinsIntegratedApproachMeasure2020] that are better assessed with PAM. This combination could help increase precision during manual checking.
 
 
 # Conclusion
