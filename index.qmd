@@ -11,6 +11,7 @@ format:
       - \AtBeginDocument{\renewcommand{\tableofcontents}{}}
       - \renewcommand{\dbltopfraction}{0.95}
       - \renewcommand{\textfraction}{0.05}
+      - \AtBeginDocument{\renewcommand{\keywordname}{Keywords}}
 
 
   stylisharticle-html:
@@ -52,7 +53,6 @@ keywords:
   - forestry
 
 # Bibliography
-reference-section-title: References
 bibliography: references.bib
 csl: apa.csl
 link-citations: true
@@ -1073,7 +1073,9 @@ The CNN developed by @katsisAutomatedDetectionGunshots2022 detected almost all t
 
 
 # Acknowledgements
-We thank our supervisor, Robinson Lucas, for his guidance throughout the project, and the Office National des Forêts (ONF) Guyane for access to the study sites and logistical support during field work. We are grateful to Camille Salmon for her help and for the organisation of the FTH module. We also thank Timothy Chubb, our English teacher, and the teaching staff of the Mathematical Tools and Computer Tools courses for the skills that made this work possible.
+We thank our supervisor, Robinson Lucas, for his guidance throughout the project, and the Office National des Forêts (ONF) Guyane for access to the study sites and logistical support during field work. We are grateful to Camille Salmon for her help and for the organisation of the FTH module. We also thank Timothy Chubb, our English teacher, and the teaching staff of the Mathematical Tools and Computer Tools courses for the skills that made this work possible. Finally, we thank Eric Marcon for the Stylish Article Quarto template used to write this report.
+
+# References
 
 ::: {#refs}
 :::
