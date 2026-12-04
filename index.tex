@@ -70,7 +70,6 @@
 
 
 \usepackage{longtable,booktabs,array}
-\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
@@ -132,12 +131,15 @@
 \newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
 
 \ifLuaTeX
-\usepackage[bidi=basic,shorthands=off]{babel}
+\usepackage[bidi=basic]{babel}
 \else
-\usepackage[bidi=default,shorthands=off]{babel}
+\usepackage[bidi=default]{babel}
 \fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
 \ifLuaTeX
-  \usepackage{selnolig} % disable illegal ligatures
+  \usepackage[english]{selnolig} % disable illegal ligatures
 \fi
 
 
@@ -218,7 +220,6 @@
 \AtBeginDocument{\renewcommand{\tableofcontents}{}}
 \renewcommand{\dbltopfraction}{0.95}
 \renewcommand{\textfraction}{0.05}
-\AtBeginDocument{\renewcommand{\keywordname}{Keywords}}
 \makeatletter
 \@ifpackageloaded{caption}{}{\usepackage{caption}}
 \AtBeginDocument{%
@@ -267,8 +268,8 @@
   pdftitle={Automated acoustic gunshot detection in a logged tropical rainforest in French Guiana},
   pdfauthor={Aude Carels; Clara Laborczy; Amélia Olivier; Lukas Timme},
   pdflang={en-GB},
-  pdfkeywords={passive acoustic monitoring, hunting, convolutional
-neural network, forestry},
+  pdfkeywords={\textbf{Keywords:} passive acoustic
+monitoring, hunting, convolutional neural network, forestry},
   colorlinks=true,
   linkcolor={blue},
   filecolor={Maroon},
@@ -370,8 +371,8 @@ rainforest in French Guiana}
   %
 
 % Keywords
-\Keywords{passive acoustic monitoring, hunting, convolutional neural
-network, forestry}
+\Keywords{\textbf{Keywords:} passive acoustic
+monitoring, hunting, convolutional neural network, forestry}
 \newcommand{\keywordname}{} % Defines the keywords heading name
 
 %	Abstract
@@ -452,7 +453,7 @@ Guiana, with few recent studies tackling the issue
 al., 2019}; \citeproc{ref-vaessenImpactsHuntingTree2024}{Vaessen,
 2024}). Although hunting activity seems to be concentrated in areas
 opened by roads and forestry logging tracks
-(\citeproc{ref-dethoisyHuntingNorthernFrench2005}{{de Thoisy et al.},
+(\citeproc{ref-dethoisyHuntingNorthernFrench2005}{de Thoisy et al.,
 2005};
 \citeproc{ref-romero-munozIncreasingSynergisticEffects2020}{Romero-Muñoz
 et al., 2020}), these areas are very large, limiting the coverage of
@@ -546,7 +547,7 @@ while preserving gunshots, whose peak frequencies range from 370 to
 1,642 Hz (\citeproc{ref-hedleyAcousticDetectionGunshots2022}{Hedley et
 al., 2022}).\\
 As hunting is concentrated along logging tracks
-(\citeproc{ref-dethoisyHuntingNorthernFrench2005}{{de Thoisy et al.},
+(\citeproc{ref-dethoisyHuntingNorthernFrench2005}{de Thoisy et al.,
 2005}), the sensors were placed along the tracks in 1 km radius
 intervals (Figure~\ref{fig-map}). Each sensor was attached to a tree
 about 50 m from the track and 2 m above the ground, on the upslope side
@@ -948,11 +949,12 @@ the study sites and logistical support during field work. We are
 grateful to Camille Salmon for her help and for the organisation of the
 FTH module. We also thank Timothy Chubb, our English teacher, and the
 teaching staff of the Mathematical Tools and Computer Tools courses for
-the skills that made this work possible.
+the skills that made this work possible. Finally, we thank Eric Marcon
+for the Stylish Article Quarto template used to write this report.
 
-\section{References}\label{references}
+\section*{References}
 
-\protect\phantomsection\label{refs}
+\phantomsection\label{refs}
 \begin{CSLReferences}{1}{0}
 \bibitem[\citeproctext]{ref-astarasPassiveAcousticMonitoring2017}
 Astaras, C., Linder, J. M., Wrege, P., Orume, R. D., \& Macdonald, D. W.
@@ -982,7 +984,7 @@ Applications}, \emph{5}(4), 872--877.
 \url{https://doi.org/10.2307/2269338}
 
 \bibitem[\citeproctext]{ref-dethoisyHuntingNorthernFrench2005}
-{de Thoisy, B., Renoux, F., \& Julliot, C.} (2005). Hunting in northern
+de Thoisy, B., Renoux, F., \& Julliot, C. (2005). Hunting in northern
 {French Guiana} and its impact on primate communities. \emph{Oryx},
 \emph{39}(2), 149--157. \url{https://doi.org/10.1017/S0030605305000384}
 
@@ -1058,7 +1060,7 @@ and ash mortality depend on canopy competition and site wetness.
 \bibitem[\citeproctext]{ref-jansen3LoggingSeed2001}
 Jansen, P. A., \& Zuidema, P. A. (2001). 3. {Logging}, seed dispersal by
 vertebrates, and natural regeneration of tropical timber trees. In R. A.
-Fimbel, J. Robinson, \& A. Grajal (Eds), \emph{The {Cutting Edge}} (pp.
+Fimbel, J. Robinson, \& A. Grajal (Eds.), \emph{The {Cutting Edge}} (pp.
 35--60). Columbia University Press.
 \url{https://doi.org/10.7312/fimb11454-006}
 
