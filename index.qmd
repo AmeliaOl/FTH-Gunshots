@@ -4,9 +4,14 @@ title: "Automated acoustic gunshot detection in a logged tropical rainforest in 
 # Output formats
 format:
   stylisharticle-pdf:
+    toc: false
     keep-tex: true
     header-includes:
       - \definecolor{grey}{RGB}{191, 191, 191}
+      - \AtBeginDocument{\renewcommand{\tableofcontents}{}}
+      - \renewcommand{\dbltopfraction}{0.95}
+      - \renewcommand{\textfraction}{0.05}
+
 
   stylisharticle-html:
     css: colors.css
@@ -249,14 +254,17 @@ Each gunshot was fired at a random location between two sensors (@fig-map).
 The time and GPS coordinates of each shot were recorded. 
 Since gunshots can be detected up to 1.2 km away in forest [@astarasBootsGroundRole2020], each one could be detected by at least two sensors.
 
-::: {#fig-map fig-pos="H"}
-![](images/map.jpg){width=8cm}
+::: {#fig-map fig-env="figure*" fig-pos="t"}
+![](images/map.jpg){width="100%"}
 
 Location of the two study sites in French Guiana, showing acoustic sensors and controlled gunshot locations at Mataroni and Gabaret. Forestry tracks: ONF; national roads and municipalities: IGN BD TOPO. Basemap: Sentinel-2 cloudless (https://s2maps.eu) by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2020). Mapping was made using QGIS Geographic Information System (version 4.2.2) [@qgisdevelopmentteamQGISGeographicInformation2026].
 :::
 
-::: {#fig-sensor_shooting fig-pos="H"}
-![](images/sensor_shooting.png){width=8cm}
+::: {#fig-sensor_shooting fig-env="figure*" fig-pos="t"}
+![](images/sensor_shooting.png){width="100%"}
+
+a\) Acoustic sensor (Song Meter Mini 2) protected by half a plastic bottle. b) Controlled 12-gauge gunshot fired from a forest track during the field experiment.
+:::
 
 a\) Acoustic sensor (Song Meter Mini 2) protected by half a plastic bottle. b) Controlled 12-gauge gunshot fired from a forest track during the field experiment.
 :::
