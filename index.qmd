@@ -169,7 +169,7 @@ However, PAM generates very large volumes of data in which gunshots are rare eve
 Automated detection models, using for instance convolutional neural networks (CNNs) [@dharFightingPoachingHighPrecision2026; @nieto-moraSystematicReviewMachine2023], can detect acoustic peaks and assign confidence scores based on the likelihood that the acoustic signal was caused by a gunshot. 
 Selecting a precise threshold on the confidence score above which the observation should be considered as gunshot is tricky, as it represents a tradeoff between maximising both recall and precision [@katsisAutomatedDetectionGunshots2022] and depends on the local acoustic environment. 
 
-While acoustic detection of gunshots through CNNs has been tested in a nature reserve of moist tropical forests in Belize [@katsisAutomatedDetectionGunshots2022], it has yet to be applied in active forestry sites. The soundscape differs between managed and preserved forests due to changes in tree-densities and noisy exploitation activities (i.e. opening of tracks, logging) recorded at low frequencies that could interfere with the detection of the gunshots by the model, therefore decreasing its precision [@katsisAutomatedDetectionGunshots2022].
+While acoustic detection of gunshots through CNNs has been tested in a nature reserve of moist tropical forests in Belize [@katsisAutomatedDetectionGunshots2022], it has yet to be applied in active forestry sites. The soundscape differs between managed and preserved forests due to changes in tree densities and noisy exploitation activities (i.e. opening of tracks, logging) recorded at low frequencies that could interfere with the detection of the gunshots by the model, therefore decreasing its precision [@katsisAutomatedDetectionGunshots2022].
 
 In this study, we assess whether active forestry affects gunshot detection by the CNN model developed by @katsisAutomatedDetectionGunshots2022 when applied to logged sites in a similar tropical rainforest context in French Guiana. 
 We hypothesise that (a) the model will perform as in @katsisAutomatedDetectionGunshots2022 in our not-actively logged site as it is similar to the one on which their model was trained, but that it will perform less well in our actively logged site [@katsisAutomatedDetectionGunshots2022; @bestDeepLearningDomain2020]. 
@@ -252,7 +252,7 @@ Finally, the GPS coordinates of the sensors were recorded.  \
 Once all the sensors were installed, 32 controlled 12-gauge gunshots were fired over 48 h, 16 per site (@fig-sensor_shooting b). 
 Each gunshot was fired at a random location between two sensors (@fig-map). 
 The time and GPS coordinates of each shot were recorded. 
-Since gunshots can be detected up to 1.2 km away in forest [@astarasBootsGroundRole2020], each one could be detected by at least two sensors.
+Since gunshots can be detected up to 1.2 km away in the forest [@astarasBootsGroundRole2020], each one could be detected by at least two sensors.
 
 ::: {#fig-map fig-env="figure*" fig-pos="t"}
 ![](images/map.jpg){width="100%"}
@@ -266,8 +266,6 @@ Location of the two study sites in French Guiana, showing acoustic sensors and c
 a\) Acoustic sensor (Song Meter Mini 2) protected by half a plastic bottle. b) Controlled 12-gauge gunshot fired from a forest track during the field experiment.
 :::
 
-a\) Acoustic sensor (Song Meter Mini 2) protected by half a plastic bottle. b) Controlled 12-gauge gunshot fired from a forest track during the field experiment.
-:::
 
 ## Data treatment
 
@@ -639,7 +637,7 @@ CM = classification method.
 
 The model precision was high for the combined dataset (precision = `r round(results_combined$selected_95$precision, 2)`) and Mataroni (precision = `r round(results_mataroni$selected_95$precision_adjusted, 2)`) for both threshold selection methods. 
 Gabaret had a slightly lower precision under the maximising F1 score threshold selection method (precision =  `r round(results_gabaret$selected_f1$precision_adjusted, 2)`), and a markedly lower precision (precision =  `r round(results_gabaret$selected_95$precision_adjusted, 2)`) with the 95% recall threshold selection method resulted in a markedly lower precision , @fig-precision-recall-curves). 
-The model recall was `r round(results_mataroni$selected_95$recall, 2)` for both threshold selection methods in Mataroni and for the 95% recall method in Gabaret, while it was `r round(results_combined$selected_95$recall, 2)` for both threshold selection methods in the combined dataset and `r round(results_gabaret$selected_f1$recall, 2)` for the maximsing F1 score threshold in Gabaret.
+The model recall was `r round(results_mataroni$selected_95$recall, 2)` for both threshold selection methods in Mataroni and for the 95% recall method in Gabaret, while it was `r round(results_combined$selected_95$recall, 2)` for both threshold selection methods in the combined dataset and `r round(results_gabaret$selected_f1$recall, 2)` for the maximising F1 score threshold in Gabaret.
 
 ::: {#fig-precision-recall-curves fig-pos="H"}
 ```{r}
