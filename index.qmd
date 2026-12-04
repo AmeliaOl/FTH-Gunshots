@@ -161,7 +161,7 @@ Those impacts result from direct and indirect cascading effects [@effiomBushmeat
 Hunting regulation is a way to ensure sustainable forest stand management and the continuity of timber production as a crucial ecosystem service [@guptaForestResourcesSustainable2026]. 
 However, little is known on the state of wildlife population densities and hunting practices that are difficult to monitor in French Guiana, with few recent studies tackling the issue [@richard-hansenHuntingFrenchGuiana2019; @vaessenImpactsHuntingTree2024]. 
 Although hunting activity seems to be concentrated in areas opened by roads and forestry logging tracks [@dethoisyHuntingNorthernFrench2005; @romero-munozIncreasingSynergisticEffects2020], these areas are very large, limiting the coverage of ranger patrols and field surveys. 
-Furthermore, methods directly relying on hunters (i.e. interviews or harvest declarations) are prone to bias as respondents may be reluctant to report illegal activities [@jonesConsequencesSurveyMethod2020]. 
+Furthermore, methods directly relying on hunters (*e.g.* interviews or harvest declarations) are prone to bias as respondents may be reluctant to report illegal activities [@jonesConsequencesSurveyMethod2020]. 
 As a result, the spatial and temporal distribution of hunting activity is still poorly documented in the territory.
 
 Recently, passive acoustic monitoring (PAM) has emerged as a promising approach to detect gunshots continuously over large areas [@dobbinsIntegratedApproachMeasure2020] and can be used to quantify hunting intensity and its spatio-temporal patterns [@astarasPassiveAcousticMonitoring2017; @astarasBootsGroundRole2020; @pardoPredictingPoachingHotspots2022]. 
@@ -269,11 +269,11 @@ a\) Acoustic sensor (Song Meter Mini 2) protected by half a plastic bottle. b) C
 
 ## Data treatment
 
-The acoustic recordings were analysed using a Python-based algorithm originally described by @katsisAutomatedDetectionGunshots2022 and adapted by @Onfg_gunshot_classifierREADMEmdMain, run in a Docker container (Docker Engine version 29.8.0). 
+Acoustic recordings were analysed using a Python-based algorithm originally built by @katsisAutomatedDetectionGunshots2022 and adapted by @Onfg_gunshot_classifierREADMEmdMain, run in a Docker container (Docker Engine version 29.8.0). 
 The algorithm cut the recordings into 4-second intervals with an overlap of 2 seconds each and then transformed them into spectrograms. 
 These were analyzed with a convolutional neural network (CNN) model, trained to detect gunshots by recognizing audio peaks at low bandwidths. 
-The model assigns a confidence score to each observation as it is difficult to differentiate between nature-related noises and gunshots at a low bandwidth. 
-As loud sounds can be detected by several acoustic sensors simultaneously, the algorithm clusters temporally linked observations, resulting in 5759 observations and 1263 clusters with a confidence score higher than 0.5. 
+The model assigns a confidence score to each observation as it is difficult to differentiate nature-related noises from gunshots at a low bandwidth. 
+As loud sounds can be detected by several acoustic sensors simultaneously, the algorithm clusters the temporally linked observations, resulting in 5759 observations and 1263 clusters with a confidence score higher than 0.5. 
 To keep only one observation per cluster, we selected the one whose sensor was assigned the highest confidence score.
 Within a time window up to 30 seconds before and 59 seconds after the registered gunshot time, we identified real gunshot detections by listening to recordings and checking on their spectrograms using Raven Lite (version 2.0.5) [@yangCornellLabOrnithology2026]. 
 This time interval was chosen to account for inaccuracies in timestamping gunshots and sound delay. 
@@ -283,23 +283,28 @@ Forestry includes noises made by forestry engines and logged trees that are dist
 
 ## Data analysis
 
-We analysed the data combined for both study sites to analyse if the protocol works well in a sustainable forested area and separately for Mataroni and Gabaret to analyse differences based on active forestation. 
-For each confidence score, we calculated the models precision:
+We analysed the data combined for both study sites to check whether the protocol works well in a sustainable forested area. We separately analysed Mataroni and Gabaret to check differences based on active logging. 
+For each confidence score, we calculated the model's precision:
 $$Precision= \frac{TP}{TP+FP}$$ 
 where TP = true positive and FP = false positive, and recall:
 $$Recall = \frac{TP}{TP + FN}$$ 
-where FN = false negative, and plotted the output in a Precision-Recall Curve (PRC). A PRC was chosen instead of the commonly applied Receiver Operation Characteristic (ROC) plot due to its robustness to highly imbalance data with far more negative than positive observations [@saitoPrecisionRecallPlotMore2015].
-As Mataroni and Gabaret had different total observation times and both FP and TN (true negative) increase with observation time, we adjusted them by time:
+where FN = false negative. We then plotted the output in a precision-recall curve (PRC). 
+A PRC was chosen instead of the commonly applied receiver operation characteristic (ROC) plot due to its robustness to highly unbalanced data with far more negative than positive observations [@saitoPrecisionRecallPlotMore2015].
+As Mataroni and Gabaret had different total recording times and both FP and TN (true negative) increase with recording time, we adjusted them by time:
 $$FP_{adj}=\frac{FP}{T}*T_{ref}$$ $$TN_{adj}=\frac{TN}{T}*T_{ref}$$ 
-Where T = observation time at given sample site and Tref. = observation time at Gabaret and an adjusted precision for Mataroni: 
+
+Where T = recording time at a given sample site and Tref. = recording time at Gabaret and an adjusted precision for Mataroni: 
 $$Precision_{adj}= \frac{TP}{TP+FP_{adj}}$$
 
-Based on these values, two methods were used to identify a threshold above which an observation should be considered as gunshot. First, the threshold was set for the recall to be at a minimum of 95%, to maximise their detection at the cost of precision. Second, the threshold was selected to maximise the F1 score, which accounts for a balance between recall and precision.
+Based on these values, two methods were used to identify a threshold above which an observation should be considered as a gunshot. First, the threshold was set for the recall to be at a minimum of 95%, to maximise their detection at the cost of precision. Second, the threshold was selected to maximise the F1 score, which accounts for a balance between recall and precision:
+
 $$F1 = 2\times\frac{Precision*Recall}{Precision+Recall}$$
-and observation time-adjusted F1 score for Mataroni: 
+
+and the recording time-adjusted F1 score for Mataroni: 
+
 $$F1_{adj}=2\times\frac{Precision_{adj}*Recall}{Precision_{adj}+Recall}$$
 
-Using the identified thresholds, confusion matrices were calculated to represent the proportions of TP, FP, TN and FN for the two methods, using $FP_{adj}$ and $TN_{adj}$ for Mataroni.  \
+Using the selected thresholds, confusion matrices were calculated to present the proportions of TP, FP, TN and FN for the two methods, using $FP_{adj}$ and $TN_{adj}$ for Mataroni.  \
 Finally, the sounds causing FP were detailed for each site and method.  \
 Figures were plotted with the ggplot2 package (version 4.0.4) [@wickhamGgplot2CreateElegant2007] and cowplot package (version 1.2.0) [@wilkeCowplotStreamlinedPlot2015]. Tables were plotted with the kableExtra package (version 1.4.1) [@zhuKableExtraConstructComplex2017]. All analyses were conducted using R programming language (version 4.6.2) [@rcoreteamLanguageEnvironmentStatistical2026].
 
@@ -631,12 +636,12 @@ knitr::kable(
 ```
 
 Selected thresholds and F1 scores to either achieve a recall of at least 95% or maximise F1 scores. 
-In Mataroni, F1 scores were adjusted for differences in monitoring duration, while Gabaret served as the reference site. 
+In Mataroni, F1 scores were adjusted for differences in total recording time, while Gabaret served as the reference site.
 CM = classification method.
 :::
 
 The model precision was high for the combined dataset (precision = `r round(results_combined$selected_95$precision, 2)`) and Mataroni (precision = `r round(results_mataroni$selected_95$precision_adjusted, 2)`) for both threshold selection methods. 
-Gabaret had a slightly lower precision under the maximising F1 score threshold selection method (precision =  `r round(results_gabaret$selected_f1$precision_adjusted, 2)`), and a markedly lower precision (precision =  `r round(results_gabaret$selected_95$precision_adjusted, 2)`) with the 95% recall threshold selection method resulted in a markedly lower precision , @fig-precision-recall-curves). 
+Gabaret had a slightly lower precision under the maximising F1 score threshold selection method (precision = `r round(results_gabaret$selected_f1$precision_adjusted, 2)`), while the 95% recall threshold selection method resulted in a markedly lower precision (precision = `r round(results_gabaret$selected_95$precision_adjusted, 2)`) (@fig-precision-recall-curves).
 The model recall was `r round(results_mataroni$selected_95$recall, 2)` for both threshold selection methods in Mataroni and for the 95% recall method in Gabaret, while it was `r round(results_combined$selected_95$recall, 2)` for both threshold selection methods in the combined dataset and `r round(results_gabaret$selected_f1$recall, 2)` for the maximising F1 score threshold in Gabaret.
 
 ::: {#fig-precision-recall-curves fig-pos="H"}
@@ -774,8 +779,8 @@ final_plot <- plot_grid(
 print(final_plot)
 ```
 
-Precision and recall curves of the CNN model on gunshot observations in A) both sites combined, B) Mataroni and C) Gabaret. 
-In Mataroni, precision and F1 calculation were adjusted for differences in monitoring duration, while Gabaret served as the reference site. 
+Precision and recall curves of the CNN model on gunshot detections in A) both sites combined, B) Mataroni and C) Gabaret. 
+In Mataroni, precision and F1 calculations were adjusted for differences in total recording time, while Gabaret served as the reference site. 
 Thresholds were selected to either achieve at least 95% recall or maximise F1.
 :::
 
@@ -923,12 +928,12 @@ knitr::kable(
 )
 ```
 
-Classification results of the CNN gunshot identification model, showing true positives (TP), false positives (FP), true negatives (TN) and false negatives (FN).
-In Mataroni, false positives and true negatives were adjusted ($FP_{adj}$, $TN_{adj}$) for differences in monitoring duration, while Gabaret served as the reference site.
+Classification results of the CNN gunshot detection model, showing true positives (TP), false positives (FP), true negatives (TN) and false negatives (FN).
+In Mataroni, false positives and true negatives were adjusted ($FP_{adj}$, $TN_{adj}$) for differences in total recording time, while Gabaret served as the reference site.
 CM = classification method.
 :::
 
-Besides the controlled gunshots for model validation, `r n_filtered_mataroni + n_filtered_gabaret` additional gunshots were detected (`r n_filtered_mataroni` in Mataroni and `r n_filtered_gabaret` in Gabaret) at confidence scores between 0.99998 and 1, probably from hunting, and were excluded from the evaluation.
+Besides the controlled gunshots for model validation, `r n_filtered_mataroni + n_filtered_gabaret` additional gunshots were detected (`r n_filtered_mataroni` in Mataroni and `r n_filtered_gabaret` in Gabaret) at confidence scores between 0.99998 and 1, probably from hunting. They were excluded from the analysis.
 
 ```{r}
 #| label: False positives by sound
@@ -1012,7 +1017,7 @@ fp_data <- as.data.frame(table_fp)
 #| echo: false
 knitr::kable(
   fp_data,
-  col.names = c("Sound", "95%", "F1", "95%", "F1"),
+  col.names = c("Detected sound", "95%", "F1", "95%", "F1"),
   format = tbl_format,
   booktabs = TRUE,
   linesep = ""
@@ -1022,7 +1027,7 @@ knitr::kable(
   kableExtra::column_spec(1, width = "2.8cm") 
 ```
 
-Number of false positives by type of sound at Mataroni and Gabaret, for each threshold-selection method (95% = 95% recall, F1 = maximum F1).
+Number of false positives by sound type at Mataroni and Gabaret, for each threshold-selection method (95% = 95% recall, F1 = maximum F1).
 At Mataroni, both methods gave the same threshold (1).
 Forestry includes noises made by forestry engines and by logged trees while the falling branches and trees category refers to natural falls.
 :::
