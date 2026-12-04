@@ -12,8 +12,7 @@
   doi = {10.1017/S0376892920000193},
   urldate = {2026-11-27},
   abstract = {Summary             Passive acoustic monitoring is rapidly gaining recognition as a practical, affordable and robust tool for measuring gun hunting levels within protected areas, and consequently for its potential to evaluate anti-poaching patrols' effectiveness based on outcome (i.e., change in hunting pressure) rather than effort (e.g., kilometres patrolled) or output (e.g., arrests). However, there has been no report to date of a protected area successfully using an acoustic grid to explore baseline levels of gun hunting activity, adapting its patrols in response to the evidence extracted from the acoustic data and then evaluating the effectiveness of the new patrol strategy. We report here such a case in Cameroon's Korup National Park, where anti-poaching patrol effort was markedly increased in the 2015--2016 Christmas/New Year holiday season to curb the annual peak in gunshots recorded by a 12-sensor acoustic grid in the same period during the previous 2 years. Despite a three- to five-fold increase in patrol days, distance and area covered, the desired outcome -- lower gun hunting activity -- was not achieved under the new patrol scheme. The findings emphasize the need for adaptive wildlife law enforcement and how passive acoustic monitoring can help attain this goal, and they warn about the risks of using effort-based metrics of anti-poaching strategies as a surrogate for desired outcomes. We propose ways of increasing protected areas' capacity to adopt acoustic grids as a law enforcement monitoring tool.},
-  langid = {english},
-  file = {C:\Users\HP\Zotero\storage\JSU6TCAK\Astaras et al. - 2020 - Boots on the ground the role of passive acoustic monitoring in evaluating anti-poaching patrols.pdf}
+  langid = {english}
 }
 
 @article{astarasPassiveAcousticMonitoring2017,
@@ -128,8 +127,7 @@
   doi = {10.3897/biss.10.183432},
   urldate = {2026-11-09},
   abstract = {Introduction                          Passive acoustic monitoring (PAM), thanks to the technological advancement of autonomous recording units (ARUs) (Prince et al. 2019), has enabled long-term, wide-scale studies on natural and/or anthropogenic soundscapes, making it an invaluable tool for conservation (Sugai et al. 2018). Crucially, PAM can aid in detecting threats to biodiversity, such as poaching, by listening for target acoustic signatures. Array-based PAM offers benefits over other poaching monitoring methods, such as unmanned aerial vehicle or camera trap monitoring: lower costs, wider detection fields, and longer-term deployments (Lynam et al. 2025). Real-time detection can enable immediate intervention, making it a goal of the Wildlife Crime Technology Project since 2015 (World Wildlife Fund 2022). However, most acoustic detection of poaching, including existing literature using deep learning for this task, consistently mentions challenges with false positives and employs large fine-tuned models with computational costs better suited for retrospective studies (Katsis et al. 2022, Vu et al. 2024). Our research developed a lightweight deep neural network suitable for on-board, real-time processing and a sensor integration function aiming to reduce false positive rates (FPRs).                            Methods                          A pre-partitioned open-source dataset of 35,980 four-second audio recordings from Belizean rainforests (Katsis et al. 2022) was used for training and validation. A test set from Vietnamese rainforests (Vu et al. 2024), comprising 129 background recordings and 19 gunshots, was used for further testing. Waveforms were converted to log-mel spectrograms, an image-like representation of audio displaying the range of frequencies of a signal as it varies with time. Extensive waveform augmentations were applied to the dataset during training to improve the detector's generalizability to new environments. These augmentations included shifting the signal's position in time, injecting background noise, and more.             The lightweight neural network, or model, was designed with convolutional layers and recurrent units for efficient gunshot feature extraction and detection. The final model contained approximately 935k parameters and was trained for 40 epochs.             Many false positives occur because common rainforest sounds resemble gunshots in their frequency-time features (Katsis et al. 2022, Vu et al. 2024). However, gunshot signals propagate farther. Cross-device communication, or the leveraging of information from multiple acoustic sensors, is proposed and investigated as a novel way to reduce the aforementioned false positives in acoustic poaching detection. The proposed Sensor Analysis and Integration Layer, or SAIL function, described in Fig. 1, was developed to integrate predictions from three or more sensors by penalizing isolated confident predictions while boosting sensor agreement.             This was validated through acoustic propagation simulations on the Vietnamese dataset, where each waveform had three copies with random augmentations mimicking distance-dependent attenuation, emulating a three-sensor array. The model generated confidence scores for each copy, which were then fed into SAIL to create a final probability. Across the 1000 simulation runs performed on the dataset, Wilcoxon signed-rank tests evaluated whether median differences in mean FPR per-file exceeded zero.                            Results                          Model performance was evaluated on the validation partition of the Belizean dataset. A precision-recall curve (Fig. 2) showed strong generalization and 0.96 average precision. Table 1 compares the lightweight model against the leading open-source rainforest gunshot detector, or the fine-tuned ResNet18 from Katsis et al. (2022). Our lightweight model is 11MB and compresses to 964KB via TensorflowLite serialization. Table 2 summarizes SAIL simulation statistics, reporting mean FPR differences and Wilcoxon p-values alongside performance metrics. SAIL produced significant FPR reduction with minimal (1\%) recall reduction.                            Conclusion                          While not directly extendable to efficacy in the field, statistical evaluation demonstrates that SAIL consistently reduces FPR compared to simple inference across a wide variety of simulated sensor arrays. The lightweight gunshot detector generalizes to the validation dataset at 935k parameters, retaining 94\% of performance (validation F1 at 95\% recall) at a fraction of the leading work's model size. Overall, efficient deep learning and SAIL present a promising approach towards cost-effective real-time poaching detection.},
-  copyright = {http://creativecommons.org/licenses/by/4.0/},
-  file = {C:\Users\HP\Zotero\storage\D4XHP7TZ\Dhar - 2026 - Fighting poaching through high-precision real-time gunshot detection using deep learning and SAIL.pdf}
+  copyright = {http://creativecommons.org/licenses/by/4.0/}
 }
 
 @article{dirzoDefaunationAnthropocene2014,
@@ -178,9 +176,7 @@
   issn = {0021-8901, 1365-2664},
   doi = {10.1111/1365-2664.13750},
   urldate = {2026-11-07},
-  abstract = {Abstract                                                                Unsustainable hunting of wildlife is one of the greatest threats to diverse and healthy forests, yet our understanding of hunting activity is limited by our methods of accurately identifying its intensity and distribution. Several methods have been used to quantify hunting in past studies (e.g. interviews, ranger patrols and camera traps). However, none of these alone have been able to produce precise spatiotemporal measures of hunting activity.                                                     In this study, we used a new method to detect hunters through passive acoustic monitors and developed an integrated approach to measure hunting activity while simultaneously assessing its impacts on mammal populations using camera traps.                                                     We applied a hierarchical community occupancy model that accounted for the imperfect detection of species on data from 45 trap locations, surveyed from January to June 2018, to investigate the impacts of spatial variation and intensity in hunting pressure on mammal species richness and occurrence in four protected areas in southern Belize. We developed spatiotemporally explicit indices of hunting activity separately from camera trap and acoustic monitor data and used a Bayesian model selection framework to identify predictors of site occurrence for individual species and three functional groups: carnivores, herbivores and omnivores.                                                     We found that camera traps under-detected hunting activity in the region by 939\% compared to acoustic monitors.                                                     Consistent with our predictions, hunting intensity was negatively correlated with site-level species richness, with an average decrease in richness of 31\% across its range of variation. Occurrence patterns for the three functional groups were also negatively associated with hunting intensity. Often the target of hunters, herbivores, displayed the strongest negative response to hunting, while omnivores were least affected.                                                                          Synthesis and applications                     . Unsustainable hunting of wildlife is a global phenomenon with wide-ranging implications for ecological communities, especially mammals. Our study highlights mammal sensitivity to increasing hunting pressure at the community and species level and emphasizes the necessity for developing robust tools to accurately monitor hunting activity, while also providing a flexible framework for simultaneously assessing hunting and its impacts on mammal communities.},
-  langid = {english},
-  file = {C:\Users\HP\Zotero\storage\FD5BG8CA\Dobbins et al. - 2020 - An integrated approach to measure hunting intensity and assess its impacts on mammal populations.pdf}
+  langid = {english}
 }
 
 @article{effiomBushmeatHuntingChanges2013,
@@ -245,8 +241,7 @@
   doi = {10.1111/mms.70265},
   urldate = {2026-12-03},
   abstract = {ABSTRACT                            Passive acoustic monitoring (PAM) generates large datasets that are costly to analyze manually, creating the need for accurate automated detection methods. While deep learning (DL) has shown promise for PAM-related tasks, the transferability of trained models to unseen datasets remains a critical challenge. To address this, we evaluated four methodological approaches for maximizing the transferability of a DL sperm whale (                                Physeter macrocephalus                              ) click detector: (1)               cross-environment evaluation               (training on five datasets, testing on an unseen sixth), (2)               limited target-domain data training               (model retraining using only a small, site-specific dataset), (3)               pretraining with random fine-tuning               , and (4)               pretraining with active fine-tuning               (selecting fine-tuning samples based on model uncertainty). While trained models saw a drop in performance when tested on a new dataset, those pretrained on large diverse datasets outperformed limited target-specific training even when deployment conditions were not represented during training, confirming training diversity improves transferability. Fine-tuning with 500 target recordings effectively mitigated performance drops when deploying a trained model to new datasets. Active fine-tuning consistently outperformed all other approaches, although the improvement over random fine-tuning was marginal. For new studies, we recommend using models pretrained on diverse datasets and fine-tuning them with minimal target data.},
-  langid = {english},
-  file = {C:\Users\HP\Zotero\storage\YGYXIQQ5\Garrobé Fonollosa et al. - 2026 - The more the merrier The effects of data volume and transfer learning on creating generalizable dee.pdf}
+  langid = {english}
 }
 
 @incollection{guptaForestResourcesSustainable2026,
@@ -296,8 +291,7 @@
   doi = {10.1111/2041-210X.14020},
   urldate = {2026-12-01},
   abstract = {Abstract                                                                Passive acoustic monitoring of biodiversity is growing fast, as it offers an alternative to traditional aural point count surveys, with the possibility to deploy long-term acoustic surveys in large and complex natural environments. However, there is still a clear need to evaluate how the frequency- and distance-dependent attenuation of sound as well as the ambient sound level impact the acoustic detection distance of the soniferous species in natural environments over the diel cycles and across seasons. This is of great importance to avoid pseudoreplication and to provide relevant biodiversity indicators, including species richness, species abundance and species density.                                                     To address the issue of detection distance, we tested a field-based protocol in a Neotropical rainforest (French Guiana, France) and in an Alpine coniferous forest (Jura, France). This standardized and repeatable method consists in a recording session of the ambient sound directly followed by an experiment using a calibrated white noise sound broadcast at different positions along a 100\,m linear transect. We then used acoustic laws to reveal the basic physics behind sound propagation attenuation.                                                     We demonstrate that habitat attenuation in two different kinds of forests can be modelled by an exponential decay law with a linear dependence on frequency and distance. We also report that habitat attenuation, as first approximation, can be summarized by a single value, the coefficient of attenuation of the habitat.                                                     Finally, we show that the detection distance can be predicted knowing the contribution of each attenuation factor, the coefficient of attenuation of the habitat, the ambient sound pressure level and the amplitude and frequency bandwidth characteristics of the transmitted sound. We show that the detection distance mostly depends on the ambient sound and may vary by a factor of up to 5 over the diel cycle and across seasons. These results reinforce the need to take into account the variation of the detection distance when performing passive acoustic surveys and producing reliable biodiversity indicators.},
-  langid = {english},
-  file = {C:\Users\HP\Zotero\storage\LLU9KTGT\Haupert et al. - 2023 - Physics‐based model to predict the acoustic detection distance of terrestrial autonomous recording u.pdf}
+  langid = {english}
 }
 
 @article{hedleyAcousticDetectionGunshots2022,
@@ -507,8 +501,7 @@
   author = {Zer, Paul},
   year = 2026,
   urldate = {2026-12-03},
-  howpublished = {https://github.com/PaulZer/onfg\_gunshot\_classifier/blob/main/README.md},
-  file = {C:\Users\HP\Zotero\storage\7QRZV7V3\README.html}
+  howpublished = {https://github.com/PaulZer/onfg\_gunshot\_classifier/blob/main/README.md}
 }
 
 @techreport{onfProgrammeRegionalMise2022,
@@ -519,8 +512,7 @@
   address = {Cayenne},
   institution = {Office National des For\^ets, Direction territoriale de Guyane},
   urldate = {2026-11-14},
-  langid = {french},
-  file = {C:\Users\HP\Zotero\storage\VBUFLUKM\ONF - 2022 - Programme régional de mise en valeur forestière pour la Guyane 2022–2026.pdf}
+  langid = {french}
 }
 
 @article{pardoPredictingPoachingHotspots2022,
@@ -661,8 +653,7 @@
   issn = {2296-701X},
   doi = {10.3389/fevo.2019.00289},
   urldate = {2026-09-22},
-  langid = {english},
-  file = {C:\Users\HP\Zotero\storage\4IWMUSN8\Richard-Hansen et al. - 2019 - Hunting in French Guiana across time, space and livelihoods.pdf}
+  langid = {english}
 }
 
 @article{richard-hansenHuntingFrenchGuiana2019a,
@@ -709,8 +700,7 @@
   doi = {10.1111/ecog.05053},
   urldate = {2026-11-09},
   abstract = {Habitat destruction and overexploitation are the main threats to biodiversity and where they co-occur, their combined impact is often larger than their individual one. Yet, detailed knowledge of the spatial footprints of these threats is lacking, including where they overlap and how they change over time. These knowledge gaps are real barriers for effective conservation planning. Here, we develop a novel approach to reconstruct the individual and combined footprints of both threats over time. We combine satellite-based land-cover change maps, habitat suitability models and hunting pressure models to demonstrate our approach for the community of larger mammals (48 species {$>$} 1\,kg) across the 1.1\,million\,km               2               Gran Chaco region, a global deforestation hotspot covering parts of Argentina, Bolivia and Paraguay. This provides three key insights. First, we find that the footprints of habitat destruction and hunting pressure expanded considerably between 1985 and 2015, across \textasciitilde 40\% of the entire Chaco -- twice the area affected by deforestation. Second, both threats increasingly acted together within the ranges of larger mammals in the Chaco (17\% increase on average, \textpm{} 20\% SD, cumulative increase of co-occurring threats across 465 000\,km               2               ), suggesting large synergistic effects. Conversely, core areas of high-quality habitats declined on average by 38\%. Third, we identified remaining priority areas for conservation in the northern and central Chaco, many of which are outside the protected area network. We also identify hotspots of high threat impacts in central Paraguay and northern Argentina, providing a spatial template for threat-specific conservation action. Overall, our findings suggest increasing synergistic effects between habitat destruction and hunting pressure in the Chaco, a situation likely common in many tropical deforestation frontiers. Our work highlights how threats can be traced in space and time to understand their individual and combined impact, even in situations where data are sparse.},
-  langid = {english},
-  file = {C:\Users\HP\Zotero\storage\PKXG5FBX\Romero‐Muñoz et al. - 2020 - Increasing synergistic effects of habitat destruction and hunting on mammals over three decades in t.pdf}
+  langid = {english}
 }
 
 @article{saitoPrecisionRecallPlotMore2015,
@@ -726,8 +716,7 @@
   issn = {1932-6203},
   doi = {10.1371/journal.pone.0118432},
   urldate = {2026-12-03},
-  langid = {english},
-  file = {C:\Users\HP\Zotero\storage\WEHM9ZZ7\Saito and Rehmsmeier - 2015 - The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers o.pdf}
+  langid = {english}
 }
 
 @article{scabinHuntingPressureModulates2021,
@@ -760,8 +749,7 @@
   doi = {10.1002/rse2.392},
   urldate = {2026-12-03},
   abstract = {Abstract                            Passive acoustic monitoring (PAM) is commonly used to obtain year-round continuous data on marine soundscapes harboring valuable information on species distributions or ecosystem dynamics. This continuously increasing amount of data requires highly efficient automated analysis techniques in order to exploit the full potential of the available data. Here, we propose a benchmark, which consists of a public dataset, a well-defined task and evaluation procedure to develop and test automated analysis techniques. This benchmark focuses on the special case of detecting animal vocalizations in a real-world dataset from the marine realm. We believe that such a benchmark is necessary to monitor the progress in the development of new detection algorithms in the field of marine bioacoustics. We ultimately use the proposed benchmark to test three detection approaches, namely ANIMAL-SPOT, Koogu and a simple custom sequential convolutional neural network (CNN), and report performances. We report the performance of the three detection approaches in a blocked cross-validation fashion with 11 site-year blocks for a multi-species detection scenario in a large marine passive acoustic dataset. Performance was measured with three simple metrics (i.e., true classification rate, noise misclassification rate and call misclassification rate) and one combined fitness metric, which allocates more weight to the minimization of false positives created by noise. Overall, ANIMAL-SPOT performed the best with an average               F               metric of 0.83, followed by the custom CNN with an average fitness metric of 0.79 and finally Koogu with an average fitness metric of 0.59. The presented benchmark is an important step to advance in the automatic processing of the continuously growing amount of PAM data that are collected throughout the world's oceans. To ultimately achieve usability of developed algorithms, the focus of future work should be laid on the reduction of the false positives created by noise.},
-  langid = {english},
-  file = {C:\Users\HP\Zotero\storage\KCK7H5AV\Schall et al. - 2024 - Deep learning in marine bioacoustics a benchmark for baleen whale detection.pdf}
+  langid = {english}
 }
 
 @article{shawSlopeDoesNot2022,
@@ -811,8 +799,7 @@
   urldate = {2026-12-03},
   abstract = {Animal vocalisations and natural soundscapes are fascinating objects of study, and contain valuable evidence about animal behaviours, populations and ecosystems. They are studied in bioacoustics and ecoacoustics, with signal processing and analysis an important component. Computational bioacoustics has accelerated in recent decades due to the growth of affordable digital sound recording devices, and to huge progress in informatics such as big data, signal processing and machine learning. Methods are inherited from the wider field of deep learning, including speech and image processing. However, the tasks, demands and data characteristics are often different from those addressed in speech or music analysis. There remain unsolved problems, and tasks for which evidence is surely present in many acoustic signals, but not yet realised. In this paper I perform a review of the state of the art in deep learning for computational bioacoustics, aiming to clarify key concepts and identify and analyse knowledge gaps. Based on this, I offer a subjective but principled roadmap for computational bioacoustics with deep learning: topics that the community should aim to address, in order to make the most of future developments in AI and informatics, and to use audio data in answering zoological and ecological questions.},
   copyright = {https://creativecommons.org/licenses/by/4.0/},
-  langid = {english},
-  file = {C:\Users\HP\Zotero\storage\5ZZMAC3D\Stowell - 2022 - Computational bioacoustics with deep learning Aor review and roadmap.pdf}
+  langid = {english}
 }
 
 @article{tleimatEconomicPressuresCovid192022,
@@ -829,8 +816,7 @@
   doi = {10.1002/ece3.9550},
   urldate = {2026-11-22},
   abstract = {Abstract                            Although the COVID-19 lockdowns in 2020 had some environmental benefits, the pandemic's impact on the global economy has also had conservation repercussions, especially in biodiverse nations. Ecuador, which is heavily reliant on petroleum, agricultural exports, and ecotourism, experienced a rise in poverty in response to pandemic shutdowns. In this study, we sought to quantify levels of illegal timber extraction and poaching before and after the start of COVID-19 lockdowns throughout two protected areas (Reserva Jama Coaque [JCR] and Bosque Seco Lalo Loor [BSLL]) in the endangered Pacific Forest of Ecuador. We analyzed chainsaw and gunshot acoustic data recorded from devices installed in the forest canopy from December 2019 to March 2020 and October 2020 to March 2021. Results from generalized linear mixed effects models indicated less chainsaw activity before lockdowns (               {$\beta$}               post.lockdown~=~0.568\,\textpm\,0.266 SE,               p               -value~=~.030), although increased average rainfall also seemed to negatively affect chainsaw activity (               {$\beta$}               avg.rainfall~=~-0.002\,\textpm\,0.0006 SE,               p               -value~=~.003). Gunshots were too infrequent to conduct statistical models; however, 87\% of gunshots were detected during the `lockdown' period. Observational data collected by rangers from these protected areas also noted an increase in poaching activities beginning mid to late 2020 and persisting into 2021. These results add to the steadily growing literature indicating an increase in environmental crime, particularly in biodiverse nations, catalyzed by COVID-19-related economic hardships. Identifying areas where environmental crime increased during pandemic lockdowns is vital to address both socioeconomic drivers and enforcement deficiencies to prevent further biodiversity loss and disease outbreaks and to promote ecosystem resilience. Our study also demonstrates the utility of passive acoustic monitoring to detect illegal resource extraction patterns, which can inform strategies such as game theory modeling for ranger patrol circuits and placement of real-time acoustic detection technologies to monitor and mitigate environmental crimes.},
-  langid = {english},
-  file = {C:\Users\HP\Zotero\storage\VMTBRM3Z\Tleimat et al. - 2022 - Economic pressures of Covid‐19 lockdowns result in increased timber extraction within a critically e.pdf}
+  langid = {english}
 }
 
 @article{vaessenDefaunationChangesLeaf2023,
@@ -846,8 +832,7 @@
   doi = {10.1002/ecy.3872},
   urldate = {2026-09-22},
   abstract = {Abstract             Hunting impacts tropical vertebrate populations, causing declines of species that function as seed dispersers and predators, or that browse seedlings and saplings. Whether and how the resulting reductions in seed dispersal, seed predation, and browsing translate to changes in the tree composition is poorly understood. Here, we assess the effect of defaunation on the functional composition of communities of tree recruits in tropical rainforests in French Guiana. We selected eight sites along a gradient of defaunation, caused by differences in hunting pressure, in otherwise intact old-growth forests in French Guiana. We measured shifts in functional composition by comparing leaf and fruit traits and wood density between tree recruits (up to 5\,cm diameter at breast height) and adults, and tested whether and how these compositional shifts related to defaunation. We found a positive relationship with defaunation for shifts in specific leaf area, a negative relationship for shifts of leaf toughness and wood density, and a weak relationship for shifts in fruit traits. Our results suggest that the loss of vertebrates affects ecological processes such as seed dispersal and browsing, of which browsing remains understudied. Even though these changes sometimes seem minor, together they result in major shifts in forest composition. These changes have long-term ramifications that may alter forest dynamics for generations.},
-  langid = {english},
-  file = {C:\Users\HP\Zotero\storage\VCAD3PQM\Vaessen et al. - 2023 - Defaunation changes leaf trait composition of recruit communities in tropical forests in French Guia.pdf}
+  langid = {english}
 }
 
 @phdthesis{vaessenImpactsHuntingTree2024,
@@ -939,8 +924,7 @@
   issn = {2475-9066},
   doi = {10.21105/joss.01686},
   urldate = {2026-12-01},
-  copyright = {http://creativecommons.org/licenses/by/4.0/},
-  file = {C:\Users\HP\Zotero\storage\LBX6K8XM\Wickham et al. - 2019 - Welcome to the Tidyverse.pdf}
+  copyright = {http://creativecommons.org/licenses/by/4.0/}
 }
 
 @misc{wilkeCowplotStreamlinedPlot2015,
@@ -977,8 +961,7 @@
   author = {Yang, K. Lisa},
   year = 2026,
   urldate = {2026-11-29},
-  howpublished = {Cornell University},
-  file = {C:\Users\HP\Zotero\storage\DPFX9TBA\www.ravensoundsoftware.com.html}
+  howpublished = {Cornell University}
 }
 
 @misc{zhuKableExtraConstructComplex2017,

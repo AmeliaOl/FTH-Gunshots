@@ -54,6 +54,13 @@ keywords:
 # Bibliography
 reference-section-title: References
 bibliography: references.bib
+csl: apa.csl
+link-citations: true
+
+# Appendix
+crossref:
+  appendix-title: "Appendix"
+  appendix-delim: ": "
 
 # Language
 lang: en-GB
@@ -272,7 +279,7 @@ a\) Acoustic sensor (Song Meter Mini 2) protected by half a plastic bottle. b) C
 Acoustic recordings were analysed using a Python-based algorithm originally built by @katsisAutomatedDetectionGunshots2022 and adapted by @Onfg_gunshot_classifierREADMEmdMain, run in a Docker container (Docker Engine version 29.8.0). 
 The algorithm cut the recordings into 4-second intervals with an overlap of 2 seconds each and then transformed them into spectrograms. 
 These were analyzed with a convolutional neural network (CNN) model, trained to detect gunshots by recognizing audio peaks at low bandwidths. 
-The model assigns a confidence score to each observation as it is difficult to differentiate nature-related noises from gunshots at a low bandwidth. 
+The model assigns a confidence score to each observation as it is difficult to differentiate nature-related noises from gunshots at a low bandwidth (@fig-spectrograms). 
 As loud sounds can be detected by several acoustic sensors simultaneously, the algorithm clusters the temporally linked observations, resulting in 5759 observations and 1263 clusters with a confidence score higher than 0.5. 
 To keep only one observation per cluster, we selected the one whose sensor was assigned the highest confidence score.
 Within a time window up to 30 seconds before and 59 seconds after the registered gunshot time, we identified real gunshot detections by listening to recordings and checking on their spectrograms using Raven Lite (version 2.0.5) [@yangCornellLabOrnithology2026]. 
@@ -643,6 +650,7 @@ CM = classification method.
 The model precision was high for the combined dataset (precision = `r round(results_combined$selected_95$precision, 2)`) and Mataroni (precision = `r round(results_mataroni$selected_95$precision_adjusted, 2)`) for both threshold selection methods. 
 Gabaret had a slightly lower precision under the maximising F1 score threshold selection method (precision = `r round(results_gabaret$selected_f1$precision_adjusted, 2)`), while the 95% recall threshold selection method resulted in a markedly lower precision (precision = `r round(results_gabaret$selected_95$precision_adjusted, 2)`) (@fig-precision-recall-curves).
 The model recall was `r round(results_mataroni$selected_95$recall, 2)` for both threshold selection methods in Mataroni and for the 95% recall method in Gabaret, while it was `r round(results_combined$selected_95$recall, 2)` for both threshold selection methods in the combined dataset and `r round(results_gabaret$selected_f1$recall, 2)` for the maximising F1 score threshold in Gabaret.
+  \
 
 ::: {#fig-precision-recall-curves fig-pos="H"}
 ```{r}
@@ -1042,7 +1050,7 @@ The performance of CNN-based acoustic gunshot detection has never been assessed 
 
 To be transferable, the model should achieve both high recall and high precision under the new conditions in which it is applied. Results show that the CNN detected the majority of our gunshots with relatively high recall (0.97) and precision (0.78) for a threshold of 1 selected by both methods. However, while overall precision is high, precision was lower at Gabaret (0.68 with the F1 method and 0.42 with the 95% recall) than at Mataroni (0.9 adjusted). These results slightly differ from hypothesis (a) as Mataroni performed better than @katsisAutomatedDetectionGunshots2022 in their more realistic monitoring scenario. This could be explained by the small size of our dataset and its relatively simple soundscape.
 
-The model’s transferability seems to depend on the local acoustic environment. This result is consistent with the drop of performance of deep learning models when applied to new environments [@bestDeepLearningDomain2020; @stowellComputationalBioacousticsDeep2022]. This issue is particularly marked in PAM where changes in soundscape composition and recording conditions can affect the performance of the model [@CLE_GAROBE]. In our case, forestry sounds might have been rare or absent in the training dataset, explaining their misclassification as gunshots. Increasing the diversity of training data with recording of logged forests could improve transferability.
+The model’s transferability seems to depend on the local acoustic environment. This result is consistent with the drop of performance of deep learning models when applied to new environments [@bestDeepLearningDomain2020; @stowellComputationalBioacousticsDeep2022]. This issue is particularly marked in PAM where changes in soundscape composition and recording conditions can affect the performance of the model [@garrobefonollosaMoreMerrierEffects2026]. In our case, forestry sounds might have been rare or absent in the training dataset, explaining their misclassification as gunshots. Increasing the diversity of training data with recording of logged forests could improve transferability.
 
 Forestry related sounds accounted for the majority of the false positives at Gabaret, therefore supporting hypothesis (b). The precision may reduce over time when implementing long-term monitoring as real gunshots are less common than background sounds. Minimizing false positives when selecting a threshold saves time in listening to recordings, limiting the benefits of automated detection. However, the maximum F1 method may result in more false negatives, missing actual gunshots and being thus unsuitable for exhaustive gunshots detection. The threshold selection method is up to the users, depending on their objectives and available resources. A high recall threshold would be preferable to detect as many gunshots as possible whereas maximizing the F1 score is more appropriate when temporal and financial resources are limited.
 
@@ -1060,3 +1068,19 @@ The CNN developed by @katsisAutomatedDetectionGunshots2022 detected almost all t
 
 # Acknowledgements
 We thank our supervisor, Robinson Lucas, for his guidance throughout the project, and the Office National des Forêts (ONF) Guyane for access to the study sites and logistical support during field work. We are grateful to Camille Salmon for her help and for the organisation of the FTH module. We also thank Timothy Chubb, our English teacher, and the teaching staff of the Mathematical Tools and Computer Tools courses for the skills that made this work possible.
+
+::: {#refs}
+:::
+
+# Appendix {#sec-appendix}
+
+```{=latex}
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{A\arabic{figure}}
+```
+
+::: {#fig-spectrograms}
+![](images/spectrograms.jpg){width="100%"}
+
+Spectrograms of A) a gunshot and B) a forestry-related sound. The frequencies are similar, with a peak at 2.5 kHz.
+:::
