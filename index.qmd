@@ -41,7 +41,7 @@ abstract: |
   Hunting is a major driver of defaunation in tropical forests, affecting forest regeneration. However, hunting activity in French Guiana's forestry sites is poorly documented as reliable data are difficult to obtain. Passive acoustic monitoring (PAM), combined with automated detection, is a promising approach to monitor hunting activity over large areas, but its performance in actively logged forests is unknown. We therefore aimed to evaluate a convolutional neural network (CNN) developed by @katsisAutomatedDetectionGunshots2022 for detecting gunshots in two sites of a tropical rainforest in French Guiana, including an active logging area, using two threshold-selection methods (maximum F1 and 95% recall). The CNN had a high recall, detecting 31 out of 32 gunshots with the maximum confidence score. Under both methods, precision was lower at the actively logged site, where most false positives were caused by forestry activities. The CNN seems to be reliable for detecting gunshots in forestry sites. Threshold selection should depend on whether exhaustive detection or a reduced manual workload is the priority. These findings support the use of PAM to assess the spatio-temporal distribution of hunting, providing a basis for hunting management in logged forests. Future work could improve discrimination between gunshots and forestry-related sounds by retraining the model with such noises. 
 
 keywords:
-  - Passive acoustic monitoring
+  - passive acoustic monitoring
   - hunting
   - convolutional neural network
   - forestry
@@ -1032,7 +1032,7 @@ This makes it important to select a threshold that also reduces FP so for longer
 
 
 # Conclusion
-The CNN developed by @katsisAutomatedDetectionGunshots2022 detected almost all the gunshots, with very high confidence scores. Active logging increased the number of false positives through sounds caused by forestry machines and falling trees, thereby lowering precision at Gabaret. At this site, the maximum F1 method reduced false positives but missed one gunshot, while the 95% recall method detected all shots at the cost of precision. The CNN could be used to monitor hunting pressure over large areas and long periods as a tool for sustainable forest management.
+The CNN developed by @katsisAutomatedDetectionGunshots2022 detected almost all the gunshots, with very high confidence scores. Active logging increased the number of false positives through sounds caused by forestry machines and logged trees, thereby lowering precision at Gabaret. At this site, the maximum F1 method reduced false positives but missed one gunshot, while the 95% recall method detected all shots at the cost of precision. The CNN could be used to monitor hunting pressure over large areas and long periods as a tool for sustainable forest management.
 
 # Acknowledgements
 We thank our supervisor, Robinson Lucas, for his guidance throughout the project, and the Office National des Forêts (ONF) Guyane for access to the study sites and logistical support during the field work. We are grateful to Camille Salmon for her help and for the organisation of the FTH module. We also thank Timothy Chubb, our English teacher, and the teaching staff of the Mathematical Tools and Computer Tools courses for the skills that made this work possible.
