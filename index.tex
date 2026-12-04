@@ -351,20 +351,22 @@ network, forestry}
   automated detection, is a promising approach to monitor hunting
   activity over large areas, but its performance in actively logged
   forests is unknown. We therefore aimed to evaluate a convolutional
-  neural network (CNN) developed by Katsis et al. (2022) for detecting
-  gunshots in two sites of a tropical rainforest in French Guiana,
-  including an active logging area, using two threshold-selection
-  methods (maximum F1 and 95\% recall). The CNN had a high recall,
-  detecting 31 out of 32 gunshots with the maximum confidence score.
-  Under both methods, precision was lower at the actively logged site,
-  where most false positives were caused by forestry activities. The CNN
-  seems to be reliable for detecting gunshots in forestry sites.
-  Threshold selection should depend on whether exhaustive detection or a
-  reduced manual workload is the priority. These findings support the
-  use of PAM to assess the spatio-temporal distribution of hunting,
-  providing a basis for hunting management in logged forests. Future
-  work could improve discrimination between gunshots and
-  forestry-related sounds by retraining the model with such noises.
+  neural network (CNN) developed by Katsis et al.
+  (\protect\hyperlink{ref-katsisAutomatedDetectionGunshots2022}{2022})
+  for detecting gunshots in two sites of a tropical rainforest in French
+  Guiana, including an active logging area, using two
+  threshold-selection methods (maximum F1 and 95\% recall). The CNN had
+  a high recall, detecting 31 out of 32 gunshots with the maximum
+  confidence score. Under both methods, precision was lower at the
+  actively logged site, where most false positives were caused by
+  forestry activities. The CNN seems to be reliable for detecting
+  gunshots in forestry sites. Threshold selection should depend on
+  whether exhaustive detection or a reduced manual workload is the
+  priority. These findings support the use of PAM to assess the
+  spatio-temporal distribution of hunting, providing a basis for hunting
+  management in logged forests. Future work could improve discrimination
+  between gunshots and forestry-related sounds by retraining the model
+  with such noises.
 }
 \begin{document}
 % Makes all text pages the same height
@@ -377,72 +379,112 @@ network, forestry}
 \tableofcontents
 
 % Remove page numbering from the first page
-\thispagestyle{empty}\ifdefined\Shaded\renewenvironment{Shaded}{\begin{tcolorbox}[boxrule=0pt, borderline west={3pt}{0pt}{shadecolor}, interior hidden, sharp corners, enhanced, frame hidden, breakable]}{\end{tcolorbox}}\fi
+\thispagestyle{empty}\ifdefined\Shaded\renewenvironment{Shaded}{\begin{tcolorbox}[borderline west={3pt}{0pt}{shadecolor}, boxrule=0pt, breakable, interior hidden, enhanced, sharp corners, frame hidden]}{\end{tcolorbox}}\fi
 
 \hypertarget{introduction}{%
 \section{Introduction}\label{introduction}}
 
 Hunting is a major cause of defaunation that endangers forest
 regeneration, especially as hunters prefer large-bodied vertebrates
-(Bodmer 1995) that are important seed dispersers. Wildlife populations
-are ecosystem engineers; herbivory reduces seedling survival (Hoven et
-al. 2022; Weisberg and Bugmann 2003) and frugivory promotes seed
-dispersal (Hammond et al. 1996; Jansen and Zuidema 2001). Hunting
-impacts terrestrial vertebrate populations (Dirzo et al. 2014; Scabin
-and Peres 2021) and thereby plant populations, changing the composition
-and functional diversity of plant communities (Rogers et al. 2021).
-Those impacts result from direct and indirect cascading effects (Effiom
-et al. 2013; Gardner et al. 2019; Kurten 2013) affecting seedling
-recruitment (Kurten 2013) and forest biomass (Poulsen, Clark, and Palmer
-2013). Hunting regulation is a way to ensure sustainable forest stand
-management and the continuity of timber production as a crucial
-ecosystem service(Gupta et al. 2026). However, little is known on the
-state of wildlife population densities and hunting practices that are
-difficult to monitor in French Guiana, with few recent studies tackling
-the issue (Richard-Hansen et al. 2019; Vaessen 2024). Although hunting
-activity seems to be concentrated in areas opened by roads and forestry
-logging tracks (De Thoisy, Renoux, and Julliot 2005; Romero-Muñoz et al.
-2020), these areas are very large, limiting the coverage of ranger
-patrols and field surveys. Furthermore, methods directly relying on
-hunters (i.e.~interviews or harvest declarations) are prone to bias as
-respondents may be reluctant to report illegal activities (Jones et al.
-2020). As a result, the spatial and temporal distribution of hunting
+(\protect\hyperlink{ref-bodmerManagingAmazonianWildlife1995}{Bodmer
+1995}) that are important seed dispersers. Wildlife populations are
+ecosystem engineers; herbivory reduces seedling survival
+(\protect\hyperlink{ref-hovenWoodySeedlingCommunity2022}{Hoven et al.
+2022};
+\protect\hyperlink{ref-weisbergForestDynamicsUngulate2003}{Weisberg and
+Bugmann 2003}) and frugivory promotes seed dispersal
+(\protect\hyperlink{ref-hammondCompilationKnownGuianan1996}{Hammond et
+al. 1996}; \protect\hyperlink{ref-jansen3LoggingSeed2001}{Jansen and
+Zuidema 2001}). Hunting impacts terrestrial vertebrate populations
+(\protect\hyperlink{ref-dirzoDefaunationAnthropocene2014}{Dirzo et al.
+2014}; \protect\hyperlink{ref-scabinHuntingPressureModulates2021}{Scabin
+and Peres 2021}) and thereby plant populations, changing the composition
+and functional diversity of plant communities
+(\protect\hyperlink{ref-rogersCascadingImpactsSeed2021}{Rogers et al.
+2021}). Those impacts result from direct and indirect cascading effects
+(\protect\hyperlink{ref-effiomBushmeatHuntingChanges2013}{Effiom et al.
+2013};
+\protect\hyperlink{ref-gardnerQuantifyingImpactsDefaunation2019}{Gardner
+et al. 2019};
+\protect\hyperlink{ref-kurtenCascadingEffectsContemporaneous2013}{Kurten
+2013}) affecting seedling recruitment
+(\protect\hyperlink{ref-kurtenCascadingEffectsContemporaneous2013}{Kurten
+2013}) and forest biomass
+(\protect\hyperlink{ref-poulsenEcologicalErosionAfrotropical2013}{Poulsen,
+Clark, and Palmer 2013}). Hunting regulation is a way to ensure
+sustainable forest stand management and the continuity of timber
+production as a crucial ecosystem
+service(\protect\hyperlink{ref-guptaForestResourcesSustainable2026}{Gupta
+et al. 2026}). However, little is known on the state of wildlife
+population densities and hunting practices that are difficult to monitor
+in French Guiana, with few recent studies tackling the issue
+(\protect\hyperlink{ref-richard-hansenHuntingFrenchGuiana2019}{Richard-Hansen
+et al. 2019};
+\protect\hyperlink{ref-vaessenImpactsHuntingTree2024}{Vaessen 2024}).
+Although hunting activity seems to be concentrated in areas opened by
+roads and forestry logging tracks
+(\protect\hyperlink{ref-dethoisyHuntingNorthernFrench2005}{De Thoisy,
+Renoux, and Julliot 2005};
+\protect\hyperlink{ref-romero-munozIncreasingSynergisticEffects2020}{Romero-Muñoz
+et al. 2020}), these areas are very large, limiting the coverage of
+ranger patrols and field surveys. Furthermore, methods directly relying
+on hunters (i.e.~interviews or harvest declarations) are prone to bias
+as respondents may be reluctant to report illegal activities
+(\protect\hyperlink{ref-jonesConsequencesSurveyMethod2020}{Jones et al.
+2020}). As a result, the spatial and temporal distribution of hunting
 activity is still poorly documented in the territory. Recently, passive
 acoustic monitoring (PAM) has emerged as a promising approach to detect
-gunshots continuously over large areas (Dobbins et al. 2020) and can be
-used to quantify hunting intensity and its spatio-temporal patterns
-(Astaras et al. 2017, 2020; Pardo et al. 2022). However, PAM generates
-very large volumes of data in which gunshots are rare events, and manual
-checking of individual audio files is extremely time consuming.
-Automated detection models, using for instance convolutional neural
-networks (CNNs) (Dhar 2026; Nieto-Mora et al. 2023), can detect acoustic
-peaks and assign confidence scores based on the likelihood that the
-acoustic signal was caused by a gunshot. Selecting a precise threshold
-on the confidence score above which the observation should be considered
-as gunshot is tricky, as it represents a tradeoff between maximising
-both recall and precision (Katsis et al. 2022) and depends on the local
-acoustic environment. While acoustic detection of gunshots through CNNs
-has been tested in a nature reserve of moist tropical forests in Belize
-(Katsis et al. 2022), it has yet to be applied in active forestry sites.
-The soundscape differs between managed and preserved forests due to
-changes in tree-densities and noisy exploitation activities
-(i.e.~opening of tracks, logging) recorded at low frequencies that could
-interfere with the detection of the gunshots by the model, therefore
-decreasing its precision (Katsis et al. 2022).
+gunshots continuously over large areas
+(\protect\hyperlink{ref-dobbinsIntegratedApproachMeasure2020}{Dobbins et
+al. 2020}) and can be used to quantify hunting intensity and its
+spatio-temporal patterns
+(\protect\hyperlink{ref-astarasPassiveAcousticMonitoring2017}{Astaras et
+al. 2017}, \protect\hyperlink{ref-astarasBootsGroundRole2020}{2020};
+\protect\hyperlink{ref-pardoPredictingPoachingHotspots2022}{Pardo et al.
+2022}). However, PAM generates very large volumes of data in which
+gunshots are rare events, and manual checking of individual audio files
+is extremely time consuming. Automated detection models, using for
+instance convolutional neural networks (CNNs)
+(\protect\hyperlink{ref-dharFightingPoachingHighPrecision2026}{Dhar
+2026};
+\protect\hyperlink{ref-nieto-moraSystematicReviewMachine2023}{Nieto-Mora
+et al. 2023}), can detect acoustic peaks and assign confidence scores
+based on the likelihood that the acoustic signal was caused by a
+gunshot. Selecting a precise threshold on the confidence score above
+which the observation should be considered as gunshot is tricky, as it
+represents a tradeoff between maximising both recall and precision
+(\protect\hyperlink{ref-katsisAutomatedDetectionGunshots2022}{Katsis et
+al. 2022}) and depends on the local acoustic environment. While acoustic
+detection of gunshots through CNNs has been tested in a nature reserve
+of moist tropical forests in Belize
+(\protect\hyperlink{ref-katsisAutomatedDetectionGunshots2022}{Katsis et
+al. 2022}), it has yet to be applied in active forestry sites. The
+soundscape differs between managed and preserved forests due to changes
+in tree-densities and noisy exploitation activities (i.e.~opening of
+tracks, logging) recorded at low frequencies that could interfere with
+the detection of the gunshots by the model, therefore decreasing its
+precision
+(\protect\hyperlink{ref-katsisAutomatedDetectionGunshots2022}{Katsis et
+al. 2022}).
 
 In this study, we assess whether active forestry affects gunshot
-detection by the CNN model developed by Katsis et al. (2022) when
-applied to logged sites in a similar tropical rainforest context in
+detection by the CNN model developed by Katsis et al.
+(\protect\hyperlink{ref-katsisAutomatedDetectionGunshots2022}{2022})
+when applied to logged sites in a similar tropical rainforest context in
 French Guiana. We hypothesise that (a) the model will perform as in
-Katsis et al. (2022) in our not-actively logged site as it is similar to
-the one on which their model was trained, but that it will perform less
-well in our actively logged site (Katsis et al. 2022; Best et al. 2020).
-We also hypothesise that (b) false positive rates will be higher in the
-actively logged site as forestry-related sounds, absent from the
-original dataset, could be misclassified as gunshots. This study aims to
-determine the transferability of this CNN model to logged forests in
-French Guiana to better monitor hunting activity and support sustainable
-forest management.
+Katsis et al.
+(\protect\hyperlink{ref-katsisAutomatedDetectionGunshots2022}{2022}) in
+our not-actively logged site as it is similar to the one on which their
+model was trained, but that it will perform less well in our actively
+logged site
+(\protect\hyperlink{ref-katsisAutomatedDetectionGunshots2022}{Katsis et
+al. 2022}; \protect\hyperlink{ref-bestDeepLearningDomain2020}{Best et
+al. 2020}). We also hypothesise that (b) false positive rates will be
+higher in the actively logged site as forestry-related sounds, absent
+from the original dataset, could be misclassified as gunshots. This
+study aims to determine the transferability of this CNN model to logged
+forests in French Guiana to better monitor hunting activity and support
+sustainable forest management.
 
 \hypertarget{methods}{%
 \section{Methods}\label{methods}}
@@ -462,8 +504,9 @@ This study was conducted at two sites in the Régina--Saint-Georges
 forest in September 2026. The first site, Mataroni, is located in the
 main timber supply area of French Guiana, while the second site,
 Gabaret, belongs to the recently opened RN2--Saint-Georges logging area
-(ONF 2022) (Figure~\ref{fig-map}). Forestry engines were operating near
-the Gabaret sensors during the study period, but not at Mataroni.
+(\protect\hyperlink{ref-onfProgrammeRegionalMise2022}{ONF 2022})
+(Figure~\ref{fig-map}). Forestry engines were operating near the Gabaret
+sensors during the study period, but not at Mataroni.
 
 \hypertarget{protocol}{%
 \subsection{Protocol}\label{protocol}}
@@ -475,14 +518,18 @@ sensor was configured for continuous 24-hour recording in WAV format at
 a sampling rate of 24 kHz. Microphone gain was set to 18 dB, with a 200
 Hz high-pass filter to reduce wind and low-frequency background noise
 while preserving gunshots, whose peak frequencies range from 370 to
-1,642 Hz (Hedley et al. 2022).\\
-As hunting is concentrated along logging tracks (De Thoisy, Renoux, and
-Julliot 2005), the sensors were placed along the tracks in 1 km radius
-intervals (Figure~\ref{fig-map}). Each sensor was attached to a tree
-about 50 m from the track and 2 m above the ground, on the upslope side
-of the track. Sensors were oriented toward the track, as microphones are
-biased toward the direction they face (Shaw, Müller, and
-Scherer-Lorenzen 2022). They were protected from rain by half a plastic
+1,642 Hz
+(\protect\hyperlink{ref-hedleyAcousticDetectionGunshots2022}{Hedley et
+al. 2022}).\\
+As hunting is concentrated along logging tracks
+(\protect\hyperlink{ref-dethoisyHuntingNorthernFrench2005}{De Thoisy,
+Renoux, and Julliot 2005}), the sensors were placed along the tracks in
+1 km radius intervals (Figure~\ref{fig-map}). Each sensor was attached
+to a tree about 50 m from the track and 2 m above the ground, on the
+upslope side of the track. Sensors were oriented toward the track, as
+microphones are biased toward the direction they face
+(\protect\hyperlink{ref-shawSlopeDoesNot2022}{Shaw, Müller, and
+Scherer-Lorenzen 2022}). They were protected from rain by half a plastic
 bottle (Figure~\ref{fig-sensor_shooting} a). Finally, the GPS
 coordinates of the sensors were recorded.\\
 Once all the sensors were installed, 32 controlled 12-gauge gunshots
@@ -490,8 +537,8 @@ were fired over 48 h, 16 per site (Figure~\ref{fig-sensor_shooting} b).
 Each gunshot was fired at a random location between two sensors
 (Figure~\ref{fig-map}). The time and GPS coordinates of each shot were
 recorded. Since gunshots can be detected up to 1.2 km away in forest
-(Astaras et al. 2020), each one could be detected by at least two
-sensors.
+(\protect\hyperlink{ref-astarasBootsGroundRole2020}{Astaras et al.
+2020}), each one could be detected by at least two sensors.
 
 \begin{figure}[H]
 
@@ -507,7 +554,9 @@ Mataroni and Gabaret. Forestry tracks: ONF; national roads and
 municipalities: IGN BD TOPO. Basemap: Sentinel-2 cloudless
 (https://s2maps.eu) by EOX IT Services GmbH (contains modified
 Copernicus Sentinel data 2020). Mapping was made using QGIS Geographic
-Information System (version 4.2.2) (Q. D. Team 2026).}
+Information System (version 4.2.2)
+(\protect\hyperlink{ref-qgisdevelopmentteamQGISGeographicInformation2026}{Q.
+D. Team 2026}).}
 
 \end{figure}
 
@@ -529,27 +578,31 @@ fired from a forest track during the field experiment.}
 \subsection{Data treatment}\label{data-treatment}}
 
 The acoustic recordings were analysed using a Python-based algorithm
-originally described by Katsis et al. (2022) and adapted by Zer (2026),
-run in a Docker container (Docker Engine version 29.8.0). The algorithm
-cut the recordings into 4-second intervals with an overlap of 2 seconds
-each and then transformed them into spectrograms. These were analyzed
-with a convolutional neural network (CNN) model, trained to detect
-gunshots by recognizing audio peaks at low bandwidths. The model assigns
-a confidence score to each observation as it is difficult to
-differentiate between nature-related noises and gunshots at a low
-bandwidth. As loud sounds can be detected by several acoustic sensors
-simultaneously, the algorithm clusters temporally linked observations,
-resulting in 5759 observations and 1263 clusters with a confidence score
-higher than 0.5. To keep only one observation per cluster, we selected
-the one whose sensor was assigned the highest confidence score. Within a
-time window up to 30 seconds before and 59 seconds after the registered
-gunshot time, we identified real gunshot detections by listening to
-recordings and checking on their spectrograms using Raven Lite
-{[}version 2.0.5; Yang (2026){]}. This time interval was chosen to
-account for inaccuracies in timestamping gunshots and sound delay. False
-positives were classified as forestry, falling branches and trees, and
-animals. Forestry includes noises made by forestry engines and logged
-trees that are distinct from natural falls of branches and trees.
+originally described by Katsis et al.
+(\protect\hyperlink{ref-katsisAutomatedDetectionGunshots2022}{2022}) and
+adapted by Zer
+(\protect\hyperlink{ref-Onfg_gunshot_classifierREADMEmdMain}{2026}), run
+in a Docker container (Docker Engine version 29.8.0). The algorithm cut
+the recordings into 4-second intervals with an overlap of 2 seconds each
+and then transformed them into spectrograms. These were analyzed with a
+convolutional neural network (CNN) model, trained to detect gunshots by
+recognizing audio peaks at low bandwidths. The model assigns a
+confidence score to each observation as it is difficult to differentiate
+between nature-related noises and gunshots at a low bandwidth. As loud
+sounds can be detected by several acoustic sensors simultaneously, the
+algorithm clusters temporally linked observations, resulting in 5759
+observations and 1263 clusters with a confidence score higher than 0.5.
+To keep only one observation per cluster, we selected the one whose
+sensor was assigned the highest confidence score. Within a time window
+up to 30 seconds before and 59 seconds after the registered gunshot
+time, we identified real gunshot detections by listening to recordings
+and checking on their spectrograms using Raven Lite {[}version 2.0.5;
+Yang (\protect\hyperlink{ref-yangCornellLabOrnithology2026}{2026}){]}.
+This time interval was chosen to account for inaccuracies in
+timestamping gunshots and sound delay. False positives were classified
+as forestry, falling branches and trees, and animals. Forestry includes
+noises made by forestry engines and logged trees that are distinct from
+natural falls of branches and trees.
 
 \hypertarget{data-analysis}{%
 \subsection{Data analysis}\label{data-analysis}}
@@ -563,13 +616,15 @@ positive, and recall: \[Recall = \frac{TP}{TP + FN}\] where FN = false
 negative, and plotted the output in a Precision-Recall Curve (PRC). A
 PRC was chosen instead of the commonly applied Receiver Operation
 Characteristic (ROC) plot due to its robustness to highly imbalance data
-with far more negative than positive observations (Saito and Rehmsmeier
-2015). As Mataroni and Gabaret had different total observation times and
-both FP and TN (true negative) increase with observation time, we
-adjusted them by time: \[FP_{adj}=\frac{FP}{T}*T_{ref}\]
-\[TN_{adj}=\frac{TN}{T}*T_{ref}\] Where T = observation time at given
-sample site and Tref. = observation time at Gabaret and an adjusted
-precision for Mataroni: \[Precision_{adj}= \frac{TP}{TP+FP_{adj}}\]
+with far more negative than positive observations
+(\protect\hyperlink{ref-saitoPrecisionRecallPlotMore2015}{Saito and
+Rehmsmeier 2015}). As Mataroni and Gabaret had different total
+observation times and both FP and TN (true negative) increase with
+observation time, we adjusted them by time:
+\[FP_{adj}=\frac{FP}{T}*T_{ref}\] \[TN_{adj}=\frac{TN}{T}*T_{ref}\]
+Where T = observation time at given sample site and Tref. = observation
+time at Gabaret and an adjusted precision for Mataroni:
+\[Precision_{adj}= \frac{TP}{TP+FP_{adj}}\]
 
 Based on these values, two methods were used to identify a threshold
 above which an observation should be considered as gunshot. First, the
@@ -585,11 +640,16 @@ Using the identified thresholds, confusion matrices were calculated to
 represent the proportions of TP, FP, TN and FN for the two methods,
 using \(FP_{adj}\) and \(TN_{adj}\) for Mataroni.\\
 Finally, the sounds causing FP were detailed for each site and method.\\
-Figures were plotted with the ggplot2 package (version 4.0.4) (Wickham
-et al. 2007) and cowplot package (version 1.2.0) (Wilke 2015). Tables
-were plotted with the kableExtra package (version 1.4.1) (Zhu et al.
-2017). All analyses were conducted using R programming language (version
-4.6.2) (R. C. Team 2026).
+Figures were plotted with the ggplot2 package (version 4.0.4)
+(\protect\hyperlink{ref-wickhamGgplot2CreateElegant2007}{Wickham et al.
+2007}) and cowplot package (version 1.2.0)
+(\protect\hyperlink{ref-wilkeCowplotStreamlinedPlot2015}{Wilke 2015}).
+Tables were plotted with the kableExtra package (version 1.4.1)
+(\protect\hyperlink{ref-zhuKableExtraConstructComplex2017}{Zhu et al.
+2017}). All analyses were conducted using R programming language
+(version 4.6.2)
+(\protect\hyperlink{ref-rcoreteamLanguageEnvironmentStatistical2026}{R.
+C. Team 2026}).
 
 \scriptsize
 
@@ -817,14 +877,16 @@ threshold selection method is preferable.
 \hypertarget{conclusion}{%
 \section{Conclusion}\label{conclusion}}
 
-The CNN developed by Katsis et al. (2022) detected almost all the
-gunshots, with very high confidence scores. Active logging increased the
-number of false positives through sounds caused by forestry machines and
-falling trees, thereby lowering precision at Gabaret. At this site, the
-maximum F1 method reduced false positives but missed one gunshot, while
-the 95\% recall method detected all shots at the cost of precision. The
-CNN could be used to monitor hunting pressure over large areas and long
-periods as a tool for sustainable forest management.
+The CNN developed by Katsis et al.
+(\protect\hyperlink{ref-katsisAutomatedDetectionGunshots2022}{2022})
+detected almost all the gunshots, with very high confidence scores.
+Active logging increased the number of false positives through sounds
+caused by forestry machines and falling trees, thereby lowering
+precision at Gabaret. At this site, the maximum F1 method reduced false
+positives but missed one gunshot, while the 95\% recall method detected
+all shots at the cost of precision. The CNN could be used to monitor
+hunting pressure over large areas and long periods as a tool for
+sustainable forest management.
 
 \hypertarget{acknowledgements}{%
 \section{Acknowledgements}\label{acknowledgements}}
