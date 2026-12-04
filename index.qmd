@@ -4,9 +4,11 @@ title: "Automated acoustic gunshot detection in a logged tropical rainforest in 
 # Output formats
 format:
   stylisharticle-pdf:
+    toc: false
     keep-tex: true
     header-includes:
       - \definecolor{grey}{RGB}{191, 191, 191}
+      - \AtBeginDocument{\renewcommand{\tableofcontents}{}}
 
   stylisharticle-html:
     css: colors.css
