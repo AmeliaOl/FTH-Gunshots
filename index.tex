@@ -417,7 +417,7 @@ network, forestry}
 Hunting is a major cause of defaunation that endangers forest
 regeneration, especially as hunters prefer large-bodied vertebrates
 (Bodmer 1995) that are important seed dispersers. Wildlife populations
-are ecosystem engineers; herbivory reduces seedling survival (Hoven et
+structure their ecosystem; herbivory reduces seedling survival (Hoven et
 al. 2022; Weisberg and Bugmann 2003) and frugivory promotes seed
 dispersal (Hammond et al. 1996; Jansen and Zuidema 2001). Hunting
 impacts terrestrial vertebrate populations (Dirzo et al. 2014; Scabin
@@ -430,12 +430,12 @@ recruitment (Kurten 2013) and forest biomass (Poulsen, Clark, and Palmer
 
 Hunting regulation is a way to ensure sustainable forest stand
 management and the continuity of timber production as a crucial
-ecosystem service(Gupta et al. 2026). However, little is known on the
+ecosystem service (Gupta et al. 2026). However, little is known on the
 state of wildlife population densities and hunting practices that are
 difficult to monitor in French Guiana, with few recent studies tackling
 the issue (Richard-Hansen et al. 2019; Vaessen 2024). Although hunting
 activity seems to be concentrated in areas opened by roads and forestry
-logging tracks (De Thoisy, Renoux, and Julliot 2005; Romero-Muñoz et al.
+logging tracks (de Thoisy, Renoux, and Julliot 2005; Romero-Muñoz et al.
 2020), these areas are very large, limiting the coverage of ranger
 patrols and field surveys. Furthermore, methods directly relying on
 hunters (i.e.~interviews or harvest declarations) are prone to bias as
@@ -454,18 +454,28 @@ convolutional neural networks (CNNs) (Dhar 2026; Nieto-Mora et al.
 2023), can detect acoustic peaks and assign confidence scores based on
 the likelihood that the acoustic signal was caused by a gunshot.
 Selecting a precise threshold on the confidence score above which the
-observation should be considered as gunshot is tricky, as it represents
+observation will be considered as a gunshot is tricky, as it represents
 a tradeoff between maximising both recall and precision (Katsis et al.
 2022) and depends on the local acoustic environment.
 
+\textless\textless\textless\textless\textless\textless\textless{} HEAD
 While acoustic detection of gunshots through CNNs has been tested in a
 nature reserve of moist tropical forests in Belize (Katsis et al. 2022),
 it has yet to be applied in active forestry sites. The soundscape
 differs between managed and preserved forests due to changes in tree
-densities and noisy exploitation activities (i.e.~opening of tracks,
-logging) recorded at low frequencies that could interfere with the
-detection of the gunshots by the model, therefore decreasing its
-precision (Katsis et al. 2022).
+density and noisy exploitation activities (\emph{e.g.} opening of
+tracks, logging) recorded at low frequencies. This difference could
+interfere with the detection of the gunshots by the model, therefore
+decreasing its precision (Katsis et al. 2022). ======= While acoustic
+detection of gunshots through CNNs has been tested in a nature reserve
+of moist tropical forests in Belize (Katsis et al. 2022), it has yet to
+be applied in active forestry sites. The soundscape differs between
+managed and preserved forests due to changes in tree densities and noisy
+exploitation activities (i.e.~opening of tracks, logging) recorded at
+low frequencies that could interfere with the detection of the gunshots
+by the model, therefore decreasing its precision (Katsis et al. 2022).
+\textgreater\textgreater\textgreater\textgreater\textgreater\textgreater\textgreater{}
+d9a884bdc851aa6ffa9b72728e982157b7a62028
 
 In this study, we assess whether active forestry affects gunshot
 detection by the CNN model developed by Katsis et al. (2022) when
@@ -510,7 +520,7 @@ a sampling rate of 24 kHz. Microphone gain was set to 18 dB, with a 200
 Hz high-pass filter to reduce wind and low-frequency background noise
 while preserving gunshots, whose peak frequencies range from 370 to
 1,642 Hz (Hedley et al. 2022).\\
-As hunting is concentrated along logging tracks (De Thoisy, Renoux, and
+As hunting is concentrated along logging tracks (de Thoisy, Renoux, and
 Julliot 2005), the sensors were placed along the tracks in 1 km radius
 intervals (Figure~\ref{fig-map}). Each sensor was attached to a tree
 about 50 m from the track and 2 m above the ground, on the upslope side
@@ -577,12 +587,12 @@ higher than 0.5. To keep only one observation per cluster, we selected
 the one whose sensor was assigned the highest confidence score. Within a
 time window up to 30 seconds before and 59 seconds after the registered
 gunshot time, we identified real gunshot detections by listening to
-recordings and checking on their spectrograms using Raven Lite
-{[}version 2.0.5; Yang (2026){]}. This time interval was chosen to
-account for inaccuracies in timestamping gunshots and sound delay. False
-positives were classified as forestry, falling branches and trees, and
-animals. Forestry includes noises made by forestry engines and logged
-trees that are distinct from natural falls of branches and trees.
+recordings and checking on their spectrograms using Raven Lite (version
+2.0.5) (Yang 2026). This time interval was chosen to account for
+inaccuracies in timestamping gunshots and sound delay. False positives
+were classified as forestry, falling branches and trees, and animals.
+Forestry includes noises made by forestry engines and logged trees that
+are distinct from natural falls of branches and trees.
 
 \subsection{Data analysis}\label{data-analysis}
 
@@ -844,7 +854,7 @@ Correlates of Game Choice by Detribalized Hunters'}. \emph{Ecological
 Applications} 5 (4): 872--77. \url{https://doi.org/10.2307/2269338}.
 
 \bibitem[\citeproctext]{ref-dethoisyHuntingNorthernFrench2005}
-De Thoisy, Benoit, François Renoux, and Catherine Julliot. 2005.
+de Thoisy, Benoit, François Renoux, and Catherine Julliot. 2005.
 {`Hunting in Northern {French Guiana} and Its Impact on Primate
 Communities'}. \emph{Oryx} 39 (2): 149--57.
 \url{https://doi.org/10.1017/S0030605305000384}.
