@@ -148,12 +148,28 @@ set.seed(973)
 ```
 
 # Introduction
-Hunting is a major cause of defaunation that endangers forest regeneration, especially as hunters prefer large-bodied vertebrates [@bodmerManagingAmazonianWildlife1995] that are important seed dispersers. Wildlife populations are ecosystem engineers; herbivory reduces seedling survival [@hovenWoodySeedlingCommunity2022; @weisbergForestDynamicsUngulate2003] and frugivory promotes seed dispersal [@hammondCompilationKnownGuianan1996; @jansen3LoggingSeed2001]. Hunting impacts terrestrial vertebrate populations [@dirzoDefaunationAnthropocene2014; @scabinHuntingPressureModulates2021] and thereby plant populations, changing the composition and functional diversity of plant communities [@rogersCascadingImpactsSeed2021]. Those impacts result from direct and indirect cascading effects [@effiomBushmeatHuntingChanges2013; @gardnerQuantifyingImpactsDefaunation2019; @kurtenCascadingEffectsContemporaneous2013] affecting seedling recruitment [@kurtenCascadingEffectsContemporaneous2013] and forest biomass [@poulsenEcologicalErosionAfrotropical2013].
-Hunting regulation is a way to ensure sustainable forest stand management and the continuity of timber production as a crucial ecosystem service[@guptaForestResourcesSustainable2026]. However, little is known on the state of wildlife population densities and hunting practices that are difficult to monitor in French Guiana, with few recent studies tackling the issue [@richard-hansenHuntingFrenchGuiana2019; @vaessenImpactsHuntingTree2024]. Although hunting activity seems to be concentrated in areas opened by roads and forestry logging tracks [@dethoisyHuntingNorthernFrench2005; @romero-munozIncreasingSynergisticEffects2020], these areas are very large, limiting the coverage of ranger patrols and field surveys. Furthermore, methods directly relying on hunters (i.e. interviews or harvest declarations) are prone to bias as respondents may be reluctant to report illegal activities [@jonesConsequencesSurveyMethod2020]. As a result, the spatial and temporal distribution of hunting activity is still poorly documented in the territory.
-Recently, passive acoustic monitoring (PAM) has emerged as a promising approach to detect gunshots continuously over large areas [@dobbinsIntegratedApproachMeasure2020] and can be used to quantify hunting intensity and its spatio-temporal patterns [@astarasPassiveAcousticMonitoring2017; @astarasBootsGroundRole2020; @pardoPredictingPoachingHotspots2022]. However, PAM generates very large volumes of data in which gunshots are rare events, and manual checking of individual audio files is extremely time consuming. Automated detection models, using for instance convolutional neural networks (CNNs) [@dharFightingPoachingHighPrecision2026; @nieto-moraSystematicReviewMachine2023], can detect acoustic peaks and assign confidence scores based on the likelihood that the acoustic signal was caused by a gunshot. Selecting a precise threshold on the confidence score above which the observation should be considered as gunshot is tricky, as it represents a tradeoff between maximising both recall and precision [@katsisAutomatedDetectionGunshots2022] and depends on the local acoustic environment. 
+Hunting is a major cause of defaunation that endangers forest regeneration, especially as hunters prefer large-bodied vertebrates [@bodmerManagingAmazonianWildlife1995] that are important seed dispersers. 
+Wildlife populations are ecosystem engineers; herbivory reduces seedling survival [@hovenWoodySeedlingCommunity2022; @weisbergForestDynamicsUngulate2003] and frugivory promotes seed dispersal [@hammondCompilationKnownGuianan1996; @jansen3LoggingSeed2001]. 
+Hunting impacts terrestrial vertebrate populations [@dirzoDefaunationAnthropocene2014; @scabinHuntingPressureModulates2021] and thereby plant populations, changing the composition and functional diversity of plant communities [@rogersCascadingImpactsSeed2021]. 
+Those impacts result from direct and indirect cascading effects [@effiomBushmeatHuntingChanges2013; @gardnerQuantifyingImpactsDefaunation2019; @kurtenCascadingEffectsContemporaneous2013] affecting seedling recruitment [@kurtenCascadingEffectsContemporaneous2013] and forest biomass [@poulsenEcologicalErosionAfrotropical2013].
+
+Hunting regulation is a way to ensure sustainable forest stand management and the continuity of timber production as a crucial ecosystem service[@guptaForestResourcesSustainable2026]. 
+However, little is known on the state of wildlife population densities and hunting practices that are difficult to monitor in French Guiana, with few recent studies tackling the issue [@richard-hansenHuntingFrenchGuiana2019; @vaessenImpactsHuntingTree2024]. 
+Although hunting activity seems to be concentrated in areas opened by roads and forestry logging tracks [@dethoisyHuntingNorthernFrench2005; @romero-munozIncreasingSynergisticEffects2020], these areas are very large, limiting the coverage of ranger patrols and field surveys. 
+Furthermore, methods directly relying on hunters (i.e. interviews or harvest declarations) are prone to bias as respondents may be reluctant to report illegal activities [@jonesConsequencesSurveyMethod2020]. 
+As a result, the spatial and temporal distribution of hunting activity is still poorly documented in the territory.
+
+Recently, passive acoustic monitoring (PAM) has emerged as a promising approach to detect gunshots continuously over large areas [@dobbinsIntegratedApproachMeasure2020] and can be used to quantify hunting intensity and its spatio-temporal patterns [@astarasPassiveAcousticMonitoring2017; @astarasBootsGroundRole2020; @pardoPredictingPoachingHotspots2022]. 
+However, PAM generates very large volumes of data in which gunshots are rare events, and manual checking of individual audio files is extremely time consuming. 
+Automated detection models, using for instance convolutional neural networks (CNNs) [@dharFightingPoachingHighPrecision2026; @nieto-moraSystematicReviewMachine2023], can detect acoustic peaks and assign confidence scores based on the likelihood that the acoustic signal was caused by a gunshot. 
+Selecting a precise threshold on the confidence score above which the observation should be considered as gunshot is tricky, as it represents a tradeoff between maximising both recall and precision [@katsisAutomatedDetectionGunshots2022] and depends on the local acoustic environment. 
+
 While acoustic detection of gunshots through CNNs has been tested in a nature reserve of moist tropical forests in Belize [@katsisAutomatedDetectionGunshots2022], it has yet to be applied in active forestry sites. The soundscape differs between managed and preserved forests due to changes in tree-densities and noisy exploitation activities (i.e. opening of tracks, logging) recorded at low frequencies that could interfere with the detection of the gunshots by the model, therefore decreasing its precision [@katsisAutomatedDetectionGunshots2022].
 
-In this study, we assess whether active forestry affects gunshot detection by the CNN model developed by @katsisAutomatedDetectionGunshots2022 when applied to logged sites in a similar tropical rainforest context in French Guiana. We hypothesise that (a) the model will perform as in @katsisAutomatedDetectionGunshots2022 in our not-actively logged site as it is similar to the one on which their model was trained, but that it will perform less well in our actively logged site [@katsisAutomatedDetectionGunshots2022; @bestDeepLearningDomain2020]. We also hypothesise that (b) false positive rates will be higher in the actively logged site as forestry-related sounds, absent from the original dataset, could be misclassified as gunshots. This study aims to determine the transferability of this CNN model to logged forests in French Guiana to better monitor hunting activity and support sustainable forest management.
+In this study, we assess whether active forestry affects gunshot detection by the CNN model developed by @katsisAutomatedDetectionGunshots2022 when applied to logged sites in a similar tropical rainforest context in French Guiana. 
+We hypothesise that (a) the model will perform as in @katsisAutomatedDetectionGunshots2022 in our not-actively logged site as it is similar to the one on which their model was trained, but that it will perform less well in our actively logged site [@katsisAutomatedDetectionGunshots2022; @bestDeepLearningDomain2020]. 
+We also hypothesise that (b) false positive rates will be higher in the actively logged site as forestry-related sounds, absent from the original dataset, could be misclassified as gunshots. 
+This study aims to determine the transferability of this CNN model to logged forests in French Guiana to better monitor hunting activity and support sustainable forest management.
 
 
 # Methods
@@ -516,7 +532,7 @@ results_combined <- analyse_combined(combined_data)
 
 # Results
 
-The CNN model assigned a confidence score of 1 to 31 out of the 32 fired gunshots, with the remaining gunshot being fired in Gabaret with a confidence score of 0.99996.
+The CNN model assigned a confidence score of 1 to 31 out of the 32 fired gunshots, with the remaining gunshot being fired in Gabaret with a confidence score of 0.99996. 
 This led to the same selected threshold for both methods in the combined dataset and in the Mataroni dataset, and a different selected threshold in the Gabaret dataset (@tbl-threshold-and-f1).
 
 ::: {#tbl-threshold-and-f1 tbl-pos="H"}
@@ -608,13 +624,14 @@ knitr::kable(
 )
 ```
 
-Selected thresholds and F1 scores to either achieve a recall of at least 95% or maximise F1.
-In Mataroni, F1 scores were adjusted for differences in monitoring duration, while Gabaret served as the reference site.
+Selected thresholds and F1 scores to either achieve a recall of at least 95% or maximise F1 scores. 
+In Mataroni, F1 scores were adjusted for differences in monitoring duration, while Gabaret served as the reference site. 
 CM = classification method.
 :::
 
-The model precision was high for the combined dataset (precision = `r round(results_combined$selected_95$precision, 2)`) and Mataroni (precision = `r round(results_mataroni$selected_95$precision_adjusted, 2)`) for both threshold selection methods.
-Gabaret had a lower precision under the maximising F1 score threshold selection method (precision = `r round(results_gabaret$selected_f1$precision_adjusted, 2)`), while the 95% recall threshold selection method resulted in a markedly lower precision (precision = `r round(results_gabaret$selected_95$precision_adjusted, 2)`) (@fig-precision-recall-curves).
+The model precision was high for the combined dataset (precision = `r round(results_combined$selected_95$precision, 2)`) and Mataroni (precision = `r round(results_mataroni$selected_95$precision_adjusted, 2)`) for both threshold selection methods. 
+Gabaret had a slightly lower precision under the maximising F1 score threshold selection method (precision =  `r round(results_gabaret$selected_f1$precision_adjusted, 2)`), while the 95% recall threshold selection method resulted in a markedly lower precision (precision =  `r round(results_gabaret$selected_95$precision_adjusted, 2)` )  (@fig-precision-recall-curves). 
+The model recall was `r round(results_mataroni$selected_95$recall, 2)` for both threshold selection methods in Mataroni and for the 95% recall method in Gabaret, while it was `r round(results_combined$selected_95$recall, 2)` for both threshold selection methods in the combined dataset and `r round(results_gabaret$selected_f1$recall, 2)` for the maximsing F1 score threshold in Gabaret.
 
 ::: {#fig-precision-recall-curves fig-pos="H"}
 ```{r}
@@ -751,13 +768,14 @@ final_plot <- plot_grid(
 print(final_plot)
 ```
 
-Precision and recall curves of the CNN model on gunshot observations in A) both sites combined, B) Mataroni and C) Gabaret.
-In Mataroni, precision and F1 calculation were adjusted for differences in monitoring duration, while Gabaret served as the reference site.
+Precision and recall curves of the CNN model on gunshot observations in A) both sites combined, B) Mataroni and C) Gabaret. 
+In Mataroni, precision and F1 calculation were adjusted for differences in monitoring duration, while Gabaret served as the reference site. 
 Thresholds were selected to either achieve at least 95% recall or maximise F1.
 :::
 
-For both methods of threshold selection, fewer FP were observed in Mataroni than in Gabaret (@tbl-confusion_matrix), especially considering the 95% recall method classifying 2 FP for Mataroni and 22 for Gabaret.
+For both methods of threshold selection, fewer FP were observed in Mataroni than in Gabaret (@tbl-confusion_matrix), especially considering the 95% recall method classifying 2 FP for Mataroni and 22 for Gabaret. 
 Using the maximum $F1_{adj}$ method in Gabaret resulted in 15 fewer $FP_{adj}$ while adding one FN.
+
 
 ::: {#tbl-confusion_matrix tbl-pos="H"}
 ```{r}
@@ -1001,7 +1019,6 @@ knitr::kable(
 Number of false positives by type of sound at Mataroni and Gabaret, for each threshold-selection method (95% = 95% recall, F1 = maximum F1).
 At Mataroni, both methods gave the same threshold (1).
 Forestry includes noises made by forestry engines and by logged trees while the falling branches and trees category refers to natural falls.
-One detection caused by the voices of the field team was excluded from Tables 2 and 3.
 :::
 
 Forestry was the main source of FP in Gabaret and represented the main difference in model performance between the two sites (@tbl-fp_sound).
