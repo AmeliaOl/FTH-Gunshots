@@ -69,13 +69,8 @@
 \makeatother
 
 
-<<<<<<< HEAD
 \usepackage{longtable,booktabs,array}
 \newcounter{none} % for unnumbered tables
-=======
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}\usepackage{longtable,booktabs,array}
->>>>>>> 2edfaa1f005e007687ddd13adfbb00d6a42e6859
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
@@ -136,7 +131,6 @@
 \newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
 \newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
 
-<<<<<<< HEAD
 \ifLuaTeX
 \usepackage[bidi=basic,shorthands=off]{babel}
 \else
@@ -158,8 +152,6 @@
 
 \usepackage[]{csquotes}
 
-=======
->>>>>>> 2edfaa1f005e007687ddd13adfbb00d6a42e6859
 % -------------- Additional packages
 \usepackage{orcidlink}  % Orcid logo and link to author page
 
@@ -413,11 +405,7 @@ network, forestry}
 \tableofcontents
 
 % Remove page numbering from the first page
-<<<<<<< HEAD
 \thispagestyle{empty}
-=======
-\thispagestyle{empty}\ifdefined\Shaded\renewenvironment{Shaded}{\begin{tcolorbox}[boxrule=0pt, borderline west={3pt}{0pt}{shadecolor}, interior hidden, sharp corners, enhanced, frame hidden, breakable]}{\end{tcolorbox}}\fi
->>>>>>> 2edfaa1f005e007687ddd13adfbb00d6a42e6859
 
 \section{Introduction}\label{introduction}
 
@@ -432,24 +420,19 @@ and Peres 2021) and thereby plant populations, changing the composition
 and functional diversity of plant communities (Rogers et al. 2021).
 Those impacts result from direct and indirect cascading effects (Effiom
 et al. 2013; Gardner et al. 2019; Kurten 2013) affecting seedling
-<<<<<<< HEAD
 recruitment (Kurten 2013) and forest biomass (Poulsen et al. 2013).
 
 Hunting regulation is a way to ensure sustainable forest stand
-=======
-recruitment (Kurten 2013) and forest biomass (Poulsen, Clark, and Palmer
-2013). Hunting regulation is a way to ensure sustainable forest stand
->>>>>>> 2edfaa1f005e007687ddd13adfbb00d6a42e6859
 management and the continuity of timber production as a crucial
 ecosystem service(Gupta et al. 2026). However, little is known on the
 state of wildlife population densities and hunting practices that are
 difficult to monitor in French Guiana, with few recent studies tackling
 the issue (Richard-Hansen et al. 2019; Vaessen 2024). Although hunting
 activity seems to be concentrated in areas opened by roads and forestry
-logging tracks (De Thoisy, Renoux, and Julliot 2005; Romero-Muñoz et al.
-2020), these areas are very large, limiting the coverage of ranger
-patrols and field surveys. Furthermore, methods directly relying on
-hunters (i.e.~interviews or harvest declarations) are prone to bias as
+logging tracks (De Thoisy et al. 2005; Romero-Muñoz et al. 2020), these
+areas are very large, limiting the coverage of ranger patrols and field
+surveys. Furthermore, methods directly relying on hunters
+(i.e.~interviews or harvest declarations) are prone to bias as
 respondents may be reluctant to report illegal activities (Jones et al.
 2020). As a result, the spatial and temporal distribution of hunting
 activity is still poorly documented in the territory.
@@ -521,15 +504,14 @@ a sampling rate of 24 kHz. Microphone gain was set to 18 dB, with a 200
 Hz high-pass filter to reduce wind and low-frequency background noise
 while preserving gunshots, whose peak frequencies range from 370 to
 1,642 Hz (Hedley et al. 2022).\\
-As hunting is concentrated along logging tracks (De Thoisy, Renoux, and
-Julliot 2005), the sensors were placed along the tracks in 1 km radius
-intervals (Figure~\ref{fig-map}). Each sensor was attached to a tree
-about 50 m from the track and 2 m above the ground, on the upslope side
-of the track. Sensors were oriented toward the track, as microphones are
-biased toward the direction they face (Shaw, Müller, and
-Scherer-Lorenzen 2022). They were protected from rain by half a plastic
-bottle (Figure~\ref{fig-sensor_shooting} a). Finally, the GPS
-coordinates of the sensors were recorded.\\
+As hunting is concentrated along logging tracks (De Thoisy et al. 2005),
+the sensors were placed along the tracks in 1 km radius intervals
+(Figure~\ref{fig-map}). Each sensor was attached to a tree about 50 m
+from the track and 2 m above the ground, on the upslope side of the
+track. Sensors were oriented toward the track, as microphones are biased
+toward the direction they face (Shaw et al. 2022). They were protected
+from rain by half a plastic bottle (Figure~\ref{fig-sensor_shooting} a).
+Finally, the GPS coordinates of the sensors were recorded.\\
 Once all the sensors were installed, 32 controlled 12-gauge gunshots
 were fired over 48 h, 16 per site (Figure~\ref{fig-sensor_shooting} b).
 Each gunshot was fired at a random location between two sensors
@@ -650,9 +632,10 @@ different selected threshold in the Gabaret dataset
 \begin{table}[H]
 
 \caption{\label{tbl-threshold-and-f1}Selected thresholds and F1 scores
-to either achieve a recall of at least 95\% or maximise F1. In Mataroni,
-F1 scores were adjusted for differences in monitoring duration, while
-Gabaret served as the reference site. CM = classification method.}
+to either achieve a recall of at least 95\% or maximise F1 scores. In
+Mataroni, F1 scores were adjusted for differences in monitoring
+duration, while Gabaret served as the reference site. CM =
+classification method.}
 
 \centering{
 
@@ -679,10 +662,14 @@ Gabaret & F1\_adj & 1.00000 & 0.789\\
 
 The model precision was high for the combined dataset (precision = 0.78)
 and Mataroni (precision = 0.9) for both threshold selection methods.
-Gabaret had a lower precision under the maximising F1 score threshold
-selection method (precision = 0.68), while the 95\% recall threshold
-selection method resulted in a markedly lower precision (precision =
-0.42) (Figure~\ref{fig-precision-recall-curves}).
+Gabaret had a slightly lower precision under the maximising F1 score
+threshold selection method (precision = 0.68), while the 95\% recall
+threshold selection method resulted in a markedly lower precision
+(precision = 0.42 ) (Figure~\ref{fig-precision-recall-curves}). The
+model recall was 1 for both threshold selection methods in Mataroni and
+for the 95\% recall method in Gabaret, while it was 0.97 for both
+threshold selection methods in the combined dataset and 0.94 for the
+maximsing F1 score threshold in Gabaret.
 
 \begin{figure}[H]
 
@@ -755,8 +742,7 @@ at Mataroni and Gabaret, for each threshold-selection method (95\% =
 95\% recall, F1 = maximum F1). At Mataroni, both methods gave the same
 threshold (1). Forestry includes noises made by forestry engines and by
 logged trees while the falling branches and trees category refers to
-natural falls. One detection caused by the voices of the field team was
-excluded from Tables 2 and 3.}
+natural falls.}
 
 \centering{
 
@@ -796,12 +782,7 @@ observation time. This makes it important to select a threshold that
 also reduces FP so for longer observations, the Maximum F1 score
 threshold selection method is preferable.
 
-<<<<<<< HEAD
 \section{Conclusion}\label{conclusion}
-=======
-\hypertarget{conclusion}{%
-\section{Conclusion}\label{conclusion}}
->>>>>>> 2edfaa1f005e007687ddd13adfbb00d6a42e6859
 
 The CNN developed by Katsis et al. (2022) detected almost all the
 gunshots, with very high confidence scores. Active logging increased the
@@ -812,8 +793,7 @@ the 95\% recall method detected all shots at the cost of precision. The
 CNN could be used to monitor hunting pressure over large areas and long
 periods as a tool for sustainable forest management.
 
-\hypertarget{acknowledgements}{%
-\section{Acknowledgements}\label{acknowledgements}}
+\section{Acknowledgements}\label{acknowledgements}
 
 We thank our supervisor, Robinson Lucas, for his guidance throughout the
 project, and the Office National des Forêts (ONF) Guyane for access to
@@ -823,22 +803,12 @@ FTH module. We also thank Timothy Chubb, our English teacher, and the
 teaching staff of the Mathematical Tools and Computer Tools courses for
 the skills that made this work possible.
 
-<<<<<<< HEAD
 \section*{References}\label{bibliography}
 \addcontentsline{toc}{section}{References}
 
 \protect\phantomsection\label{refs}
 \begin{CSLReferences}{1}{1}
 \bibitem[\citeproctext]{ref-astarasPassiveAcousticMonitoring2017}
-=======
-\hypertarget{bibliography}{%
-\section*{References}\label{bibliography}}
-\addcontentsline{toc}{section}{References}
-
-\hypertarget{refs}{}
-\begin{CSLReferences}{1}{0}
-\leavevmode\vadjust pre{\hypertarget{ref-astarasPassiveAcousticMonitoring2017}{}}%
->>>>>>> 2edfaa1f005e007687ddd13adfbb00d6a42e6859
 Astaras, Christos, Joshua M Linder, Peter Wrege, Robinson Diotoh Orume,
 and David W Macdonald. 2017. {`Passive Acoustic Monitoring as a Law
 Enforcement Tool for {Afrotropical} Rainforests'}. \emph{Frontiers in
@@ -852,25 +822,14 @@ Passive Acoustic Monitoring in Evaluating Anti-Poaching Patrols'}.
 \emph{Environmental Conservation} 47 (3): 213--16.
 \url{https://doi.org/10.1017/S0376892920000193}.
 
-<<<<<<< HEAD
 \bibitem[\citeproctext]{ref-bestDeepLearningDomain2020}
 Best, Paul, Maxence Ferrari, Marion Poupard, et al. 2020. {`Deep
 Learning and Domain Transfer for Orca Vocalization Detection'}.
-=======
-\leavevmode\vadjust pre{\hypertarget{ref-bestDeepLearningDomain2020}{}}%
-Best, Paul, Maxence Ferrari, Marion Poupard, Sebastien Paris, Ricard
-Marxer, Helena Symonds, Paul Spong, and Herve Glotin. 2020. {`Deep
-Learning and Domain Transfer for Orca Vocalization Detection'}. In
->>>>>>> 2edfaa1f005e007687ddd13adfbb00d6a42e6859
 \emph{2020 {International Joint Conference} on {Neural Networks}
-({IJCNN})}, 1--7. Glasgow, United Kingdom: IEEE.
+({IJCNN})} (Glasgow, United Kingdom), July, 1--7.
 \url{https://doi.org/10.1109/IJCNN48605.2020.9207567}.
 
-<<<<<<< HEAD
 \bibitem[\citeproctext]{ref-bodmerManagingAmazonianWildlife1995}
-=======
-\leavevmode\vadjust pre{\hypertarget{ref-bodmerManagingAmazonianWildlife1995}{}}%
->>>>>>> 2edfaa1f005e007687ddd13adfbb00d6a42e6859
 Bodmer, Richard E. 1995. {`Managing {Amazonian} Wildlife: {Biological}
 Correlates of Game Choice by Detribalized Hunters'}. \emph{Ecological
 Applications} 5 (4): 872--77. \url{https://doi.org/10.2307/2269338}.
@@ -896,8 +855,8 @@ J. B. Isaac, and Ben Collen. 2014. {`Defaunation in the
 \bibitem[\citeproctext]{ref-dobbinsIntegratedApproachMeasure2020}
 Dobbins, Michael, Rahel Sollmann, Scot Menke, Angelica Almeyda Zambrano,
 and Eben Broadbent. 2020. {`An Integrated Approach to Measure Hunting
-Intensity and Assess Its Impacts on Mammal Populations'}. Edited by
-Sharif Mukul. \emph{Journal of Applied Ecology} 57 (11): 2100--2111.
+Intensity and Assess Its Impacts on Mammal Populations'}. \emph{Journal
+of Applied Ecology} 57 (11): 2100--2111.
 \url{https://doi.org/10.1111/1365-2664.13750}.
 
 \bibitem[\citeproctext]{ref-effiomBushmeatHuntingChanges2013}
@@ -914,20 +873,11 @@ Defaunation on Natural Forest Regeneration in a Global Meta-Analysis'}.
 \emph{Nature Communications} 10 (1): 4590.
 \url{https://doi.org/10.1038/s41467-019-12539-1}.
 
-<<<<<<< HEAD
 \bibitem[\citeproctext]{ref-guptaForestResourcesSustainable2026}
 Gupta, Garima, Rakesh Kumar, Kaushal Singh, et al. 2026. {`Forest
 Resources: {Sustainable} Exploitation and Management'}. In
 \emph{Advanced {Geospatial} and {Ground Based Techniques} in {Forest
 Monitoring}}. Elsevier.
-=======
-\leavevmode\vadjust pre{\hypertarget{ref-guptaForestResourcesSustainable2026}{}}%
-Gupta, Garima, Rakesh Kumar, Kaushal Singh, Vikas Rawat, Pankaj Lavania,
-Preeti Kumari, Meenu Rani, Manmohan Dobriyal, Manish Srivastav, and
-Pavan Kumar. 2026. {`Forest Resources: {Sustainable} Exploitation and
-Management'}. In \emph{Advanced {Geospatial} and {Ground Based
-Techniques} in {Forest Monitoring}}, 85--109. Elsevier.
->>>>>>> 2edfaa1f005e007687ddd13adfbb00d6a42e6859
 \url{https://doi.org/10.1016/B978-0-443-18949-4.00003-8}.
 
 \bibitem[\citeproctext]{ref-hammondCompilationKnownGuianan1996}
@@ -955,7 +905,7 @@ Site Wetness'}. \emph{Forest Ecology and Management} 523 (November):
 Jansen, Patrick A., and Pieter A. Zuidema. 2001. {`3. {Logging}, Seed
 Dispersal by Vertebrates, and Natural Regeneration of Tropical Timber
 Trees'}. In \emph{The {Cutting Edge}}, edited by Robert A. Fimbel, John
-Robinson, and Alejandro Grajal, 35--60. Columbia University Press.
+Robinson, and Alejandro Grajal. Columbia University Press.
 \url{https://doi.org/10.7312/fimb11454-006}.
 
 \bibitem[\citeproctext]{ref-jonesConsequencesSurveyMethod2020}
@@ -964,16 +914,9 @@ Vickery, and Aidan M. Keane. 2020. {`Consequences of Survey Method for
 Estimating Hunters' Harvest Rates'}. \emph{Conservation Science and
 Practice} 2 (12): e315. \url{https://doi.org/10.1111/csp2.315}.
 
-<<<<<<< HEAD
 \bibitem[\citeproctext]{ref-katsisAutomatedDetectionGunshots2022}
 Katsis, Lydia K. D., Andrew P. Hill, Evelyn Piña-Covarrubias, et al.
 2022. {`Automated Detection of Gunshots in Tropical Forests Using
-=======
-\leavevmode\vadjust pre{\hypertarget{ref-katsisAutomatedDetectionGunshots2022}{}}%
-Katsis, Lydia K. D., Andrew P. Hill, Evelyn Piña-Covarrubias, Peter
-Prince, Alex Rogers, C. Patrick Doncaster, and Jake L. Snaddon. 2022.
-{`Automated Detection of Gunshots in Tropical Forests Using
->>>>>>> 2edfaa1f005e007687ddd13adfbb00d6a42e6859
 Convolutional Neural Networks'}. \emph{Ecological Indicators} 141
 (August): 109128. \url{https://doi.org/10.1016/j.ecolind.2022.109128}.
 
@@ -989,31 +932,17 @@ of Machine Learning Methods Applied to Ecoacoustics and Soundscape
 Monitoring'}. \emph{Heliyon} 9 (10): e20275.
 \url{https://doi.org/10.1016/j.heliyon.2023.e20275}.
 
-<<<<<<< HEAD
 \bibitem[\citeproctext]{ref-onfProgrammeRegionalMise2022}
 ONF. 2022. \emph{{Programme régional de mise en valeur forestière pour
 la Guyane 2022--2026}}. \{Programme
-=======
-\leavevmode\vadjust pre{\hypertarget{ref-onfProgrammeRegionalMise2022}{}}%
-ONF. 2022. {`{Programme régional de mise en valeur forestière pour la
-Guyane 2022--2026}'}. \{Programme
->>>>>>> 2edfaa1f005e007687ddd13adfbb00d6a42e6859
 r\textbackslash\textquotesingle egional de mise en valeur
-foresti\textbackslash`ere\}. Cayenne: Office National des Forêts,
-Direction territoriale de Guyane.
+foresti\textbackslash`ere\}. Office National des Forêts, Direction
+territoriale de Guyane.
 
-<<<<<<< HEAD
 \bibitem[\citeproctext]{ref-pardoPredictingPoachingHotspots2022}
 Pardo, Julia Martínez, Paula Cruz, Sergio Moya, et al. 2022.
 {`Predicting Poaching Hotspots in the Largest Remnant of the {Atlantic}
 Forest by Combining Passive Acoustic Monitoring and Occupancy Models'}.
-=======
-\leavevmode\vadjust pre{\hypertarget{ref-pardoPredictingPoachingHotspots2022}{}}%
-Pardo, Julia Martínez, Paula Cruz, Sergio Moya, Esteban Pizzio, Fernando
-Foletto, Facundo Robino, Jesica Aquino, et al. 2022. {`Predicting
-Poaching Hotspots in the Largest Remnant of the {Atlantic} Forest by
-Combining Passive Acoustic Monitoring and Occupancy Models'}.
->>>>>>> 2edfaa1f005e007687ddd13adfbb00d6a42e6859
 \emph{Biological Conservation} 272 (August): 109600.
 \url{https://doi.org/10.1016/j.biocon.2022.109600}.
 
@@ -1024,18 +953,10 @@ Consequences for Tree Recruitment and Forest Biomass'}. \emph{Biological
 Conservation} 163 (July): 122--30.
 \url{https://doi.org/10.1016/j.biocon.2013.03.021}.
 
-<<<<<<< HEAD
 \bibitem[\citeproctext]{ref-richard-hansenHuntingFrenchGuiana2019}
 Richard-Hansen, Cecile, Damien Davy, Guillaume Longin, et al. 2019.
 {`Hunting in {French Guiana} Across Time, Space and Livelihoods'}.
 \emph{Frontiers in Ecology and Evolution} 7 (August): 289.
-=======
-\leavevmode\vadjust pre{\hypertarget{ref-richard-hansenHuntingFrenchGuiana2019}{}}%
-Richard-Hansen, Cecile, Damien Davy, Guillaume Longin, Laurent Gaillard,
-François Renoux, Pierre Grenand, and Raphaëlle Rinaldo. 2019. {`Hunting
-in {French Guiana} Across Time, Space and Livelihoods'}. \emph{Frontiers
-in Ecology and Evolution} 7 (August): 289.
->>>>>>> 2edfaa1f005e007687ddd13adfbb00d6a42e6859
 \url{https://doi.org/10.3389/fevo.2019.00289}.
 
 \bibitem[\citeproctext]{ref-rogersCascadingImpactsSeed2021}
@@ -1045,14 +966,8 @@ and Ecosystems'}. \emph{Annual Review of Ecology, Evolution, and
 Systematics} 52 (1): 641--66.
 \url{https://doi.org/10.1146/annurev-ecolsys-012221-111742}.
 
-<<<<<<< HEAD
 \bibitem[\citeproctext]{ref-romero-munozIncreasingSynergisticEffects2020}
 Romero-Muñoz, Alfredo, Ana Benítez-López, Damaris Zurell, et al. 2020.
-=======
-\leavevmode\vadjust pre{\hypertarget{ref-romero-munozIncreasingSynergisticEffects2020}{}}%
-Romero-Muñoz, Alfredo, Ana Benítez-López, Damaris Zurell, Matthias
-Baumann, Micaela Camino, Julieta Decarre, Hugo Castillo, et al. 2020.
->>>>>>> 2edfaa1f005e007687ddd13adfbb00d6a42e6859
 {`Increasing Synergistic Effects of Habitat Destruction and Hunting on
 Mammals over Three Decades in the {Gran Chaco}'}. \emph{Ecography} 43
 (7): 954--66. \url{https://doi.org/10.1111/ecog.05053}.
@@ -1060,9 +975,8 @@ Mammals over Three Decades in the {Gran Chaco}'}. \emph{Ecography} 43
 \bibitem[\citeproctext]{ref-saitoPrecisionRecallPlotMore2015}
 Saito, Takaya, and Marc Rehmsmeier. 2015. {`The {Precision-Recall Plot
 Is More Informative} Than the {ROC Plot When Evaluating Binary
-Classifiers} on {Imbalanced Datasets}'}. Edited by Guy Brock. \emph{PLOS
-ONE} 10 (3): e0118432.
-\url{https://doi.org/10.1371/journal.pone.0118432}.
+Classifiers} on {Imbalanced Datasets}'}. \emph{PLOS ONE} 10 (3):
+e0118432. \url{https://doi.org/10.1371/journal.pone.0118432}.
 
 \bibitem[\citeproctext]{ref-scabinHuntingPressureModulates2021}
 Scabin, Andressa B., and Carlos A. Peres. 2021. {`Hunting Pressure
@@ -1077,7 +991,6 @@ Does Not Affect Autonomous Recorder Detection Shape: {Considerations}
 for Acoustic Monitoring in Forested Landscapes'}. \emph{Bioacoustics} 31
 (3): 261--82. \url{https://doi.org/10.1080/09524622.2021.1925590}.
 
-<<<<<<< HEAD
 \bibitem[\citeproctext]{ref-qgisdevelopmentteamQGISGeographicInformation2026}
 Team, QGIS Development. 2026. \emph{{QGIS Geographic Information
 System}}. \url{https://doi.org/10.5281/zenodo.22144220}.
@@ -1087,17 +1000,6 @@ Team, R Core. 2026. \emph{R: {A} Language and Environment for
 Statistical Computing}. R Foundation for Statistical Computing.
 
 \bibitem[\citeproctext]{ref-vaessenImpactsHuntingTree2024}
-=======
-\leavevmode\vadjust pre{\hypertarget{ref-qgisdevelopmentteamQGISGeographicInformation2026}{}}%
-Team, QGIS Development. 2026. {`{QGIS Geographic Information System}'}.
-\url{https://doi.org/10.5281/zenodo.22144220}.
-
-\leavevmode\vadjust pre{\hypertarget{ref-rcoreteamLanguageEnvironmentStatistical2026}{}}%
-Team, R Core. 2026. {`R: {A} Language and Environment for Statistical
-Computing'}. Vienna, Austria: R Foundation for Statistical Computing.
-
-\leavevmode\vadjust pre{\hypertarget{ref-vaessenImpactsHuntingTree2024}{}}%
->>>>>>> 2edfaa1f005e007687ddd13adfbb00d6a42e6859
 Vaessen, Rens Willem. 2024. {`Impacts of Hunting on Tree and Vertebrate
 Communities in {French Guiana}'}. Dr., Utrecht University.
 \url{https://doi.org/10.33540/2101}.
@@ -1108,7 +1010,6 @@ Ungulate Herbivory: {From} Leaf to Landscape'}. \emph{Forest Ecology and
 Management} 181 (1-2): 1--12.
 \url{https://doi.org/10.1016/S0378-1127(03)00123-3}.
 
-<<<<<<< HEAD
 \bibitem[\citeproctext]{ref-wickhamGgplot2CreateElegant2007}
 Wickham, Hadley, Winston Chang, Lionel Henry, et al. 2007.
 \emph{Ggplot2: {Create} Elegant Data Visualisations Using the Grammar of
@@ -1134,35 +1035,6 @@ Https://github.com/PaulZer/onfg\_gunshot\_classifier/blob/main/README.md.
 Zhu, Hao, Thomas Travison, Timothy Tsai, et al. 2017.
 \emph{{kableExtra}: {Construct} Complex Table with 'Kable' and Pipe
 Syntax}. Comprehensive R Archive Network.
-=======
-\leavevmode\vadjust pre{\hypertarget{ref-wickhamGgplot2CreateElegant2007}{}}%
-Wickham, Hadley, Winston Chang, Lionel Henry, Thomas Lin Pedersen,
-Kohske Takahashi, Claus Wilke, Kara Woo, Hiroaki Yutani, Dewey
-Dunnington, and Teun Van Den Brand. 2007. {`Ggplot2: {Create} Elegant
-Data Visualisations Using the Grammar of Graphics'}. Comprehensive R
-Archive Network. \url{https://doi.org/10.32614/CRAN.package.ggplot2}.
-
-\leavevmode\vadjust pre{\hypertarget{ref-wilkeCowplotStreamlinedPlot2015}{}}%
-Wilke, Claus O. 2015. {`Cowplot: {Streamlined} Plot Theme and Plot
-Annotations for 'Ggplot2''}. Comprehensive R Archive Network.
-\url{https://doi.org/10.32614/CRAN.package.cowplot}.
-
-\leavevmode\vadjust pre{\hypertarget{ref-yangCornellLabOrnithology2026}{}}%
-Yang, K. Lisa. 2026. {`Cornell {Lab} of {Ornithology} -- {Cornell
-University} -- {Interactive Sound Analysis Software}'}. Cornell
-University.
-
-\leavevmode\vadjust pre{\hypertarget{ref-Onfg_gunshot_classifierREADMEmdMain}{}}%
-Zer, Paul. 2026. {`Onfg\_gunshot\_classifier/{README}.md at Main
-{\(\cdot\)} {PaulZer}/Onfg\_gunshot\_classifier'}.
-https://github.com/PaulZer/onfg\_gunshot\_classifier/blob/main/README.md.
-
-\leavevmode\vadjust pre{\hypertarget{ref-zhuKableExtraConstructComplex2017}{}}%
-Zhu, Hao, Thomas Travison, Timothy Tsai, Will Beasley, Yihui Xie,
-GuangChuang Yu, Stéphane Laurent, et al. 2017. {`{kableExtra}:
-{Construct} Complex Table with 'Kable' and Pipe Syntax'}. Comprehensive
-R Archive Network.
->>>>>>> 2edfaa1f005e007687ddd13adfbb00d6a42e6859
 \url{https://doi.org/10.32614/CRAN.package.kableExtra}.
 
 \end{CSLReferences}
